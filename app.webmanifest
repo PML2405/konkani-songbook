@@ -1,0 +1,1 @@
+{"name": "Konkani Songbook", "short_name": "Konkani Songs", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#091721", "theme_color": "#091721", "icons": [{"src": "touch.png", "sizes": "180x180", "type": "image/png"}, {"src": "tile-1.svg", "sizes": "any", "type": "image/svg+xml"}]}
