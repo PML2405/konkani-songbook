@@ -40,24 +40,88 @@ if($('#list')){
 refresh();
 addEventListener('pageshow',()=>{favourites=new Set(get('saved',[]));setTheme(get('light',false));refresh()});
 if($('.reader')){
- const video=$('#video'),play=$('#play'),id=$('.reader').dataset.video;
+ const video=$('#video'),play=$('#play');
  let size=get('font',21);
  function resize(v){size=Math.max(17,Math.min(35,v));root.style.setProperty('--size',size+'px');$('#more').disabled=size>=35;$('#less').disabled=size<=17;save('font',size)}
  resize(size);$('#more').onclick=()=>resize(size+2);$('#less').onclick=()=>resize(size-2);
- function toggle(start,link){
- const active=start!==null;
- video.replaceChildren();video.hidden=!active;
- play.querySelector('span').textContent=active?'Close video':'Play song';
- play.querySelector('svg').style.display=active?'none':'';
- play.setAttribute('aria-expanded',String(active));$('.row.selected')?.classList.remove('selected');
- if(active){
- const frame=document.createElement('iframe');frame.title=$('h1').textContent+' on YouTube';frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
- frame.src='https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&rel=0&autoplay=1&start='+start;
- video.append(frame);$('.external').href='https://youtu.be/'+id+'?t='+start;
- if(link){const row=link.closest('.row');row.classList.add('selected');
- requestAnimationFrame(()=>{const dock=$('.dock');if(getComputedStyle(dock).position==='sticky')scrollBy(0,row.getBoundingClientRect().top-dock.getBoundingClientRect().bottom-14);else dock.scrollIntoView()})}
- }else $('.external').href='https://youtu.be/'+id;
+ const player=$('#recording'),dock=$('.dock'),external=$('.external');
+ const stamps=Array.from(document.querySelectorAll('.stamp'));
+ const source=player.dataset.src;
+ let pending=null,selected=null,request=0;
+ function mark(link){
+  if(link===selected)return;
+  selected?.closest('.row').classList.remove('selected');
+  selected?.removeAttribute('aria-current');
+  selected=link;
+  link?.closest('.row').classList.add('selected');
+  link?.setAttribute('aria-current','true');
  }
- play.onclick=()=>toggle(video.hidden?0:null);
- document.querySelectorAll('.stamp').forEach(link=>link.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();toggle(Number(link.dataset.sec),link)});
+ function showPlayer(open){
+  video.hidden=!open;
+  play.querySelector('span').textContent=open?'Close video':'Play song';
+  play.querySelector('svg').style.display=open?'none':'';
+  play.setAttribute('aria-expanded',String(open));
+ }
+ function seekWhenReady(){
+  if(pending===null||player.readyState<1)return;
+  const target=pending;
+  player.currentTime=target;
+  pending=null;
+ }
+ player.addEventListener('loadedmetadata',seekWhenReady);
+ player.addEventListener('timeupdate',()=>{
+  if(video.hidden||player.seeking||pending!==null)return;
+  let active=null;
+  for(const stamp of stamps){
+   if(Number(stamp.dataset.sec)>player.currentTime+.04)break;
+   active=stamp;
+  }
+  mark(active);
+ });
+ player.addEventListener('error',()=>{
+  if(!video.hidden)message('Unable to load the video. Try the direct MP4 link.');
+ });
+ function reveal(link){
+  requestAnimationFrame(()=>{
+   if(video.hidden)return;
+   if(getComputedStyle(dock).position!=='sticky'){dock.scrollIntoView();return}
+   const rect=link.closest('.row').getBoundingClientRect();
+   const bottom=dock.getBoundingClientRect().bottom;
+   if(rect.top<bottom+8||rect.bottom>innerHeight-8)scrollBy(0,rect.top-bottom-12);
+  });
+ }
+ function playFrom(seconds,link){
+  const token=++request;
+  showPlayer(true);
+  mark(link);
+  external.href=source+'#t='+seconds;
+  external.setAttribute('aria-label','Open video at '+(link?.textContent||'0:00'));
+  pending=seconds;
+  if(!player.hasAttribute('src')||player.error)player.src=source;
+  seekWhenReady();
+  // Call play during the tap for iOS, even when metadata is still loading.
+  player.play().catch(error=>{
+   if(token===request&&error.name!=='AbortError'&&!player.error)message('Press play on the video to continue.');
+  });
+  if(link)reveal(link);
+ }
+ play.onclick=()=>{
+  if(video.hidden){playFrom(0,null);return}
+  ++request;pending=null;player.pause();showPlayer(false);mark(null);
+  external.href=source;external.setAttribute('aria-label','Open video file');
+ };
+ for(const link of stamps){
+  link.onclick=e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();playFrom(Number(link.dataset.sec),link);
+  };
+ }
+ function openTimestamp(){
+  const match=location.hash.match(/^#t=(\d+)$/);
+  if(!match)return;
+  const link=stamps.find(a=>Number(a.dataset.sec)===Number(match[1]));
+  if(link)playFrom(Number(link.dataset.sec),link);
+ }
+ window.addEventListener('hashchange',openTimestamp);
+ openTimestamp();
 }

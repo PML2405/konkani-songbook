@@ -30,7 +30,7 @@ footer{margin-top:32px;border-top:1px solid var(--stroke);padding:18px 0 34px;co
 .dock{position:sticky;top:0;z-index:4;background:var(--bg);border-block:1px solid var(--stroke);padding:9px 0}
 .controls{gap:16px}#play{background:var(--accent);color:var(--bg);height:46px;border-radius:24px;padding:0 20px;gap:7px;font-weight:650}#play .icon{width:16px}.external{font-size:14px;color:var(--soft);gap:6px;min-height:44px}.external .icon{width:15px}
 .size{margin-left:auto;background:var(--panel);border:1px solid var(--stroke);border-radius:14px;overflow:hidden}.size button{font-size:18px;font-weight:600;border-radius:0;min-width:53px}.size button+button{border-left:1px solid var(--stroke);font-size:21px}
-#video{margin:9px auto 0;max-width:490px;width:100%;aspect-ratio:16/9;min-height:200px;border-radius:14px;background:black;overflow:hidden}iframe{display:block;border:0;width:100%;height:100%}
+#video{margin:9px auto 0;max-width:490px;width:100%;aspect-ratio:16/9;max-height:36vh;border-radius:14px;background:black;overflow:hidden}#recording{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 .note{margin:18px 0 3px}.guide{color:var(--accent)}article{margin:22px 0 36px;font-size:var(--size);line-height:1.55;font-family:var(--serif);overflow-wrap:anywhere}
 .verse+.verse{margin-top:1.1em}.row{display:grid;grid-template-columns:56px minmax(0,1fr);min-height:44px;padding:5px 4px 5px 0;align-items:baseline;scroll-margin-top:100px;border-radius:8px}.row.selected{background:var(--active)}.stamp{font:500 14px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums;color:var(--accent);position:relative;padding-left:3px}.stamp:after{content:'';position:absolute;inset:-11px 2px -11px 0}mark{background:none;color:var(--gold);white-space:nowrap}
 .next{padding:22px;background:var(--panel);border-radius:17px}.next h3{margin-top:5px}
@@ -47,3 +47,9 @@ li{gap:4px}.item{gap:12px;min-height:79px;padding-left:0}.item h3{font-size:19px
 @media(display-mode:standalone){.dock{top:env(safe-area-inset-top)}}
 
 @media(max-width:620px){.hero h1{text-shadow:0 1px 6px #0b1d2f}.hero:before{background-size:auto 96%;background-color:#132743}}
+
+.stamp{text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.row.selected{box-shadow:inset 3px 0 var(--accent)}
+.row.selected .stamp{padding-left:6px}
+@media(max-height:550px){#video{max-height:57vh}}
+.credit{margin:0 0 24px;font-size:14px;color:var(--accent)}.credit a{display:inline-block;padding:12px 0}
