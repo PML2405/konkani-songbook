@@ -5,6 +5,8 @@
 ## Start here
 
 - [Project context](https://pml2405.github.io/konkani-songbook/CONTEXT.md) — goals, editing workflow, transcription status, publishing and verification.
+- [Project history and verification](https://pml2405.github.io/konkani-songbook/project.html#project-history)
+- [New-chat prompt](https://pml2405.github.io/konkani-songbook/project.html#continue-with-an-ai-from-any-device)
 - [Readable guide](https://pml2405.github.io/konkani-songbook/project.html)
 - [Canonical song data](https://pml2405.github.io/konkani-songbook/songs.json) — all songs, timed lyrics, credits, media and original links.
 - [Repository](https://github.com/PML2405/konkani-songbook)

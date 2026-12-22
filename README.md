@@ -10,7 +10,7 @@ Song six also has a [Kannada-script sing-along for Denzil and Ravina](https://pm
 
 Share the [website](https://pml2405.github.io/konkani-songbook/) with a web-enabled assistant. The footer links to the guide, AI context and GitHub. If the assistant can only read one page, share [the guide directly](https://pml2405.github.io/konkani-songbook/project.html).
 
-> Read the project guide linked from this songbook. Check the latest GitHub files, then make this change: ____. Preserve mobile playback and the print layout. Rebuild and check the result. If you cannot write to GitHub, give me a patch.
+[Copy the new-chat prompt](https://pml2405.github.io/konkani-songbook/project.html#continue-with-an-ai-from-any-device) · [Read the project history and verification notes](https://pml2405.github.io/konkani-songbook/project.html#project-history)
 
 For changes, connect an assistant with GitHub write access or use a [browser-based Codespace](https://codespaces.new/PML2405/konkani-songbook). The public link alone grants read access.
 

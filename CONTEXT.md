@@ -6,11 +6,51 @@ This is a public family songbook for singing along to Roman Konkani love songs a
 
 ## Continue with an AI from any device
 
-Share the website link and describe the change. Here is a request you can copy.
+Copy this into a new chat and replace the last line. The links supply the project history and current source without needing the original chat or computer.
 
-> Open https://pml2405.github.io/konkani-songbook/ and follow the Project guide link. Check the latest files on GitHub. I want to change ____. Update the source, rebuild the affected pages and PDFs, and check the result. If you have no write access, give me a patch and say what still needs publishing.
+```text
+I want to continue working on the Konkani Songbook.
+
+Website https://pml2405.github.io/konkani-songbook/
+GitHub https://github.com/PML2405/konkani-songbook
+Guide https://pml2405.github.io/konkani-songbook/CONTEXT.md
+
+Read the guide and inspect the latest GitHub files. Use the repository as the source of truth. Preserve existing features and design unless my request changes them.
+
+Update the editable sources and document lasting changes in CONTEXT.md. Rebuild and check the site and PDFs. If authorized, commit and push to GitHub, then verify the live result on GitHub Pages. If you cannot publish, provide a patch and explain what remains.
+
+My requested change is [describe it here].
+```
 
 An assistant needs web access to read links. If it cannot follow links automatically, give it this guide and the [raw catalog](https://raw.githubusercontent.com/PML2405/konkani-songbook/main/songs.json). A public link gives read access. To save changes, use an authorized GitHub connection or [open a Codespace in the browser](https://codespaces.new/PML2405/konkani-songbook). Keep credentials out of chat, site files and commits.
+
+## Project history
+
+The project began with nine performance links. Early work used downloaded recordings, separate vocal tracks and speech recognition to draft the lyrics. The first two songs had written sources. The others needed listening and manual correction. An early local reader and text exports preceded the public site. The reviewed text and timings now live in `songs.json`. The original recognition output and temporary vocal files are unnecessary for editing.
+
+### December 21, 2026
+
+- [First public edition](https://github.com/PML2405/konkani-songbook/commit/88424ec69a73c3f57a05cc9527f6a24f433a56f5). Published nine songs on GitHub Pages for shared access from phones and laptops. Added the dark mobile reader, search, favourites, sharing, text sizing and illustrated songbook.
+- [Playback and timestamps](https://github.com/PML2405/konkani-songbook/commit/9085e6451894b2a5dfcd4c170ab747ab3f72d7c7). Replaced embedded YouTube playback with nine inline MP4s after timestamp taps proved unreliable. The recordings were encoded for mobile playback and quick seeking.
+- [PDF navigation](https://github.com/PML2405/konkani-songbook/commit/fcad2f258c2545105b797a1cab0bb2b470cff25b). Updated QR codes and timestamp links to open the corresponding song on the website.
+- [Whole-line playback and scrolling](https://github.com/PML2405/konkani-songbook/commit/abf1db9ca5d293de39c3b26d932287adfe6a3dc1). Made lyric text and timestamps equally tappable and kept the active line visible beneath the player.
+
+### December 22, 2026
+
+The [portable songbook update](https://github.com/PML2405/konkani-songbook/commit/f47dc7d312228515358f6d379ba1e026f477d0c7) brought the remaining work into GitHub.
+
+- Consolidated 395 timed lines for nine original songs in the catalog. Added the page and PDF generators, fonts, licenses, build checks and GitHub workflow. Published this guide, the AI index and contributor instructions.
+- Replaced the incomplete duet transcript with 54 timed lines. Twelve are flagged as uncertain. Older links between revised cues still seek to the requested second.
+- Published the 18-page illustrated edition, the nine-page dark-blue print edition and a separate replacement page for the duet. The print edition keeps one song per sheet for a printer with unavailable black ink.
+- Added a second version of song six with 42 supplied Kannada-script lines and a separate instrumental recording. It shares the original favourite and has its own link. The nine-song PDFs retain the Roman lyrics.
+
+### Verification and remaining work
+
+The initial cloud build passed. The published song-six switch, lyric seeking, auto-scroll and return to the original recording were checked in WebKit at a phone-sized viewport. Layout checks covered widths of 320, 390 and 1200 pixels. These were browser simulations. The PDF pages were rendered for visual review and the print colour values were checked.
+
+The most useful remaining work is reviewing uncertain lyrics with a fluent speaker. At the portable release, 129 lines across songs four through nine contained at least one gap. The new Kannada-script version is an adaptation for singing along. Its timing can be refined independently from the original performance.
+
+For later changes, see the [commit history](https://github.com/PML2405/konkani-songbook/commits/main/) and [build results](https://github.com/PML2405/konkani-songbook/actions). Add a short entry here when a release changes behaviour, content, sources or known limitations. Include what was checked and any unresolved issues.
 
 ## Where to make changes
 
@@ -46,7 +86,7 @@ The first speech recognition pass missed most of Dees Udelo Vortho. Listening to
 
 ## Song six has two versions
 
-[Wilroy and Janice](https://pml2405.github.io/konkani-songbook/wilroy-and-janice.html) retains the original video and Roman Konkani transcription. The switch opens [Denzil and Ravina](https://pml2405.github.io/konkani-songbook/denzil-and-ravina.html) with 42 supplied Konkani lines in Kannada script and an [instrumental M4A](https://pml2405.github.io/konkani-songbook/media/06-instrumental.m4a). The two versions share one favourite and separate shareable addresses.
+[Wilroy and Janice](https://pml2405.github.io/konkani-songbook/wilroy-and-janice.html) retains the original video and Roman Konkani transcription. The switch opens [Denzil and Ravina](https://pml2405.github.io/konkani-songbook/denzil-and-ravina.html) with 42 supplied Konkani lines in Kannada script and an [instrumental M4A](https://pml2405.github.io/konkani-songbook/media/06-instrumental.m4a). Search for either couple on the home page and use the switch above the player. Switching during playback carries the current position across to the nearest earlier whole second. Both versions share one favourite and have separate shareable addresses.
 
 Edit the nested `alternate.verses` of song ID 5 for the custom version. These are different words for the same tune. The cue times are estimates for singing along. Leave the original verses and the nine-song Roman-script PDFs intact when changing this adaptation.
 
@@ -77,11 +117,11 @@ python build.py
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open the preview on port 8000. The build regenerates the website, guide, sitemap and PDFs and runs `tools/check.py`. The read-only Check songbook workflow also runs on GitHub for pushes to main and pull requests. It can be started manually in Actions. The checks compare timed rows to the catalog, validate links, check print text and ink values and verify the illustrated PDF’s timestamps.
+Open the preview on port 8000. The build regenerates the website, guide, sitemap and PDFs and runs `tools/check.py`. The read-only [Check songbook workflow](https://github.com/PML2405/konkani-songbook/actions/workflows/check.yml) runs on pushes to main and pull requests. It can also be started manually in Actions. It checks the committed files, rebuilds them and reports stale HTML or sitemap changes. Publishing uses the files committed to main, so include regenerated outputs in the commit. The checks compare timed rows to the catalog, validate links, check print text and ink values and verify the illustrated PDF’s timestamps.
 
 1. Start from current `main`. Inspect the diff and keep unrelated work intact. Use a branch and draft pull request for review when appropriate.
 2. Check a narrow phone and desktop view. Try a text tap, timestamp tap, older deep link, scrolling, search, favourites and PDF links. Look at changed print pages for clipping.
 3. Commit the sources and regenerated outputs together. GitHub Pages publishes from `main` at the repository root. Keep `.nojekyll`, the repository subpath and existing filenames. No separate hosting service is involved.
 4. Once changes reach `main`, check the [deployment](https://github.com/PML2405/konkani-songbook/actions) and open the changed public page. Confirm the live content before calling it published.
 
-Keep this guide current when decisions change. Record project facts, known limitations and source links here. Private conversations, personal paths, access tokens and temporary processing files stay out of the public project.
+Edit `CONTEXT.md` and rebuild to update the public `project.html` guide. Keep the README, `AGENTS.md` and `llms.txt` entry points aligned. Record project facts, known limitations and source links here. Private conversations, personal paths, access tokens and temporary processing files stay out of the public project.
