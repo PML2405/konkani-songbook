@@ -67,10 +67,54 @@ window[:blend] = np.linspace(0, 1, blend)
 window[-blend:] = 1 - window[:blend]
 
 
+def blend_original(mix, backing):
+    """Crossfade to the original only between the vocal phrases of this recording."""
+    # Seconds on the untrimmed 06.mp4 timeline. Leave the spoken introduction out.
+    # Each tuple is fade-in start, fully original, fade-out start, fully separated.
+    windows = [
+        (33.80, 34.15, 55.49, 55.80),
+        (131.96, 132.44, 153.99, 154.19),
+        (230.61, 231.03, 252.38, 252.59),
+        (338.93, 339.55, None, None),
+    ]
+    for start, inside, outside, end in windows:
+        a, b = round(rate * start), round(rate * inside)
+        c, d = (
+            (size, size) if end is None else (round(rate * outside), round(rate * end))
+        )
+        # Complementary gains keep phase-aligned material at unity through the join.
+        for left, right, rising in ((a, b, True), (c, d, False)):
+            if left == right:
+                continue
+            w = np.linspace(0, np.pi, right - left, dtype=np.float32)
+            w = 0.5 - 0.5 * np.cos(w)
+            if not rising:
+                w = w[::-1]
+            backing[:, left:right] += w * (mix[:, left:right] - backing[:, left:right])
+        backing[:, b:c] = mix[:, b:c]
+
+
+def tame_peaks(data):
+    """Use one envelope for both channels and reduce only short, loud peaks."""
+    peaks = np.maximum(np.abs(data[0]), np.abs(data[1]))
+    # Look 3 ms ahead and hold the reduction briefly after each peak.
+    attack = round(rate * 0.003)
+    release = round(rate * 0.018)
+    hold = attack + release + 1
+    peaks = ndimage.maximum_filter1d(peaks, size=hold, origin=hold // 2 - attack)
+    gain = 0.91 / np.maximum(peaks, 0.91)
+    for _ in range(2):
+        gain = ndimage.uniform_filter1d(gain, size=attack)
+    data *= gain
+
+
 def encode(length, where):
     data = result[:, :length]
-    level = np.max(np.abs(data))
-    raw = (data.T * (0.91 / max(0.6, level))).astype("<f4").tobytes()
+    blend_original(full, data)
+    # Silence the spoken introduction without shifting any lyric cues.
+    data[:, : round(33.75 * rate)] = 0
+    tame_peaks(data)
+    raw = data.T.astype("<f4").tobytes()
     sp.run(
         [
             "ffmpeg",
@@ -88,7 +132,7 @@ def encode(length, where):
             "-c:a",
             "aac",
             "-b:a",
-            "192k",
+            "256k",
             "-movflags",
             "+faststart",
             where,

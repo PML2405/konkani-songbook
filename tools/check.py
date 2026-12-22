@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
-from catalog import BASE, audio_versions, catalog
+from catalog import BASE, audio_versions, catalog, playback_url
 from pypdf import PdfReader
 
 
@@ -84,8 +84,10 @@ for s, page in zip(songs, printed.pages, strict=True):
         for track in tracks:
             other = Reader(track["page"])
             assert tabs.issubset(other.links) and BASE + track["page"] in pages
+            src = playback_url(track)
+            assert src in other.links
             assert other.rows == [
-                [t, track["media"] + "#t=" + str(t), text]
+                [t, src + "#t=" + str(t), text]
                 for verse in s["alternate"]["verses"]
                 for t, text, *flags in verse
             ]

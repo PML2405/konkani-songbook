@@ -6,7 +6,7 @@ from html import escape as h
 import markdown
 from catalog import BASE as base
 from catalog import ROOT as root
-from catalog import audio_versions, catalog
+from catalog import audio_versions, catalog, playback_url
 
 songs = catalog()
 
@@ -83,13 +83,14 @@ def render_song(i, s, backing=False):
     filetype = "M4A" if backing else "MP4"
     lang = "kok-Knda" if backing else "kok-Latn"
     status = s["note"]
-    src = s["media"]
+    src = playback_url(s)
+    start = f' data-start="{s["playStart"]}"' if s.get("playStart") else ""
     note = f'<p class="note">{h(status)}</p>'
     article = f'''<main class="reader">
  <div class="crumb"><a href="./">{icon("back")} All songs</a>{fav(i)}</div>
  <div class="track"><img src="{s["tile"]}" width="72" height="72" alt=""><div><h1>{title}</h1><p>{h(s["credit"].replace("D’souza", "D’Souza"))}</p></div></div>
  <div class="dock">{switch}<div class="controls"><button id="play">{icon("play")}<span>Play song</span></button><a class="external" href="{src}" target="_blank" rel="noopener" aria-label="Open {kind} file">{filetype} {icon("out")}</a><div class="size"><button id="less" aria-label="Decrease lyric size">A−</button><button id="more" aria-label="Increase lyric size">A+</button></div></div>
- <div id="video" class="{kind}" hidden><{kind} id="recording" data-src="{src}" data-duration="{s["duration"]}" controls playsinline preload="none" aria-label="Song {kind}"></{kind}></div></div>
+ <div id="video" class="{kind}" hidden><{kind} id="recording" data-src="{src}"{start} data-duration="{s["duration"]}" controls playsinline preload="none" aria-label="Song {kind}"></{kind}></div></div>
  {note}<p class="guide">Tap any line to play from there. Lyrics scroll as you listen.</p><article lang="{lang}">'''
     for block in s["verses"]:
         article += '<section class="verse">'

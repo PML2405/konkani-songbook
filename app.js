@@ -117,7 +117,7 @@ if($('.reader')){
   showPlayer(true);
   mark(link);
   external.href=source+'#t='+seconds;
-  external.setAttribute('aria-label','Open '+medium+' at '+(link?.querySelector('.stamp').textContent||'0:00'));
+  external.setAttribute('aria-label','Open '+medium+' at '+(link?.querySelector('.stamp').textContent||Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')));
   pending=seconds;
   // Prepare a timestamp even when the browser asks for a separate play tap.
   player.preload='metadata';
@@ -130,7 +130,7 @@ if($('.reader')){
   if(link)reveal(link);
  }
  play.onclick=()=>{
-  if(video.hidden){playFrom(0,null);return}
+  if(video.hidden){playFrom(Number(player.dataset.start || 0),null);return}
   ++request;pending=null;player.pause();showPlayer(false);mark(null);
   external.href=source;external.setAttribute('aria-label','Open '+medium+' file');
  };

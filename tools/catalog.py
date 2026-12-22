@@ -1,5 +1,6 @@
 """Load the public catalog once and validate links and timing before publishing."""
 
+from hashlib import sha256
 import json
 import re
 from pathlib import Path
@@ -8,6 +9,14 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://pml2405.github.io/konkani-songbook/"
 REPO = "https://github.com/PML2405/konkani-songbook"
 FONTS = ROOT / "tools" / "fonts"
+
+
+def playback_url(track):
+    path = track["media"]
+    if path.endswith("-instrumental.m4a"):
+        # Keep the original download path but invalidate old phone caches.
+        return path + "?v=" + sha256((ROOT / path).read_bytes()).hexdigest()[:10]
+    return path
 
 
 def audio_versions(song):

@@ -46,6 +46,8 @@ The [portable songbook update](https://github.com/PML2405/konkani-songbook/commi
 
 A later update added the **With vocals** rehearsal tab. The decoded audio matched the original video’s audio exactly. The build compares both Kannada-script pages against the same 42 lyric cues and checks the links between all three tabs.
 
+The Music only remaster restored the original instrumental intro, two breaks and outro. A comparison of the old and new files found that the old mix reduced the high melody around 4:05. In the revised file the 945–1045 Hz band from 4:05 to 4:06 measured within 0.2 dB of the original recording. The intro, breaks and outro checked within 0.3 dB of the original level in the sampled passages. The duration and lyric cues are unchanged.
+
 ### Verification and remaining work
 
 The initial cloud build passed. The published song-six switch, lyric seeking, auto-scroll and return to the original recording were checked in WebKit at a phone-sized viewport. Layout checks covered widths of 320, 390 and 1200 pixels. These were browser simulations. The PDF pages were rendered for visual review and the print colour values were checked.
@@ -99,6 +101,10 @@ Search for either couple on the home page. Choose a tab above the player to chan
 The last tab is for rehearsing the new words against the original performance. The singer still sings the Wilroy and Janice words. The audio comes directly from the original MP4 without re-encoding. Switching during playback carries the position across to the nearest earlier whole second. Each tab has a shareable link and all three share one favourite.
 
 Edit song ID 5 in `songs.json`. Both Denzil and Ravina pages use the same 42 lines and approximate cue times from `alternate.verses`. Only the page name, audio file, credit and note change in `alternate.withVocals`. Keep the original verses and nine-song Roman-script PDFs intact when updating the adaptation.
+
+On Music only, Play song starts at 0:34 to skip the muted spoken introduction. The full file keeps that lead-in so timestamp links and switching stay aligned. The other tabs retain the original introduction. The player adds a content hash to the backing track URL to refresh cached copies.
+
+The backing track generator crossfades into the original recording during instrumental passages. It retains the stronger separation in sung passages because gentler settings let more words through. A short stereo peak limiter protects loud notes without lowering the entire track. The crossfade times in `tools/backing.py` are specific to this recording.
 
 The backing track is already included. Voice separation can leave faint traces of singing. To make another copy for comparison, use FFmpeg and a Python environment with NumPy, SciPy and ONNX Runtime. Download the [Inst HQ 3 model](https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/UVR-MDX-NET-Inst_HQ_3.onnx) separately, then run `python tools/backing.py UVR-MDX-NET-Inst_HQ_3.onnx review.m4a`. The script checks the model and reads the repository’s original song-six MP4. This step is optional.
 

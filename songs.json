@@ -344,9 +344,11 @@
       "title": "Denzil and Ravina",
       "credit": "Konkani in Kannada script  •  Backing track",
       "media": "media/06-instrumental.m4a",
+      "playStart": 34,
       "withVocals": {
         "page": "denzil-and-ravina-vocals.html",
         "media": "media/06-vocals.m4a",
+        "playStart": 0,
         "credit": "Konkani in Kannada script  •  Original vocals",
         "note": "Follow the Denzil and Ravina lyrics while listening to the original Wilroy and Janice performance. The sung words differ."
       },
