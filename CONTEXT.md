@@ -62,6 +62,8 @@ Redesigned the practice page around a dedicated lyric pane with a coastal illust
 
 Restart in the playback bar plays from 0:00 and returns the lyrics to the intro. It preserves the selected recording, pitch and tempo.
 
+The 4:42 practice line now has seven words. Its sixth cue was removed, keeping the remaining timing and note identifiers stable. The build checks the updated word count.
+
 ### Verification and remaining work
 
 The initial cloud build passed. The published song-six switch, lyric seeking, auto-scroll and return to the original recording were checked in WebKit at a phone-sized viewport. Layout checks covered widths of 320, 390 and 1200 pixels. These were browser simulations. The PDF pages were rendered for visual review and the print colour values were checked.
