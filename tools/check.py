@@ -95,6 +95,13 @@ for s, page in zip(songs, printed.pages, strict=True):
         lines = sum(verses, [])
         for (_, line), word_times in zip(lines + lines[-1:], starts, strict=True):
             assert len(re.findall(r"[^\s,]+", line.replace("(೨)", ""))) == len(word_times)
+        ends = json.loads(re.search(r"const releases=(.*)", html)[1])
+        for i, (entries, end) in enumerate(zip(starts, ends, strict=True)):
+            assert entries[-1] < end <= (starts[i + 1][0] if i + 1 < len(starts) else 340)
+            for index, *breaks in marks[min(i, len(marks) - 1)]:
+                if breaks:
+                    assert len(breaks) == (2 if i >= len(marks) - 1 else 1)
+                    assert entries[index - 1] < breaks[int(i == len(marks))] < entries[index]
         timeline = sum(starts, [])
         assert all(a < b for a, b in zip(timeline, timeline[1:]))
         for mix in ("instrumental", "vocals"):

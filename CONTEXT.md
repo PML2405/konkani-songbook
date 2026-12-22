@@ -56,6 +56,8 @@ Corrected the fourth line to use ತುಮ್ಚ್ಯಾಚ್. Added personal 
 
 Added a fixed playback bar to the pitch changer. The backing track has a steady pulse near 100 BPM across three measured sections. The tempo control spans 50–150 BPM and resets to 100. Files opened locally use relative speed instead. Browser checks covered pause, resume, pitch and vocal switches at 80 BPM, faster playback at 120 BPM, reset and phone layout. The playback rate affects live playback and countdowns only. Saved audio retains its original tempo.
 
+Retimed the practice player by listening to the isolated vocal in short sections and checking proposed word boundaries against the performance. The 42 lines and final repeat have 214 word entries. Line taps use the sung entrance. A slash marks a short breath, while a dot groups words sung continuously. The yellow highlight clears at releases. The adapted syllables, especially those in the longer wedding toast, remain performance suggestions. The standard player keeps its original links and times. Timing checks sampled all six practice recordings and validated the entries, releases and repeat.
+
 ### Verification and remaining work
 
 The initial cloud build passed. The published song-six switch, lyric seeking, auto-scroll and return to the original recording were checked in WebKit at a phone-sized viewport. Layout checks covered widths of 320, 390 and 1200 pixels. These were browser simulations. The PDF pages were rendered for visual review and the print colour values were checked.
@@ -100,7 +102,7 @@ The first speech recognition pass missed most of Dees Udelo Vortho. Listening to
 
 Search for Ravina on the home page and choose **Standard player** or **Pitch changer**. The standard player keeps its three recording tabs. The pitch changer has both practice tracks, auto-scroll, countdowns, suggested breaths and an ending cue. Use Open audio for local files. Their keys are estimated in the browser and the song-specific lyrics are hidden.
 
-Edit the pitch player in `tools/pitch.html`. The build inserts the same lyrics from `songs.json`. Check the word positions in `phrasing` and estimated start seconds in `wordStarts` after changing the text. The last timing row covers the repeat. The repeat symbol is not sung. Practice audio in `media/practice/` starts 34 seconds into the standard recordings. Cue times for rests and breaths are relative to that trimmed audio. The D major originals and Rubber Band shifts to D-flat and C stream separately. Other shifts are rendered on the device and may take more memory or sound less natural.
+Edit the pitch player in `tools/pitch.html`. The build inserts the same lyrics from `songs.json`. Check `wordStarts` for word onsets and `releases` for phrase endings in practice seconds. A `phrasing` entry gives the preceding word count and optional breath start times for each pass. Keep the catalog timestamps stable for existing notes. The last timing row covers the repeat. The repeat symbol is not sung. Practice audio in `media/practice/` starts 34 seconds into the standard recordings. Cue times for rests and breaths are relative to that trimmed audio. The D major originals and Rubber Band shifts to D-flat and C stream separately. Other shifts are rendered on the device and may take more memory or sound less natural.
 
 ### Standard player tabs
 

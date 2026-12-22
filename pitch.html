@@ -61,6 +61,9 @@ body{padding-bottom:var(--bar-height)}
 #resetTempo{font-size:13px;line-height:1.25}
 #lines{max-height:min(39vh,calc(100dvh - 165px - var(--bar-height)))}
 @media(max-width:405px){#transport{gap:3px;padding-inline:7px}#transport #toggle{min-width:76px;font-size:14px}#transport button{padding:0 6px}#transport .adjust{width:40px}#resetTempo{font-size:12px}#tempo{width:53px}}
+.flow{font-weight:inherit;white-space:nowrap}
+.flow::after{content:" ·";font-weight:bold;opacity:.7}
+#lyrics mark{background:#ffdc65;border-radius:4px;padding:1px 3px;color:#102d2e}
 </style>
 <main>
 <header><a href="./">← All songs</a><button id=openFile>＋ Open audio</button><input type=file accept="audio/*,video/mp4" hidden id=file></header>
@@ -76,7 +79,7 @@ body{padding-bottom:var(--bar-height)}
 <div id=lyrics>
 <div class=line><h2>Lyrics</h2><button id=follow aria-pressed=true class=active>Auto-scroll on</button></div>
 <p id=hint>Tap a lyric to start there. Word timing is approximate.</p>
-<div style="font-size:14px"><b class=sample>/</b> Quick breath · Yellow marks the word to sing</div>
+<div style="font-size:14px"><b class=sample>/</b> Breathe &nbsp; <b>·</b> Keep singing &nbsp; <mark>Yellow</mark> Sing this word</div>
 <div id=marktools><button id=markMode aria-pressed=false>✎ Mark words</button><button id=markNow>Mark now</button><button id=review>Notes (0)</button></div>
 <p id=markhelp hidden role=status></p>
 <dialog id=notes aria-labelledby=notesTitle>
@@ -307,36 +310,32 @@ $('music').onclick=()=>load('instrumental');$('voice').onclick=()=>load('vocals'
 $('openFile').onclick=()=>$('file').click()
 $('file').onchange=e=>{if(e.target.files.length)load(null,e.target.files[0]);e.target.value=''}
 const verses=[[[55, "ಆಲ್ತಾರಿಚಾ ವೆದಿ ಮುಕಾರ್"], [60, "ಸುರ್ವಾತ್ ಕೆಲ್ಯಾ ನವ್ಯಾ ಜಿವಿತಾಚಿ"], [64, "ದೆವಾ ಹುಜಿರ್ ಭಾಸಾವ್ಣಿ ಘೆವುನ್"], [69, "ಬುನ್ಯಾದ್ ಘಟ್ ಕೆಲ್ಯಾ ತುಮ್ಚ್ಯಾಚ್ ಮೊಗಾಚಿ"], [74, "ಎಕಾಮೆಕಾ ಖಾತಿರ್ ಜಿವಿತ್ ಸಾರುಂಕ್"], [79, "ವಾಟ್ ಧರ್ಲಿ ತುಮಿ ನವ್ಯಾ ಜಿಣ್ಯೈಚಿ"], [83, "ಬೊಟಾಕ್ ತುಮ್ಚ್ಯಾ  ಮುದ್ಯೊ ಘಾಲ್ತಚ್"], [88, "ಘಾಂಟ್ ವಾಜ್ಲಿ ಲೊರೆತ್ ಸಾಯ್ಬಿಣಿ ಇಗೊರ್ಜೆಚಿ"]], [[94, "ಆಯ್ಚೊ ಸೊಭಿತ್ ದೀಸ್ ತುಮಿ ವಿಂಚೊನ್ ಕಾಡ್ಲೊ"], [99, "ಹೊ ದೀಸ್ ಸಗ್ಳ್ಯಾಂಕ್ ಖುಶೆಚೊ ವರ್ತೊ"], [104, "ಪಾದ್ರಿನ್ ತುಮ್ಕಾ ರೆಸ್ಪೆರಾಂತ್ ಬಾಂದುನ್,ಎಕ್ವೊಟ್ ಕೆಲೊ"]], [[113, "ಮೊಗಾಚೊ ದಿವೊ ಆಜ್ ಉಜ್ವಾಡಾನ್ ಪೆಟ್ಲೊ"], [118, "ಆಲ್ತಾರಾ ಮುಕಾರ್ ಆಜ್ ಸಾಕ್ರಾಮೆಂತ್ ಜೊಡ್ಲೊ"], [123, "ಸುಖಾದುಖಾಂತ್ ವಾಂಟೊ ಘೆತೆಲ್ಯಾಂವ್ ಮ್ಹಣ್ ತುಮಿ ಭಾಸ್ ದಿಲೊ"]], [[153, "ಡೆನ್ಜಿಲ್ ತು ಮೊಗಾಳ್ ಭುರ್ಗೊ"], [158, "ಕುಟ್ಮಾಂತ್ಲ್ಯಾ ದೊಗಾ ಕಳ್ಯಾಂತ್ ಪಯ್ಲೊ"], [163, "ಡೆಡಿಮಾಮ್ಮಿನ್ ಮೊಗಾನ್ ತಶೆಂಚ್ ಮಿತ್ ದೆಕಿನ್ ತುಕಾ ವಾಡಯ್ಲೊ"], [172, "ಘರಾಣೆ ತುಮ್ಚೆ ಖುಶಾಲ್ ದವ್ರುನ್"], [177, "ಅಶೆಂಚ್ ಸಂತೊಸಾಂತ್ ತೆ ಸದಾಂಯ್ ಭರೊ"], [182, "ತುಮ್ಚಿ ಸೊಬಾಯೆಚಿ ಅಪುರ್ಬಾಯ್ ಪೊಳೊನ್"], [188, "ಆಮಿ ಸರ್ವಾ ತುಮ್ಕಾ ಬರೆ ಮಾಗ್ತಾವ"]], [[192, "ರವಿನಾ ಸೊಭಿತ್ ಫುಲ್ ಮಾಮ್ಮಾ ಡಾಡಾಚ್ಯಾ ಭಾಗಿಂತ್ಲೆ"], [197, "ಮೊಗಾಳ್ ಭಾವಾ ಸಂಗಿಂ ಅರ್ಪುಬಾಯೆಂತ್ ವಾಡ್ಲೆ"], [202, "ಬರೆ ತುಜೆ ಗುಣ ಪಳೆವ್ನ್ ಡೆನ್ಜಿಲಾನ್ ಕಾಳ್ಜಾಂತ್ ರಿಗೊಯ್ಲೆ"], [211, "ಘೊವಾಚೆ ಘರ್ ಆಜ್ ಪೊರ್ಮಳಾನ್ ಭರ್ಲೆ"], [216, "ಸಾಸ್ಣಾಕ್ ಆಯ್ಚ್ಯಾನ್ ತು ತಾಚೆ ಜಾಲೆ"], [221, "ರೆಸ್ಪರಾಕ್ ತು ಭಾಯ್ರ್ ಸರ್ತಾನಾ"], [225, "ದುಕಾನಿಂ ರಡ್ಲೆಯ್"]], [[251, "ಸಂಸಾರಾಂತ್ ತುಮಿ ಬೊರೆ ನಾಂವ್ ಜೊಡಾತ್"], [256, "ಮೊಗಾಚೊ ರಸ್ತೊ ಚಲೊಂಕ್  ಬರೊ"], [261, "ಚಡುಣೆ ಜಾಲ್ಯಾರ್ ಸೊಸುನ್ ವರಾತ್"], [266, "ಎಕಾಮೆಕಾಚೊ ಮೋಗ್ ಕರಾತ್ ಖರೊ"], [271, "ಕೊಣೆ ಕಿತೆಂ ಮ್ಹಳ್ಯಾರ್ ಪಾಸುನ್"], [277, "ದುರ್ಸೊಣೆ ದರ್ನಸ್ತಾ ಸೊಡುನ್ ದಿಯಾತ್"], [280, "ಎಕಾಮೆಕಾಕ್ ತುಮಿ ಮೊಗಾನ್, ಮಾನಾನ್ ಲೆಕಾತ್"], [285, "ಜಾಂವ್ಕ್ ದಿವ್ನಾಕಾತ್ ಮೊಗಾಚೊ ಚುರೊ"]], [[290, "ಚಿಂತ್ಲೆಲಿ ಚಿಂತ್ನಾ, ಸೊಪ್ಣೆಲಿ ಸರ್ವ್ ಸೊಪ್ಣಾಂ,"], [295, "ತುಮ್ಚಿ ಜಾಂವ್ ಖರಿ ಆಯ್ಚ್ಯಾನ್ ತಿ ಸದಾಂ"], [301, "ಎಕ್ವಟಾಚಾ ಹ್ಯಾ ರುಕಾಕ್ ತುಮ್ಚಿ ಸೊಭಿತ್ ಫೊಳಾಂ ಜಾಂವ್"], [310, "ತುಮ್ಚೆ ಪಾಸತ್ ರಜಾರಾಂತ್ ಸಗ್ಳಿ ಮಾಗ್ತಾತ್"], [314, "ವಿವಾ ವಿವಾ ಮ್ಹಣೊನ್ ಹಿ  ಸಾವುದ್ ಹಾಂಗಾ ಸಂಪಯ್ತಾ ಹಾಂವ್"]], [[320, "ದೆವಾ ಬಾಪಾನ್  ತುಮ್ಚಾ ಎಕ್ವಟಾಚೆರ್ ಘಾಲುಂ ಆಪ್ಲೆ ಬೆಸಾಂವ್ (೨)"]]]
-// Seconds measured from the trimmed backing track. Keep songbook seek points.
-const rests=[
- [0,21.9,21,'Intro'],
- [60.45,61.1,60,'Breathe'],
- [78.8,80.7,79,'Pause'],
- [97.55,120.2,119,'Instrumental'],
- [158.55,159.9,158,'Pause'],
- [176.85,179.1,177,'Pause'],
- [196.15,218.7,217,'Instrumental'],
- [256.85,258.3,256,'Pause'],
- [275.7,277.5,276,'Pause'],
- [294.9,296.6,286,'Repeat last line']
-]
-const finish=304.15
+// Practice seconds on the trimmed recording. Each row follows a sung phrase.
+// The last timing row is the second rendition of the blessing.
+const wordStarts=[[21.86,23.61,24.81],[26.52,27.54,28.38,28.99],[31.4,32.06,33.49,34.45],[36.21,36.82,37.13,38.06,38.89],[41.09,42.16,43.16,43.86],[45.78,46.33,47.08,47.88,48.65],[50.61,51.22,52.69,53.62],[55.4,55.76,56.19,57.02,58.04],[61.4,61.97,62.58,62.94,63.53,64.38],[66.22,66.46,66.77,67.92,68.94],[71.04,71.62,72.67,74.02,75.51,76.4],[80.6,81.49,82.09,82.4,83.61],[85.39,86.24,86.89,87.13,88.28],[90.17,91.98,92.66,93.58,94.32,94.96,95.83],[120.19,121.0,122.28,123.28],[125.01,126.11,127.02,127.92],[129.78,131.91,132.86,134.59,135.16,136.44,137.11],[139.37,140.25,141.55,142.45],[144.22,145.04,145.97,146.42,147.3],[148.98,149.58,151.12,152.24],[153.8,154.42,155.13,156.09,156.98],[159.82,160.4,161.02,161.27,161.64,162.49],[164.62,165.18,165.72,166.48,167.54],[169.45,169.99,170.64,171.06,171.99,173.61,174.21],[179.04,179.86,180.24,180.59,181.91],[183.79,184.45,185.6,185.95,186.41],[188.59,189.52,190.29,190.84],[192.78,193.61],[218.61,219.55,220.39,221.07,221.57],[223.36,224.24,225.46,226.31],[228.18,229.05,230.43,231.26],[233.02,234.47,235.12,235.95],[237.8,238.41,239.87,240.72],[242.58,243.48,244.36,245.28],[247.36,248.23,248.67,249.58,250.72],[252.17,252.49,253.75,254.79],[258.19,259.05,259.96,260.83,261.28],[262.99,263.83,264.27,265.03,265.83,266.1],[267.81,269.54,269.88,270.91,271.9,272.65,273.28],[277.44,277.98,278.53,279.43,280.31],[282.2,282.71,283.19,283.71,283.95,284.47,285.09,286.17],[286.98,287.57,288.74,289.37,291.15,291.8,292.39],[296.59,297.18,298.34,298.97,300.75,301.4,301.99]]
+const releases=[26.09,30.98,35.77,41.09,45.25,50.13,55.15,60.38,65.96,70.74,78.71,85.17,89.92,97.45,124.61,129.23,139.15,143.7,148.49,153.51,158.43,164.32,169.04,176.71,183.54,188.33,192.56,196.01,222.91,227.7,232.63,237.45,242.23,247.03,251.85,256.79,262.72,267.54,275.47,282.02,286.73,294.56,304.04]
+// [word count] links two groups. A release time adds a breath until the next word.
+const phrasing=[[[1,23.45]],[[2]],[[2]],[[3]],[[2]],[[3]],[[2,52.37]],[[2]],[[3]],[[3,67.72]],[[2],[4,75.17]],[[3]],[[3]],[[1,91.77],[4,94.1]],[[2,121.91]],[[1]],[[1,131.51],[3,134.23],[5,136.17]],[[2]],[[2]],[[2,150.69]],[[3]],[[3]],[[3]],[[4],[5,173.36]],[[3]],[[2,185.36]],[[2]],[[1]],[[2]],[[2]],[[2]],[[2]],[[2,239.57]],[[2]],[[3]],[[2]],[[2]],[[3]],[[1,269.34],[4,271.72]],[[2]],[[3],[5]],[[2],[4,290.96,300.56]]]
+const repeatAt=wordStarts.at(-1)[0],finish=releases.at(-1)
+const rests=[[0,wordStarts[0][0],0,'Intro']]
+for(let i=1;i<wordStarts.length;i++){
+ const start=releases[i-1],end=wordStarts[i][0]
+ if(end<=start)continue
+ const name=i===wordStarts.length-1?'Repeat last line':end-start>10?'Instrumental':end-start<1.2?'Breathe':'Pause'
+ rests.push([start,end,Math.min(i,wordStarts.length-2),name])
+}
 function stampText(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
 function marker(group,label,end=false){
  const el=document.createElement('p')
  el.className='marker'+(end?' end':'');el.lang='en';el.textContent=label;group.append(el)
 }
-const phrasing=[[[1, 23.64]], [[2, 28.9]], [[2, 32.06]], [[3, 38.26]], [[2, 41.94]], [[3, 47.14]], [[2, 52.58]], [[2, 57.2]], [[3, 62.96]], [[3, 68.66]], [[2, 72.66], [4, 75.5]], [[3, 82.95]], [[3, 87.28]], [[2, 91.94], [4, 94.36]], [[2, 122.24]], [[1, 125.6]], [[2, 131.72], [5, 135.2]], [[2, 140.82]], [[2, 146.68]], [[2, 151.08]], [[3, 156.94]], [[3, 161.02]], [[3, 165.84]], [[4, 173.62]], [[3, 180.56]], [[2, 183.84]], [[2, 189.54]], [[1, 192.76]], [[2, 220.45]], [[2, 224.78]], [[2, 229.18]], [[2, 234.24]], [[2, 239.86]], [[2, 244.38]], [[3, 248.92]], [[2, 253.16]], [[2, 260.32]], [[3, 263]], [[3, 271.98]], [[2, 278.34]], [[3, 282.56], [6, 284.36]], [[2, 288.84, 298.4], [4, 291.12, 300.7]]]
-// Approximate word entries in seconds, aligned to phrase breaks and nearby
-// dips in the guide vocal. The extra row is the repeat of the final line.
-const wordStarts=[[21.9, 23.64, 24.7], [26.0, 27.5, 28.9, 29.36], [30.0, 31.08, 32.06, 33.76], [35.0, 36.22, 37.14, 38.26, 38.96], [40.0, 41.02, 41.94, 43.48], [45.0, 45.56, 46.38, 47.14, 47.92], [49.0, 50.58, 52.58, 53.2], [54.0, 55.32, 57.2, 57.84, 58.84], [61.1, 61.74, 62.54, 62.96, 63.56, 64.42], [65.0, 66.0, 66.82, 68.66, 69.3], [70.0, 71.36, 72.66, 74.38, 75.5, 77.16], [80.7, 81.74, 82.48, 82.95, 83.64], [84.0, 85.42, 86.56, 87.28, 88.46], [89.0, 91.14, 91.94, 93.58, 94.36, 95.54, 96.38], [120.2, 121.56, 122.24, 123.24], [124.0, 125.6, 126.58, 127.88], [129.0, 130.74, 131.72, 132.82, 133.96, 135.2, 136.28], [138.0, 139.42, 140.82, 141.98], [143.0, 144.48, 146.68, 146.98, 147.5], [148.0, 149.02, 151.08, 152.7], [154.0, 155.08, 155.94, 156.94, 157.4], [159.9, 160.42, 160.74, 161.02, 161.64, 162.24], [163.0, 163.94, 164.98, 165.84, 167.04], [168.0, 169.4, 170.78, 171.98, 173.62, 174.8, 175.7], [179.1, 179.66, 180.22, 180.56, 181.48], [182.0, 182.86, 183.84, 184.74, 185.64], [187.0, 188.92, 189.54, 190.24], [191.0, 192.76], [218.7, 219.58, 220.45, 221.0, 221.42], [222.0, 223.36, 224.78, 225.98], [227.0, 228.16, 229.18, 230.8], [232.0, 233.64, 234.24, 235.64], [237.0, 238.44, 239.86, 241.48], [243.0, 243.62, 244.38, 245.28], [246.0, 247.36, 248.3, 248.92, 250.02], [251.0, 251.9, 253.16, 254.78], [258.3, 259.44, 260.32, 260.62, 260.78], [261.0, 261.84, 262.24, 263.0, 264.84, 265.7], [267.0, 269.52, 270.38, 271.98, 272.78, 273.98, 275.06], [277.5, 278.04, 278.34, 278.92, 279.54], [280.0, 281.04, 281.62, 282.56, 283.12, 283.72, 284.36, 285.4], [286.0, 287.38, 288.84, 289.74, 291.12, 292.44, 293.64], [296.6, 297.54, 298.4, 299.34, 300.7, 301.72, 303.0]]
 const panel=$('lines'),rows=[]
 let following=true,active=-1
 for(const verse of verses){
  const group=document.createElement('div')
  for(const [stamp,line] of verse){
-  const t=stamp-34,b=document.createElement('button'),time=document.createElement('span')
-  time.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+  const t=wordStarts[rows.length][0],b=document.createElement('button'),time=document.createElement('span')
+  time.textContent=stampText(t)
   const words=document.createElement('span'),breaths=[]
   words.className='words'
   const cuts=phrasing[rows.length]
@@ -349,8 +348,8 @@ for(const verse of verses){
    words.append(line.slice(cursor,match.index))
    if(cut){
     const mark=document.createElement('b')
-    mark.className='breath';mark.append(word);words.append(mark)
-    breaths.push({mark,times:cut.slice(1)})
+    mark.className=cut.length>1?'breath':'flow';mark.append(word);words.append(mark)
+    if(cut.length>1)breaths.push({mark,index,times:cut.slice(1)})
    }else words.append(word)
    cursor=match.index+match[0].length
   }
@@ -364,13 +363,13 @@ for(const verse of verses){
     return
    }
    player.currentTime=t;clearTimeout(resumeTimer);browsing=false;sync(true);player.play().catch(()=>{})}
-  const gap=rests.find(r=>r[2]===t&&r[3]!=='Repeat last line')
-  if(gap)marker(group,(gap[0]===0?'▶ Start':gap[3]==='Instrumental'?'Ⅱ Pause · Music only':'Ⅱ '+gap[3])+'  ·  '+(gap[0]?'Resume at ':'')+stampText(Math.round(gap[1])))
-  group.append(b);rows.push({t,b,breaths,tokens:[...words.querySelectorAll('.word')]})
+  const gap=rests.find(r=>r[2]===rows.length&&r[1]-r[0]>=1&&r[3]!=='Repeat last line')
+  if(gap)marker(group,(gap[0]===0?'▶ Start':gap[3]==='Instrumental'?'Ⅱ Pause · Music only':'Ⅱ '+gap[3])+'  ·  '+(gap[0]?'Resume at ':'')+stampText(gap[1]))
+  group.append(b);rows.push({t,originalStamp:stamp-34,b,breaths,tokens:[...words.querySelectorAll('.word')]})
  }
  panel.append(group)
 }
-marker(panel,'↻ Repeat last line at 4:57')
+marker(panel,'↻ Repeat last line at 4:56')
 marker(panel,'■ Stop singing at 5:04 · Music continues',true)
 let singing
 // Store only local annotations. Anchor by line time and word position across keys.
@@ -380,7 +379,7 @@ let marking=false,stored=true,notes={}
 try{notes=JSON.parse(localStorage.getItem(noteKey)||'{}')||{}}catch{stored=false}
 rows.forEach((row,i)=>row.tokens.forEach((word,k)=>{
  if(k>=wordStarts[i].length)return
- const id=row.t+'-'+k
+ const id=row.originalStamp+'-'+k
  word.dataset.anchor=id
  anchors.set(id,{row,word,time:wordStarts[i][k]})
  if(Object.hasOwn(notes,id))word.classList.add('flagged')
@@ -457,7 +456,7 @@ $('exportNotes').onclick=()=>{
 }
 updateCount()
 function highlightWord(kind,i,t){
- const times=wordStarts[t>=296.6?rows.length:i]
+ const times=wordStarts[t>=repeatAt?rows.length:i]
  const next=kind==='sing'?rows[i].tokens[times.findLastIndex(start=>start<=t)]:null
  if(next===singing)return
  singing?.classList.remove('singing')
@@ -469,32 +468,40 @@ function cueAt(t){
  const gap=rests.find(([start,end])=>t>=start&&t<end)
  if(gap){
   const [start,end,line,name]=gap,left=Math.ceil((end-t)*100/speed)
+  if(end-start<.8)return ['wait','Breathe','Next line',line]
   const action=!start?'Intro':name==='Breathe'?'Breathe':'Ⅱ Pause'
   const next=name==='Repeat last line'?'Repeat':start?'Resume':'Start'
-  return ['wait',left<=3&&end-start>3?'Get ready':action,next+' in '+left+'s',rows.findIndex(r=>r.t===line)]
+  return ['wait',left<=3&&end-start>3?'Get ready':action,next+' in '+left+'s',line]
  }
- const last=rests.filter(r=>r[1]<=t).at(-1)
- const i=wordStarts.slice(0,rows.length).findLastIndex(times=>times[0]<=t)
- const next=rests.find(r=>r[0]>t)
- const label=t>=296.6?'↻ Sing again':t-last[1]<1.6?(last[0]?'▶ Resume':'▶ Start singing'):'♪ Sing'
+ const last=rests.findLast(r=>r[1]<=t)
+ const i=Math.min(rows.length-1,wordStarts.findLastIndex(times=>times[0]<=t))
+ const pass=t>=repeatAt?1:0
+ const times=pass?wordStarts.at(-1):wordStarts[i]
+ const breath=rows[i].breaths.find(c=>t>=c.times[pass]&&t<times[c.index])
+ if(breath)return ['breath','Breathe','Continue this line',i]
+ const next=rests.find(r=>r[0]>t&&r[1]-r[0]>=.8)
+ const label=t>=repeatAt?'↻ Sing again':last[1]-last[0]>=.8&&t-last[1]<1.6?(last[0]?'▶ Resume':'▶ Start singing'):'♪ Sing'
  const left=((next?next[0]:finish)-t)*100/speed
  const upcoming=!next?'Stop':next[3]==='Breathe'?'Breathe':'Pause'
- return ['sing',label,left<=3?upcoming+' in '+Math.ceil(left)+'s':t>=296.6?'Last time':i===rows.length-1?'First time · Repeat once':'Line '+(i+1)+' of '+rows.length,i]
+ return ['sing',label,left<=3?upcoming+' in '+Math.ceil(left)+'s':t>=repeatAt?'Last time':i===rows.length-1?'First time · Repeat once':'Line '+(i+1)+' of '+rows.length,i]
 }
 let resumeTimer,browsing=false
 const motion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
 function sync(force=false){
  if(!track||player.readyState===0)return
- const [kind,action,detail,i]=cueAt(player.currentTime)
- highlightWord(kind,i,player.currentTime)
+ const clock=player.currentTime
+ const [kind,action,detail,i]=cueAt(clock)
+ highlightWord(kind,i,clock)
  const cue=$('cue')
  if(cue.dataset.kind!==kind)cue.dataset.kind=kind
  if($('action').textContent!==action)$('action').textContent=action
  if($('detail').textContent!==detail)$('detail').textContent=detail
  if(active!==i)rows[active]?.breaths.forEach(({mark})=>mark.classList.remove('now'))
- rows[i]?.breaths.forEach(({mark,times})=>{
-  const near=times.some(t=>player.currentTime>=t-.45&&player.currentTime<t+.22)
-  mark.classList.toggle('now',kind==='sing'&&near)
+ rows[i]?.breaths.forEach(({mark,times,index})=>{
+  const pass=clock>=repeatAt?1:0
+  const end=wordStarts[pass?rows.length:i][index]
+  const near=clock>=times[pass]-.18&&clock<end
+  mark.classList.toggle('now',kind!=='wait'&&near)
  })
  const cls=kind==='wait'?'next':'current'
  if(active===i&&!force&&(!rows[i]||rows[i].b.classList.contains(cls)))return
@@ -528,7 +535,7 @@ function browse(){
 for(const ev of ['wheel','touchmove'])panel.addEventListener(ev,browse,{passive:true})
 player.addEventListener('play',reveal)
 let cueTimer
-player.addEventListener('playing',()=>{clearInterval(cueTimer);cueTimer=setInterval(()=>sync(),60)})
+player.addEventListener('playing',()=>{clearInterval(cueTimer);cueTimer=setInterval(()=>sync(),25)})
 for(const ev of ['pause','ended','emptied'])player.addEventListener(ev,()=>{clearInterval(cueTimer);sync()})
 player.addEventListener('timeupdate',()=>sync())
 player.addEventListener('seeked',()=>sync(true))
