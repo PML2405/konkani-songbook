@@ -4,19 +4,33 @@
 
 Nine Roman Konkani love songs and wedding toasts, with inline video, tap-to-seek lyrics, automatic scrolling and two PDF editions. The whole project lives here, including the recordings, artwork, fonts and build tools.
 
-Song six also has a [Kannada-script sing-along for Denzil and Ravina](https://pml2405.github.io/konkani-songbook/denzil-and-ravina.html) with a backing track or [the original vocals](https://pml2405.github.io/konkani-songbook/denzil-and-ravina-vocals.html).
+## Continue this project with another AI
 
-## Continue from any device
+**Share just this repository URL** with an assistant that can open GitHub.
 
-Share the [website](https://pml2405.github.io/konkani-songbook/) with a web-enabled assistant. The footer links to the guide, AI context and GitHub. If the assistant can only read one page, share [the guide directly](https://pml2405.github.io/konkani-songbook/project.html).
+```text
+https://github.com/PML2405/konkani-songbook
+```
 
-[Copy the new-chat prompt](https://pml2405.github.io/konkani-songbook/project.html#continue-with-an-ai-from-any-device) · [Read the project history and verification notes](https://pml2405.github.io/konkani-songbook/project.html#project-history)
+The next assistant should read [CONTEXT.md](CONTEXT.md) and [AGENTS.md](AGENTS.md) on the latest `main` before editing. The guide records the project history, current features, musical decisions, source files, known limitations and release checks. Add your next request so the assistant knows what to change.
 
-For changes, connect an assistant with GitHub write access or use a [browser-based Codespace](https://codespaces.new/PML2405/konkani-songbook). The public link alone grants read access.
+[One-page handoff](https://pml2405.github.io/konkani-songbook/project.html) · [Raw context](https://raw.githubusercontent.com/PML2405/konkani-songbook/main/CONTEXT.md) · [Copy a starter prompt](https://pml2405.github.io/konkani-songbook/project.html#continue-with-an-ai-from-any-device) · [History](CONTEXT.md#project-history)
+
+The [website](https://pml2405.github.io/konkani-songbook/) also links to this guide in its footer. The public links give read access. Publishing requires authorized write access. Private browser notes and local files stay on the device.
+
+## Denzil and Ravina
+
+| Open | Use it for |
+| --- | --- |
+| [Standard player](https://pml2405.github.io/konkani-songbook/denzil-and-ravina.html) | Kannada-script Konkani lyrics, backing track and [original guide vocals](https://pml2405.github.io/konkani-songbook/denzil-and-ravina-vocals.html) |
+| [Pitch changer](https://pml2405.github.io/konkani-songbook/pitch.html) | Word highlighting, breaths, key and tempo controls, focus view, restart and personal notes |
+| [Practice maintenance guide](CONTEXT.md#practice-player-maintenance) | How to change a word, preserve note IDs and align the two recording clocks |
+
+The tune comes from Wilroy and Janice. Keep the Denzil and Ravina adaptation in song ID 5 under `alternate.verses` in [songs.json](songs.json). The pitch player's own design, JavaScript and word timings live in [tools/pitch.html](tools/pitch.html). The build writes the root `pitch.html` and standard pages. Check the [browser checklist](CONTEXT.md#practice-player-checks) after changes.
 
 ## Quick start
 
-Edit [songs.json](songs.json) for lyrics, [app.js](app.js) for playback or [style.css](style.css) for appearance. The [guide](CONTEXT.md) explains the data format and publishing workflow.
+Edit [songs.json](songs.json) for lyrics, [app.js](app.js) for standard playback or [style.css](style.css) for appearance. The [guide](CONTEXT.md) explains the data format and publishing workflow.
 
 ```sh
 python -m pip install -r requirements.txt
