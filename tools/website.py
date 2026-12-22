@@ -3,6 +3,8 @@
 from hashlib import sha256
 from html import escape as h
 
+import json
+
 import markdown
 from catalog import BASE as base
 from catalog import ROOT as root
@@ -78,7 +80,8 @@ def render_song(i, s, backing=False):
             couple = h(version["title"].replace(" and ", " & "))
             current = ' aria-current="page"' if filename == slug else ""
             switch += f'<a href="{filename}"{current}><span>{label}</span><span>{couple}</span></a>'
-        switch += "</nav>"
+        pitch = "pitch.html?vocals" if slug == original["alternate"]["withVocals"]["page"] else "pitch.html"
+        switch += f'<a class="practice" href="{pitch}">Pitch changer · Denzil &amp; Ravina</a></nav>'
     kind = "audio" if backing else "video"
     filetype = "M4A" if backing else "MP4"
     lang = "kok-Knda" if backing else "kok-Latn"
@@ -126,12 +129,14 @@ for i, s in enumerate(songs):
     title = h(s["title"])
     artist = h(s["artist"])
     slug = s["page"]
+    choices = ""
     alternate = ""
     if "alternate" in s:
+        choices = '<nav class="choices" aria-label="Denzil and Ravina"><a href="denzil-and-ravina.html">Standard player</a><a href="pitch.html">Pitch changer</a></nav>'
         alternate = (
             f'<span class="alt-label">{h(s["alternate"]["title"])} · ಕನ್ನಡ</span>'
         )
-    home += f'''<li><a class="item" href="{slug}"><img src="{s["tile"]}" width="50" height="50" alt=""><div><h3>{title}</h3><p>{artist}</p>{alternate}</div><time>{time(s["duration"])}</time></a>{fav(i)}</li>'''
+    home += f'''<li><a class="item" href="{slug}"><img src="{s["tile"]}" width="50" height="50" alt=""><div><h3>{title}</h3><p>{artist}</p>{alternate}</div><time>{time(s["duration"])}</time></a>{fav(i)}{choices}</li>'''
     render_song(i, s)
     for version in audio_versions(s):
         render_song(i, version, backing=True)
@@ -153,11 +158,15 @@ page(
     "project.html",
     '<main class="project">' + guide + "</main>",
 )
+practice = next(s["alternate"] for s in songs if s["page"] == "wilroy-and-janice.html")
+template = (root / "tools/pitch.html").read_text(encoding="utf-8")
+lyrics = json.dumps(practice["verses"], ensure_ascii=False).replace("<", r"\u003c")
+(root / "pitch.html").write_text(template.replace("__VERSES__", lyrics), encoding="utf-8")
 (root / "sitemap.xml").write_text(
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
     + "".join(
         "<url><loc>" + base + name + "</loc></url>"
-        for name in ["", "project.html"]
+        for name in ["", "project.html", "pitch.html"]
         + [v["page"] for s in songs for v in [s, *audio_versions(s)]]
     )
     + "</urlset>"

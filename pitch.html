@@ -1,0 +1,349 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Denzil and Ravina · Pitch changer · Konkani Songbook</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ea;color:#143739;font:16px system-ui}main{max-width:610px;margin:5vh auto;padding:20px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:24px}strong,small{font-weight:650;letter-spacing:.1em;text-transform:uppercase;font-size:11px}h1{font:38px Georgia;margin:0 0 20px;overflow-wrap:anywhere}button,a,label,select{font:600 14px system-ui;cursor:pointer;color:inherit;border:1px solid #c9cec5;background:transparent;border-radius:30px;padding:11px 16px;text-decoration:none;display:inline-block}button:hover,a:hover,label:hover,button.active{background:#d1e9d9}button:disabled{opacity:.42;cursor:default}section{background:#103c3e;color:#fff;border-radius:24px;margin:20px 0;padding:26px;text-align:center}section small{color:#b2dbcd}section button{color:#fff;border-color:#568380}section button:hover,section button.active{background:#c4f297;color:#12383a}#key{font:58px Georgia;color:#cff8a7}#steps{margin-top:5px;font-size:14px}.round{font:30px system-ui;width:54px;height:54px;padding:0}#keys{margin:26px 0}#presets{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}audio{width:100%;margin:20px 0 0}#status{font-size:14px;min-height:21px}#save{background:#103c3e;color:white}footer{font-size:13px;color:#536866;line-height:1.6;margin-top:20px}select{max-width:150px} [hidden]{display:none!important}@media(max-width:480px){section{padding:20px 12px}#key{font-size:37px}button,a,label,select{padding:10px 11px;font-size:13px}main{margin:1vh auto}h1{font-size:32px}.round{width:46px;height:46px}}
+
+#lyrics{margin:16px 0 22px}#lyrics h2{font:26px Georgia;margin:0}
+#lyrics p{font-size:13px;margin:6px 0 12px}
+#lines{max-height:43vh;overflow:auto;background:#fffdf8;border-radius:16px;padding:8px;overscroll-behavior:contain}
+#lines button{width:100%;border:0;border-radius:10px;display:flex;align-items:baseline;gap:12px;text-align:left;font:18px/1.65 system-ui;padding:9px}
+#lines button.current{background:#103c3e;color:#cff8a7}
+#lines span{font:12px system-ui;font-variant-numeric:tabular-nums;opacity:.8}
+#lines div+div{border-top:1px solid #deded1;margin-top:10px;padding-top:10px}
+#follow{padding:7px 12px}
+@media(max-width:480px){main{margin-top:0;padding:14px}header,h1{margin-bottom:10px}section{margin:12px 0;padding:12px}#keys{margin:12px 0}audio{margin-top:10px}}
+
+#cue{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 14px;border-radius:14px;margin:10px 0;background:#f9e3ac;color:#60400c}
+#cue[data-kind=sing]{background:#c4f297;color:#143739}
+#cue[data-kind=stop]{background:#ffd8c9;color:#732c19}
+#action{font-size:18px}#detail{font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
+#lines .marker{font:700 12px system-ui;letter-spacing:.04em;padding:8px 10px;color:#855113;background:#fff2ce;border-radius:8px;margin:5px 0}
+#lines .end{background:#ffe1d4;color:#782f1d}
+#lines button.next{background:#f8edcd;box-shadow:inset 4px 0 #d69627}
+#lines .marker+button{border-top:0}
+#lines{max-height:min(39vh,calc(100dvh - 195px))}
+#lines .words{font:inherit;opacity:1;min-width:0}
+.breath{white-space:nowrap;font-weight:inherit}
+.breath::after,.sample{content:"/";font:900 20px system-ui;color:#a8420a;padding:0 4px;margin-left:3px;border-radius:5px;background:#ffebcb}
+.current .breath::after{color:#ffcc83;background:transparent}
+.current .breath.now::after{background:#ffce7a;color:#103c3e;box-shadow:0 0 0 2px #ffce7a}
+nav{display:flex;background:#e4e8dc;border-radius:24px;padding:4px;margin-bottom:20px}
+nav a{flex:1;border:none;text-align:center;padding:11px 4px}
+nav [aria-current]{background:#103c3e;color:white}
+footer a{padding:5px;border:none;text-decoration:underline;font-size:12px}
+</style>
+<main>
+<header><a href="./">← All songs</a><button id=openFile>＋ Open audio</button><input type=file accept="audio/*,video/mp4" hidden id=file></header>
+<nav aria-label="Choose player"><a id=standard href="denzil-and-ravina.html">Standard player</a><a aria-current=page href="pitch.html">Pitch changer</a></nav>
+<h1 id=titleText>Denzil and Ravina</h1>
+<div id=tracks><button id=music>Music only</button> <button id=voice>With vocals</button></div>
+<section>
+<small id=detected>Detecting key…</small>
+<div class=line id=keys><button class=round id=down aria-label="Lower one semitone">−</button><div><div id=key>…</div><div id=steps>Original</div></div><button class=round id=up aria-label="Raise one semitone">+</button></div>
+<div id=presets><button data-n="-2">Whole step ↓</button><button data-n="-1">Half step ↓</button><button data-n="0">Original</button></div>
+<audio controls preload=auto></audio>
+</section>
+<div id=lyrics>
+<div class=line><h2>Lyrics</h2><button id=follow aria-pressed=true class=active>Auto-scroll on</button></div>
+<p id=hint>Tap a lyric to start there. Follow the cues as the music plays.</p>
+<div style="font-size:14px"><b class=sample>/</b> Quick breath or phrase break</div>
+<div id=cue><b id=action></b><span id=detail></span></div>
+<div id=lines lang=kok-Knda></div></div>
+<div class=line><select id=override aria-label="Original key"></select><a id=save hidden>Save audio ↓</a></div>
+<p id=status role=status></p>
+<footer>Each tap changes the key by one semitone and keeps the tempo. If the estimate sounds off, choose the original key in the menu. Files you open stay on this device. Breath marks are approximate.<br><a href="project.html">Guide</a><a href="songbook.pdf">Songbook PDF</a><a href="print.pdf">Print lyrics</a><a href="songs.json">Catalog</a><a href="CONTEXT.md">Context</a></footer>
+</main>
+<script id=worker type=text/plain>
+onmessage=({data:{channels,rate,shift,size}})=>{
+ const x=channels[0],N=x.length,C=channels.length
+ if(shift===null){
+  const hop=Math.max(1,Math.round(rate/8000)),len=2048,win=Float32Array.from({length:len},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/len))
+  const chroma=new Float64Array(12),frame=new Float32Array(len)
+  let count=0
+  for(let k=0;k<240;k++){
+   const start=Math.floor((N-len*hop)*(k+.5)/240)
+   if(start<0)break
+   for(let i=0;i<len;i++)frame[i]=x[start+i*hop]*win[i]
+   let bins=new Float64Array(12)
+   for(let m=32;m<84;m++){
+    const a=2*Math.cos(2*Math.PI*440*2**((m-69)/12)*hop/rate)
+    let u=0,v=0
+    for(let i=0;i<len;i++){let w=frame[i]+a*u-v;v=u;u=w}
+    bins[m%12]+=Math.sqrt(Math.max(0,u*u+v*v-a*u*v))
+   }
+   let sum=bins.reduce((a,b)=>a+b)
+   if(sum<1)continue
+   count++
+   bins.forEach((b,i)=>chroma[i]+=b/sum)
+  }
+  const scores=[]
+  for(const profile of [[5,2,3.5,2,4.5,4,2,4.5,2,3.5,1.5,4],[5,2,3.5,4.5,2,4,2,4.5,3.5,2,4,1.5]]){
+   let mean=profile.reduce((a,b)=>a+b)/12,norm=Math.sqrt(profile.reduce((s,v)=>s+(v-mean)**2,0))
+   for(let i=0;i<12;i++)scores.push(profile.reduce((s,v,j)=>s+(v-mean)*chroma[(i+j)%12],0)/norm)
+  }
+  postMessage({estimate:count?scores.indexOf(Math.max(...scores)):-1});return
+ }
+ // Overlap-add with a common stereo alignment, then resample to the target pitch.
+ const ratio=2**(shift/12),H=Math.round(rate*.038),R=Math.round(rate*.012)
+ const buf=new ArrayBuffer(44+size*C*2),d=new DataView(buf)
+ const str=(i,s)=>[...s].forEach((c,j)=>d.setUint8(i+j,c.charCodeAt(0)))
+ str(0,'RIFF');d.setUint32(4,buf.byteLength-8,true);str(8,'WAVEfmt ');d.setUint32(16,16,true)
+ ;[1,C,rate,rate*2*C,2*C,16].forEach((v,i)=>[2,3].includes(i)?d.setUint32(i===2?24:28,v,true):d.setUint16([20,22,0,0,32,34][i],v,true))
+ str(36,'data');d.setUint32(40,N*C*2,true)
+ const out=new Int16Array(buf,44),fade=Float32Array.from({length:H},(_,i)=>.5-.5*Math.cos(Math.PI*i/H))
+ let prev=0
+ for(let t=0;t<size;t+=H){
+  let center=Math.round(t/ratio),pos=center,score=-2
+  const test=(p,stride)=>{
+   let a=0,b=1e-8,c=1e-8
+   for(let i=0;i<H;i+=stride){let u=x[prev+H+i],v=x[p+i];a+=u*v;b+=u*u;c+=v*v}
+   return a/Math.sqrt(b*c)-.04*Math.abs(p-center)/R
+  }
+  if(t&&prev+2*H<N&&center+H+R<N){
+   for(let p=center-R;p<=center+R;p+=4){let s=test(p,16);if(s>score){score=s;pos=p}}
+   let coarse=pos;score=-2
+   for(let p=coarse-5;p<=coarse+5;p++){let s=test(p,3);if(s>score){score=s;pos=p}}
+  }
+  for(let ch=0;ch<C;ch++){
+   let y=channels[ch]
+   for(let i=0;i<H&&t+i<size;i++){
+    let v=y[pos+i]||0
+    if(t&&prev+H+i<N)v=v*fade[i]+y[prev+H+i]*(1-fade[i])
+    out[(t+i)*C+ch]=Math.max(-32768,Math.min(32767,Math.round(v*32767)))
+   }
+  }
+  prev=pos
+ }
+ postMessage({buf},[buf])
+}
+</script>
+<script>
+const $=s=>document.getElementById(s),player=document.querySelector('audio'),msg=$('status'),menu=$('override'),save=$('save')
+const names='C D♭ D E♭ E F G♭ G A♭ A B♭ B'.split(' ')
+const label=(k,n=0)=>k<0?'Unknown':names[(k+n+12)%12]+(k>=12?' minor':' major')
+menu.add(new Option('Auto key','auto'))
+for(let i=0;i<24;i++)menu.add(new Option(label(i),i))
+const workerURL=URL.createObjectURL(new Blob([$('worker').textContent],{type:'text/javascript'}))
+let audio,source,track,estimate=-1,n=0,job=0,worker,ready=false,url,timer
+const original=()=>menu.value==='auto'?estimate:+menu.value
+function display(){
+ $('detected').textContent=ready?'Estimated key · '+label(estimate):'Detecting key…'
+ $('key').textContent=ready?(original()<0?'Set key':label(original(),n)):'…'
+ $('steps').textContent=n?(n>0?'+':'')+n+' semitone'+(Math.abs(n)==1?'':'s'):'Original'
+ menu.disabled=!ready
+ document.querySelectorAll('section button').forEach(b=>{
+ b.disabled=!ready||(b.id==='down'&&n===-12)||(b.id==='up'&&n===12)
+ b.classList.toggle('active',Number(b.dataset.n)===n)
+ })
+ if(source)save.download=$('titleText').textContent+(track?' - '+track:'')+' - '+(original()<0?n+' semitones':label(original(),n))+'.'+(n?(track&&[-1,-2].includes(n)?'m4a':'wav'):source.name.split('.').pop())
+}
+// Site links use the untrimmed timeline. Practice recordings omit the first 34 seconds.
+let entry=Math.max(0,(Number(location.hash.match(/^#t=(\d+)/)?.[1])||0)-34)
+function recording(kind,shift){
+ return 'media/practice/'+kind+'-'+['d','db','c'][-shift]+'.m4a'
+}
+$('standard').onclick=()=>{
+ const page=track==='vocals'?'denzil-and-ravina-vocals.html':'denzil-and-ravina.html'
+ $('standard').href=page+(track&&player.currentTime&&!player.ended?'#t='+Math.floor(player.currentTime+34):'')
+ player.pause()
+}
+player.onerror=()=>{if(player.src)msg.textContent='Playback failed. Choose the track again or try the standard player.'}
+function install(blob){
+ const time=entry||player.currentTime||0,playing=!player.paused
+ entry=0
+ if(url)URL.revokeObjectURL(url)
+ $('lines').inert=false
+ url=typeof blob==='string'?null:URL.createObjectURL(blob)
+ player.src=url||blob;save.href=player.src;save.hidden=false
+ player.onloadedmetadata=()=>{if(time<player.duration)player.currentTime=time;sync(true);if(playing)player.play().catch(()=>{})}
+ msg.textContent=n?'Tempo unchanged · '+(n<0?'Lowered':'Raised')+' by '+Math.abs(n)+(Math.abs(n)===1?' semitone':' semitones'):'Ready to play'
+ display()
+}
+function cancel(){clearTimeout(timer);worker?.terminate();save.hidden=true;return ++job}
+function compute(data,shift,id){
+ worker=new Worker(workerURL)
+ worker.onerror=()=>{msg.textContent='Processing failed. Try a shorter audio file.'}
+ worker.onmessage=({data})=>{
+ if(id!==job)return
+ worker.terminate()
+ if(shift===null){estimate=data.estimate;ready=true;display();render(id)}
+ else install(new Blob([data.buf],{type:'audio/wav'}))
+ }
+ let channels=Array.from({length:shift===null?1:data.numberOfChannels},(_,i)=>data.getChannelData(i))
+ worker.postMessage({channels,rate:data.sampleRate,shift,size:audio.length})
+}
+async function load(kind,file){
+ let id=cancel()
+ const keep=kind&&track&&ready
+ if(!keep){n=0;player.pause();player.removeAttribute('src');player.load()}
+ track=kind;ready=false;
+ $('lyrics').hidden=!kind
+ $('hint').textContent=kind==='vocals'?'The Wilroy and Janice recording uses different words. Follow the tune with these adapted lyrics.':'Tap a lyric to start there. Follow the cues as the music plays.'
+ $('lines').inert=true;menu.value='auto';audio=null
+ $('music').classList.toggle('active',kind==='instrumental');$('voice').classList.toggle('active',kind==='vocals')
+ $('titleText').textContent=file?file.name.replace(/\.[^.]+$/,''):'Denzil and Ravina'
+ msg.textContent='Analysing the recording…';display()
+ try{
+ source=file||{name:recording(kind,0)}
+ if(kind){
+  // The built-in recordings were analysed in advance. Stream presets directly on phones.
+  estimate=2;ready=true;display();return render(id)
+ }
+ const context=new OfflineAudioContext(2,1,44100)
+ const decoded=await context.decodeAudioData(await source.arrayBuffer())
+ if(id!==job)return
+ audio=decoded;compute(audio,null,id)
+ }catch(e){if(id===job){msg.textContent='Cannot read this file. Try MP3, WAV or M4A.';$('detected').textContent='Audio unavailable'}}
+}
+async function render(id){
+ if(id!==job)return
+ try{
+ if(track&&[0,-1,-2].includes(n))return install(recording(track,n))
+ if(!n)return install(source)
+ if(!audio){
+  const response=await fetch(source.name)
+  if(!response.ok)throw Error('Recording unavailable')
+  const decoded=await new OfflineAudioContext(2,1,44100).decodeAudioData(await response.arrayBuffer())
+  if(id!==job)return
+  audio=decoded
+ }
+ const ctx=new OfflineAudioContext(Math.min(2,audio.numberOfChannels),Math.ceil(audio.length/2**(n/12)),audio.sampleRate)
+ const s=ctx.createBufferSource();s.buffer=audio;s.playbackRate.value=2**(n/12);s.connect(ctx.destination);s.start()
+ const changed=await ctx.startRendering()
+ if(id===job)compute(changed,n,id)
+ }catch(e){if(id===job)msg.textContent='Could not shift this recording. Try a shorter track.'}
+}
+function setPitch(v){
+ n=v;const id=cancel();display();msg.textContent='Changing pitch…';timer=setTimeout(()=>render(id),180)
+}
+$('up').onclick=()=>setPitch(n+1);$('down').onclick=()=>setPitch(n-1)
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>setPitch(+b.dataset.n))
+menu.onchange=display
+$('music').onclick=()=>load('instrumental');$('voice').onclick=()=>load('vocals')
+$('openFile').onclick=()=>$('file').click()
+$('file').onchange=e=>{if(e.target.files.length)load(null,e.target.files[0]);e.target.value=''}
+const verses=[[[55, "ಆಲ್ತಾರಿಚಾ ವೆದಿ ಮುಕಾರ್"], [60, "ಸುರ್ವಾತ್ ಕೆಲ್ಯಾ ನವ್ಯಾ ಜಿವಿತಾಚಿ"], [64, "ದೆವಾ ಹುಜಿರ್ ಭಾಸಾವ್ಣಿ ಘೆವುನ್"], [69, "ಬುನ್ಯಾದ್ ಘಟ್ ಕೆಲ್ಯಾ ತುಮ್ಚ್ಯಾ ಮೊಗಾಚಿ"], [74, "ಎಕಾಮೆಕಾ ಖಾತಿರ್ ಜಿವಿತ್ ಸಾರುಂಕ್"], [79, "ವಾಟ್ ಧರ್ಲಿ ತುಮಿ ನವ್ಯಾ ಜಿಣ್ಯೈಚಿ"], [83, "ಬೊಟಾಕ್ ತುಮ್ಚ್ಯಾ  ಮುದ್ಯೊ ಘಾಲ್ತಚ್"], [88, "ಘಾಂಟ್ ವಾಜ್ಲಿ ಲೊರೆತ್ ಸಾಯ್ಬಿಣಿ ಇಗೊರ್ಜೆಚಿ"]], [[94, "ಆಯ್ಚೊ ಸೊಭಿತ್ ದೀಸ್ ತುಮಿ ವಿಂಚೊನ್ ಕಾಡ್ಲೊ"], [99, "ಹೊ ದೀಸ್ ಸಗ್ಳ್ಯಾಂಕ್ ಖುಶೆಚೊ ವರ್ತೊ"], [104, "ಪಾದ್ರಿನ್ ತುಮ್ಕಾ ರೆಸ್ಪೆರಾಂತ್ ಬಾಂದುನ್,ಎಕ್ವೊಟ್ ಕೆಲೊ"]], [[113, "ಮೊಗಾಚೊ ದಿವೊ ಆಜ್ ಉಜ್ವಾಡಾನ್ ಪೆಟ್ಲೊ"], [118, "ಆಲ್ತಾರಾ ಮುಕಾರ್ ಆಜ್ ಸಾಕ್ರಾಮೆಂತ್ ಜೊಡ್ಲೊ"], [123, "ಸುಖಾದುಖಾಂತ್ ವಾಂಟೊ ಘೆತೆಲ್ಯಾಂವ್ ಮ್ಹಣ್ ತುಮಿ ಭಾಸ್ ದಿಲೊ"]], [[153, "ಡೆನ್ಜಿಲ್ ತು ಮೊಗಾಳ್ ಭುರ್ಗೊ"], [158, "ಕುಟ್ಮಾಂತ್ಲ್ಯಾ ದೊಗಾ ಕಳ್ಯಾಂತ್ ಪಯ್ಲೊ"], [163, "ಡೆಡಿಮಾಮ್ಮಿನ್ ಮೊಗಾನ್ ತಶೆಂಚ್ ಮಿತ್ ದೆಕಿನ್ ತುಕಾ ವಾಡಯ್ಲೊ"], [172, "ಘರಾಣೆ ತುಮ್ಚೆ ಖುಶಾಲ್ ದವ್ರುನ್"], [177, "ಅಶೆಂಚ್ ಸಂತೊಸಾಂತ್ ತೆ ಸದಾಂಯ್ ಭರೊ"], [182, "ತುಮ್ಚಿ ಸೊಬಾಯೆಚಿ ಅಪುರ್ಬಾಯ್ ಪೊಳೊನ್"], [188, "ಆಮಿ ಸರ್ವಾ ತುಮ್ಕಾ ಬರೆ ಮಾಗ್ತಾವ"]], [[192, "ರವಿನಾ ಸೊಭಿತ್ ಫುಲ್ ಮಾಮ್ಮಾ ಡಾಡಾಚ್ಯಾ ಭಾಗಿಂತ್ಲೆ"], [197, "ಮೊಗಾಳ್ ಭಾವಾ ಸಂಗಿಂ ಅರ್ಪುಬಾಯೆಂತ್ ವಾಡ್ಲೆ"], [202, "ಬರೆ ತುಜೆ ಗುಣ ಪಳೆವ್ನ್ ಡೆನ್ಜಿಲಾನ್ ಕಾಳ್ಜಾಂತ್ ರಿಗೊಯ್ಲೆ"], [211, "ಘೊವಾಚೆ ಘರ್ ಆಜ್ ಪೊರ್ಮಳಾನ್ ಭರ್ಲೆ"], [216, "ಸಾಸ್ಣಾಕ್ ಆಯ್ಚ್ಯಾನ್ ತು ತಾಚೆ ಜಾಲೆ"], [221, "ರೆಸ್ಪರಾಕ್ ತು ಭಾಯ್ರ್ ಸರ್ತಾನಾ"], [225, "ದುಕಾನಿಂ ರಡ್ಲೆಯ್"]], [[251, "ಸಂಸಾರಾಂತ್ ತುಮಿ ಬೊರೆ ನಾಂವ್ ಜೊಡಾತ್"], [256, "ಮೊಗಾಚೊ ರಸ್ತೊ ಚಲೊಂಕ್  ಬರೊ"], [261, "ಚಡುಣೆ ಜಾಲ್ಯಾರ್ ಸೊಸುನ್ ವರಾತ್"], [266, "ಎಕಾಮೆಕಾಚೊ ಮೋಗ್ ಕರಾತ್ ಖರೊ"], [271, "ಕೊಣೆ ಕಿತೆಂ ಮ್ಹಳ್ಯಾರ್ ಪಾಸುನ್"], [277, "ದುರ್ಸೊಣೆ ದರ್ನಸ್ತಾ ಸೊಡುನ್ ದಿಯಾತ್"], [280, "ಎಕಾಮೆಕಾಕ್ ತುಮಿ ಮೊಗಾನ್, ಮಾನಾನ್ ಲೆಕಾತ್"], [285, "ಜಾಂವ್ಕ್ ದಿವ್ನಾಕಾತ್ ಮೊಗಾಚೊ ಚುರೊ"]], [[290, "ಚಿಂತ್ಲೆಲಿ ಚಿಂತ್ನಾ, ಸೊಪ್ಣೆಲಿ ಸರ್ವ್ ಸೊಪ್ಣಾಂ,"], [295, "ತುಮ್ಚಿ ಜಾಂವ್ ಖರಿ ಆಯ್ಚ್ಯಾನ್ ತಿ ಸದಾಂ"], [301, "ಎಕ್ವಟಾಚಾ ಹ್ಯಾ ರುಕಾಕ್ ತುಮ್ಚಿ ಸೊಭಿತ್ ಫೊಳಾಂ ಜಾಂವ್"], [310, "ತುಮ್ಚೆ ಪಾಸತ್ ರಜಾರಾಂತ್ ಸಗ್ಳಿ ಮಾಗ್ತಾತ್"], [314, "ವಿವಾ ವಿವಾ ಮ್ಹಣೊನ್ ಹಿ  ಸಾವುದ್ ಹಾಂಗಾ ಸಂಪಯ್ತಾ ಹಾಂವ್"]], [[320, "ದೆವಾ ಬಾಪಾನ್  ತುಮ್ಚಾ ಎಕ್ವಟಾಚೆರ್ ಘಾಲುಂ ಆಪ್ಲೆ ಬೆಸಾಂವ್ (೨)"]]]
+// Seconds measured from the trimmed backing track. Keep songbook seek points.
+const rests=[
+ [0,21.9,21,'Intro'],
+ [60.45,61.1,60,'Breathe'],
+ [78.8,80.7,79,'Pause'],
+ [97.55,120.2,119,'Instrumental'],
+ [158.55,159.9,158,'Pause'],
+ [176.85,179.1,177,'Pause'],
+ [196.15,218.7,217,'Instrumental'],
+ [256.85,258.3,256,'Pause'],
+ [275.7,277.5,276,'Pause'],
+ [294.9,296.6,286,'Repeat last line']
+]
+const finish=304.15
+function stampText(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function marker(group,label,end=false){
+ const el=document.createElement('p')
+ el.className='marker'+(end?' end':'');el.lang='en';el.textContent=label;group.append(el)
+}
+const phrasing=[[[1, 23.64]], [[2, 28.9]], [[2, 32.06]], [[3, 38.26]], [[2, 41.94]], [[3, 47.14]], [[2, 52.58]], [[2, 57.2]], [[3, 62.96]], [[3, 68.66]], [[2, 72.66], [4, 75.5]], [[3, 82.95]], [[3, 87.28]], [[2, 91.94], [4, 94.36]], [[2, 122.24]], [[1, 125.6]], [[2, 131.72], [5, 135.2]], [[2, 140.82]], [[2, 146.68]], [[2, 151.08]], [[3, 156.94]], [[3, 161.02]], [[3, 165.84]], [[4, 173.62]], [[3, 180.56]], [[2, 183.84]], [[2, 189.54]], [[1, 192.76]], [[2, 220.45]], [[2, 224.78]], [[2, 229.18]], [[2, 234.24]], [[2, 239.86]], [[2, 244.38]], [[3, 248.92]], [[2, 253.16]], [[2, 260.32]], [[3, 263]], [[3, 271.98]], [[2, 278.34]], [[3, 282.56], [6, 284.36]], [[2, 288.84, 298.4], [4, 291.12, 300.7]]]
+const panel=$('lines'),rows=[]
+let following=true,active=-1
+for(const verse of verses){
+ const group=document.createElement('div')
+ for(const [stamp,line] of verse){
+  const t=stamp-34,b=document.createElement('button'),time=document.createElement('span')
+  time.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+  const words=document.createElement('span'),breaths=[]
+  words.className='words'
+  const cuts=phrasing[rows.length]
+  let cursor=0,index=0
+  for(const match of line.matchAll(/[^\s,]+,?/gu)){
+   index++
+   const cut=cuts.find(c=>c[0]===index)
+   if(!cut)continue
+   const mark=document.createElement('b')
+   mark.className='breath';mark.textContent=match[0]
+   words.append(line.slice(cursor,match.index),mark)
+   cursor=match.index+match[0].length
+   breaths.push({mark,times:cut.slice(1)})
+  }
+  words.append(line.slice(cursor))
+  b.append(time,words)
+  b.onclick=()=>{player.currentTime=t;clearTimeout(resumeTimer);browsing=false;sync(true);player.play().catch(()=>{})}
+  const gap=rests.find(r=>r[2]===t&&r[3]!=='Repeat last line')
+  if(gap)marker(group,(gap[0]===0?'▶ Start':gap[3]==='Instrumental'?'Ⅱ Pause · Music only':'Ⅱ '+gap[3])+'  ·  '+(gap[0]?'Resume at ':'')+stampText(Math.round(gap[1])))
+  group.append(b);rows.push({t,b,breaths})
+ }
+ panel.append(group)
+}
+marker(panel,'↻ Repeat last line at 4:57')
+marker(panel,'■ Stop singing at 5:04 · Music continues',true)
+function cueAt(t){
+ if(t>=finish)return ['stop','■ Stop singing',player.ended?'Finished':'Outro · Music only',-1]
+ const gap=rests.find(([start,end])=>t>=start&&t<end)
+ if(gap){
+  const [start,end,line,name]=gap,left=Math.ceil(end-t)
+  const action=!start?'Intro':name==='Breathe'?'Breathe':'Ⅱ Pause'
+  const next=name==='Repeat last line'?'Repeat':start?'Resume':'Start'
+  return ['wait',left<=3&&end-start>3?'Get ready':action,next+' in '+left+'s',rows.findIndex(r=>r.t===line)]
+ }
+ const last=rests.filter(r=>r[1]<=t).at(-1)
+ const i=rows.findLastIndex(r=>r.t<=t)
+ const next=rests.find(r=>r[0]>t)
+ const label=t>=296.6?'↻ Sing again':t-last[1]<1.6?(last[0]?'▶ Resume':'▶ Start singing'):'♪ Sing'
+ const left=(next?next[0]:finish)-t
+ const upcoming=!next?'Stop':next[3]==='Breathe'?'Breathe':'Pause'
+ return ['sing',label,left<=3?upcoming+' in '+Math.ceil(left)+'s':t>=296.6?'Last time':i===rows.length-1?'First time · Repeat once':'Line '+(i+1)+' of '+rows.length,i]
+}
+let resumeTimer,browsing=false
+const motion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
+function sync(force=false){
+ if(!track||player.readyState===0)return
+ const [kind,action,detail,i]=cueAt(player.currentTime)
+ const cue=$('cue')
+ if(cue.dataset.kind!==kind)cue.dataset.kind=kind
+ if($('action').textContent!==action)$('action').textContent=action
+ if($('detail').textContent!==detail)$('detail').textContent=detail
+ if(active!==i)rows[active]?.breaths.forEach(({mark})=>mark.classList.remove('now'))
+ rows[i]?.breaths.forEach(({mark,times})=>{
+  const near=times.some(t=>player.currentTime>=t-.45&&player.currentTime<t+.22)
+  mark.classList.toggle('now',kind==='sing'&&near)
+ })
+ const cls=kind==='wait'?'next':'current'
+ if(active===i&&!force&&(!rows[i]||rows[i].b.classList.contains(cls)))return
+ rows[active]?.b.classList.remove('current','next')
+ active=i
+ const b=rows[i]?.b
+ b?.classList.add(cls)
+ if(!following||browsing)return
+ const target=i===0?0:b?panel.scrollTop+b.getBoundingClientRect().top-panel.getBoundingClientRect().top-(panel.clientHeight-b.offsetHeight)*.35:panel.scrollHeight
+ panel.scrollTo({top:target,behavior:motion()})
+}
+function reveal(){
+ if(!track||!following)return
+ clearTimeout(resumeTimer);browsing=false
+ sync(true)
+ if(panel.getBoundingClientRect().bottom>innerHeight||$('cue').getBoundingClientRect().top<0)
+  $('lyrics').scrollIntoView({block:'nearest',behavior:motion()})
+}
+$('follow').onclick=()=>{
+ following=!following
+ $('follow').textContent=following?'Auto-scroll on':'Auto-scroll off'
+ $('follow').classList.toggle('active',following);$('follow').setAttribute('aria-pressed',String(following))
+ if(following)reveal()
+}
+function browse(){
+ if(!following)return
+ browsing=true
+ clearTimeout(resumeTimer)
+ resumeTimer=setTimeout(()=>{browsing=false;if(!player.paused)sync(true)},3500)
+}
+for(const ev of ['wheel','touchmove'])panel.addEventListener(ev,browse,{passive:true})
+player.addEventListener('play',reveal)
+let cueTimer
+player.addEventListener('playing',()=>{clearInterval(cueTimer);cueTimer=setInterval(()=>sync(),60)})
+for(const ev of ['pause','ended','emptied'])player.addEventListener(ev,()=>{clearInterval(cueTimer);sync()})
+player.addEventListener('timeupdate',()=>sync())
+player.addEventListener('seeked',()=>sync(true))
+window.addEventListener('resize',()=>sync(true))
+$('action').textContent='Intro';$('detail').textContent='Start in 22s'
+window.onload=()=>load(location.search==='?vocals'?'vocals':'instrumental')
+</script>
+</html>

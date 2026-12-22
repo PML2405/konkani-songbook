@@ -1,5 +1,7 @@
 """Check the files served by Pages, including what an AI sees without JavaScript."""
 
+import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -79,10 +81,24 @@ for s, page in zip(songs, printed.pages, strict=True):
     assert reader.rows == expected, name
     if "alternate" in s:
         tracks = list(audio_versions(s))
+        practice = Reader("pitch.html")
+        assert "pitch.html" in home.links and tracks[0]["page"] in home.links
+        assert BASE + "pitch.html" in pages and tracks[0]["page"] in practice.links
+        assert "pitch.html" in reader.links
+        html = Path("pitch.html").read_text(encoding="utf-8")
+        verses = json.loads(re.search(r"const verses=(.*)", html)[1])
+        assert verses == s["alternate"]["verses"]
+        marks = json.loads(re.search(r"const phrasing=(.*)", html)[1])
+        for (stamp, line), cuts in zip(sum(verses, []), marks, strict=True):
+            assert cuts and all(0 < cut[0] < len(re.findall(r"[^\s,]+", line)) for cut in cuts)
+        for mix in ("instrumental", "vocals"):
+            for key in ("d", "db", "c"):
+                assert Path(f"media/practice/{mix}-{key}.m4a").stat().st_size > 0
         tabs = {name, *(track["page"] for track in tracks)}
         assert tabs.issubset(reader.links)
         for track in tracks:
             other = Reader(track["page"])
+            assert any(urlsplit(link).path == "pitch.html" for link in other.links)
             assert tabs.issubset(other.links) and BASE + track["page"] in pages
             src = playback_url(track)
             assert src in other.links

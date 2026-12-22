@@ -88,3 +88,9 @@ article[lang="kok-Knda"] .row{padding-block:9px}
 @media(max-width:540px){.versions a{font-size:14px}.versions a span+span{font-size:11px}}
 @media(max-width:360px){.versions a{font-size:13px}.versions a span+span{font-size:10px}}
 @media(max-height:740px){.dock:has(.versions) #video.video{max-height:27vh}}
+
+#list li:has(.choices),.versions:has(.practice){flex-wrap:wrap;row-gap:4px}
+.choices{display:flex;flex-basis:100%;gap:8px;margin-bottom:14px}
+.choices a,.versions a.practice{background:var(--active);color:var(--accent);border-radius:12px;display:flex;justify-content:center;align-items:center;text-align:center;font-weight:600}
+.choices a{flex:1;font-size:14px;min-height:42px;border:1px solid var(--stroke)}
+.versions a.practice{flex:1 0 100%;font-size:13px;min-height:36px}
