@@ -44,7 +44,9 @@ The [portable songbook update](https://github.com/PML2405/konkani-songbook/commi
 - Published the 18-page illustrated edition, the nine-page dark-blue print edition and a separate replacement page for the duet. The print edition keeps one song per sheet for a printer with unavailable black ink.
 - Added a second version of song six with 42 supplied Kannada-script lines and a separate instrumental recording. It shares the original favourite and has its own link. The nine-song PDFs retain the Roman lyrics.
 
-A later update added the **With vocals** rehearsal tab. The decoded audio matched the original video’s audio exactly. The build compares both Kannada-script pages against the same 42 lyric cues and checks the links between all three tabs.
+A later update added the **With vocals** rehearsal tab. The decoded audio matched the original video’s audio exactly. The build compares both Kannada-script pages against the shared lyric cues and checks the links between all three tabs.
+
+The Denzil and Ravina lyrics were revised on both rehearsal tabs. The supplied text has eight stanzas, including a separate closing blessing marked (೨). The build checks the timed rows on both pages against the catalog. Cue times follow the original performance and are approximate.
 
 The Music only remaster restored the original instrumental intro, two breaks and outro. A comparison of the old and new files found that the old mix reduced the high melody around 4:05. In the revised file the 945–1045 Hz band from 4:05 to 4:06 measured within 0.2 dB of the original recording. The intro, breaks and outro checked within 0.3 dB of the original level in the sampled passages. The duration and lyric cues are unchanged.
 
