@@ -91,6 +91,12 @@ for s, page in zip(songs, printed.pages, strict=True):
         marks = json.loads(re.search(r"const phrasing=(.*)", html)[1])
         for (stamp, line), cuts in zip(sum(verses, []), marks, strict=True):
             assert cuts and all(0 < cut[0] < len(re.findall(r"[^\s,]+", line)) for cut in cuts)
+        starts = json.loads(re.search(r"const wordStarts=(.*)", html)[1])
+        lines = sum(verses, [])
+        for (_, line), word_times in zip(lines + lines[-1:], starts, strict=True):
+            assert len(re.findall(r"[^\s,]+", line.replace("(೨)", ""))) == len(word_times)
+        timeline = sum(starts, [])
+        assert all(a < b for a, b in zip(timeline, timeline[1:]))
         for mix in ("instrumental", "vocals"):
             for key in ("d", "db", "c"):
                 assert Path(f"media/practice/{mix}-{key}.m4a").stat().st_size > 0

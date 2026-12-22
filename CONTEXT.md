@@ -50,7 +50,7 @@ The Denzil and Ravina lyrics were revised on both rehearsal tabs. The supplied t
 
 The Music only remaster restored the original instrumental intro, two breaks and outro. A comparison of the old and new files found that the old mix reduced the high melody around 4:05. In the revised file the 945–1045 Hz band from 4:05 to 4:06 measured within 0.2 dB of the original recording. The intro, breaks and outro checked within 0.3 dB of the original level in the sampled passages. The duration and lyric cues are unchanged.
 
-Added a separate [pitch changer](https://pml2405.github.io/konkani-songbook/pitch.html) alongside the standard player. Browser checks at 320 and 1200 pixels covered both routes. Playback checks covered position transfer, key changes, switching recordings and the 42 marked lyric lines. Breath points are suggestions based on a guide vocal with different words.
+Added a separate [pitch changer](https://pml2405.github.io/konkani-songbook/pitch.html) alongside the standard player. Browser checks at 320 and 1200 pixels covered both routes. Playback checks covered position transfer, key changes, switching recordings and the 42 marked lyric lines. Yellow highlighting follows the estimated word entries, including the final repeat, and clears during breaks. Breath points and timings are suggestions based on a guide vocal with different words.
 
 ### Verification and remaining work
 
@@ -96,7 +96,7 @@ The first speech recognition pass missed most of Dees Udelo Vortho. Listening to
 
 Search for Ravina on the home page and choose **Standard player** or **Pitch changer**. The standard player keeps its three recording tabs. The pitch changer has both practice tracks, auto-scroll, countdowns, suggested breaths and an ending cue. Use Open audio for local files. Their keys are estimated in the browser and the song-specific lyrics are hidden.
 
-Edit the pitch player in `tools/pitch.html`. The build inserts the same lyrics from `songs.json`. Check the word positions in `phrasing` after changing the text. Practice audio in `media/practice/` starts 34 seconds into the standard recordings. Cue times for rests and breaths are relative to that trimmed audio. The D major originals and Rubber Band shifts to D-flat and C stream separately. Other shifts are rendered on the device and may take more memory or sound less natural.
+Edit the pitch player in `tools/pitch.html`. The build inserts the same lyrics from `songs.json`. Check the word positions in `phrasing` and estimated start seconds in `wordStarts` after changing the text. The last timing row covers the repeat. The repeat symbol is not sung. Practice audio in `media/practice/` starts 34 seconds into the standard recordings. Cue times for rests and breaths are relative to that trimmed audio. The D major originals and Rubber Band shifts to D-flat and C stream separately. Other shifts are rendered on the device and may take more memory or sound less natural.
 
 ### Standard player tabs
 

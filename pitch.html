@@ -31,6 +31,8 @@ nav{display:flex;background:#e4e8dc;border-radius:24px;padding:4px;margin-bottom
 nav a{flex:1;border:none;text-align:center;padding:11px 4px}
 nav [aria-current]{background:#103c3e;color:white}
 footer a{padding:5px;border:none;text-decoration:underline;font-size:12px}
+.word{font-weight:inherit}
+.current .singing{background:#ffdc65;color:#102d2e;border-radius:5px;box-shadow:0 0 0 2px #ffdc65}
 </style>
 <main>
 <header><a href="./">← All songs</a><button id=openFile>＋ Open audio</button><input type=file accept="audio/*,video/mp4" hidden id=file></header>
@@ -45,8 +47,8 @@ footer a{padding:5px;border:none;text-decoration:underline;font-size:12px}
 </section>
 <div id=lyrics>
 <div class=line><h2>Lyrics</h2><button id=follow aria-pressed=true class=active>Auto-scroll on</button></div>
-<p id=hint>Tap a lyric to start there. Follow the cues as the music plays.</p>
-<div style="font-size:14px"><b class=sample>/</b> Quick breath or phrase break</div>
+<p id=hint>Tap a lyric to start there. Word timing is approximate.</p>
+<div style="font-size:14px"><b class=sample>/</b> Quick breath · Yellow marks the word to sing</div>
 <div id=cue><b id=action></b><span id=detail></span></div>
 <div id=lines lang=kok-Knda></div></div>
 <div class=line><select id=override aria-label="Original key"></select><a id=save hidden>Save audio ↓</a></div>
@@ -178,7 +180,7 @@ async function load(kind,file){
  if(!keep){n=0;player.pause();player.removeAttribute('src');player.load()}
  track=kind;ready=false;
  $('lyrics').hidden=!kind
- $('hint').textContent=kind==='vocals'?'The Wilroy and Janice recording uses different words. Follow the tune with these adapted lyrics.':'Tap a lyric to start there. Follow the cues as the music plays.'
+ $('hint').textContent=kind==='vocals'?'The Wilroy and Janice recording uses different words. Follow the tune with these adapted lyrics.':'Tap a lyric to start there. Word timing is approximate.'
  $('lines').inert=true;menu.value='auto';audio=null
  $('music').classList.toggle('active',kind==='instrumental');$('voice').classList.toggle('active',kind==='vocals')
  $('titleText').textContent=file?file.name.replace(/\.[^.]+$/,''):'Denzil and Ravina'
@@ -243,6 +245,9 @@ function marker(group,label,end=false){
  el.className='marker'+(end?' end':'');el.lang='en';el.textContent=label;group.append(el)
 }
 const phrasing=[[[1, 23.64]], [[2, 28.9]], [[2, 32.06]], [[3, 38.26]], [[2, 41.94]], [[3, 47.14]], [[2, 52.58]], [[2, 57.2]], [[3, 62.96]], [[3, 68.66]], [[2, 72.66], [4, 75.5]], [[3, 82.95]], [[3, 87.28]], [[2, 91.94], [4, 94.36]], [[2, 122.24]], [[1, 125.6]], [[2, 131.72], [5, 135.2]], [[2, 140.82]], [[2, 146.68]], [[2, 151.08]], [[3, 156.94]], [[3, 161.02]], [[3, 165.84]], [[4, 173.62]], [[3, 180.56]], [[2, 183.84]], [[2, 189.54]], [[1, 192.76]], [[2, 220.45]], [[2, 224.78]], [[2, 229.18]], [[2, 234.24]], [[2, 239.86]], [[2, 244.38]], [[3, 248.92]], [[2, 253.16]], [[2, 260.32]], [[3, 263]], [[3, 271.98]], [[2, 278.34]], [[3, 282.56], [6, 284.36]], [[2, 288.84, 298.4], [4, 291.12, 300.7]]]
+// Approximate word entries in seconds, aligned to phrase breaks and nearby
+// dips in the guide vocal. The extra row is the repeat of the final line.
+const wordStarts=[[21.9, 23.64, 24.7], [26.0, 27.5, 28.9, 29.36], [30.0, 31.08, 32.06, 33.76], [35.0, 36.22, 37.14, 38.26, 38.96], [40.0, 41.02, 41.94, 43.48], [45.0, 45.56, 46.38, 47.14, 47.92], [49.0, 50.58, 52.58, 53.2], [54.0, 55.32, 57.2, 57.84, 58.84], [61.1, 61.74, 62.54, 62.96, 63.56, 64.42], [65.0, 66.0, 66.82, 68.66, 69.3], [70.0, 71.36, 72.66, 74.38, 75.5, 77.16], [80.7, 81.74, 82.48, 82.95, 83.64], [84.0, 85.42, 86.56, 87.28, 88.46], [89.0, 91.14, 91.94, 93.58, 94.36, 95.54, 96.38], [120.2, 121.56, 122.24, 123.24], [124.0, 125.6, 126.58, 127.88], [129.0, 130.74, 131.72, 132.82, 133.96, 135.2, 136.28], [138.0, 139.42, 140.82, 141.98], [143.0, 144.48, 146.68, 146.98, 147.5], [148.0, 149.02, 151.08, 152.7], [154.0, 155.08, 155.94, 156.94, 157.4], [159.9, 160.42, 160.74, 161.02, 161.64, 162.24], [163.0, 163.94, 164.98, 165.84, 167.04], [168.0, 169.4, 170.78, 171.98, 173.62, 174.8, 175.7], [179.1, 179.66, 180.22, 180.56, 181.48], [182.0, 182.86, 183.84, 184.74, 185.64], [187.0, 188.92, 189.54, 190.24], [191.0, 192.76], [218.7, 219.58, 220.45, 221.0, 221.42], [222.0, 223.36, 224.78, 225.98], [227.0, 228.16, 229.18, 230.8], [232.0, 233.64, 234.24, 235.64], [237.0, 238.44, 239.86, 241.48], [243.0, 243.62, 244.38, 245.28], [246.0, 247.36, 248.3, 248.92, 250.02], [251.0, 251.9, 253.16, 254.78], [258.3, 259.44, 260.32, 260.62, 260.78], [261.0, 261.84, 262.24, 263.0, 264.84, 265.7], [267.0, 269.52, 270.38, 271.98, 272.78, 273.98, 275.06], [277.5, 278.04, 278.34, 278.92, 279.54], [280.0, 281.04, 281.62, 282.56, 283.12, 283.72, 284.36, 285.4], [286.0, 287.38, 288.84, 289.74, 291.12, 292.44, 293.64], [296.6, 297.54, 298.4, 299.34, 300.7, 301.72, 303.0]]
 const panel=$('lines'),rows=[]
 let following=true,active=-1
 for(const verse of verses){
@@ -257,24 +262,36 @@ for(const verse of verses){
   for(const match of line.matchAll(/[^\s,]+,?/gu)){
    index++
    const cut=cuts.find(c=>c[0]===index)
-   if(!cut)continue
-   const mark=document.createElement('b')
-   mark.className='breath';mark.textContent=match[0]
-   words.append(line.slice(cursor,match.index),mark)
+   const word=document.createElement('b')
+   word.className='word';word.textContent=match[0]
+   words.append(line.slice(cursor,match.index))
+   if(cut){
+    const mark=document.createElement('b')
+    mark.className='breath';mark.append(word);words.append(mark)
+    breaths.push({mark,times:cut.slice(1)})
+   }else words.append(word)
    cursor=match.index+match[0].length
-   breaths.push({mark,times:cut.slice(1)})
   }
   words.append(line.slice(cursor))
   b.append(time,words)
   b.onclick=()=>{player.currentTime=t;clearTimeout(resumeTimer);browsing=false;sync(true);player.play().catch(()=>{})}
   const gap=rests.find(r=>r[2]===t&&r[3]!=='Repeat last line')
   if(gap)marker(group,(gap[0]===0?'▶ Start':gap[3]==='Instrumental'?'Ⅱ Pause · Music only':'Ⅱ '+gap[3])+'  ·  '+(gap[0]?'Resume at ':'')+stampText(Math.round(gap[1])))
-  group.append(b);rows.push({t,b,breaths})
+  group.append(b);rows.push({t,b,breaths,tokens:[...words.querySelectorAll('.word')]})
  }
  panel.append(group)
 }
 marker(panel,'↻ Repeat last line at 4:57')
 marker(panel,'■ Stop singing at 5:04 · Music continues',true)
+let singing
+function highlightWord(kind,i,t){
+ const times=wordStarts[t>=296.6?rows.length:i]
+ const next=kind==='sing'?rows[i].tokens[times.findLastIndex(start=>start<=t)]:null
+ if(next===singing)return
+ singing?.classList.remove('singing')
+ singing=next
+ singing?.classList.add('singing')
+}
 function cueAt(t){
  if(t>=finish)return ['stop','■ Stop singing',player.ended?'Finished':'Outro · Music only',-1]
  const gap=rests.find(([start,end])=>t>=start&&t<end)
@@ -285,7 +302,7 @@ function cueAt(t){
   return ['wait',left<=3&&end-start>3?'Get ready':action,next+' in '+left+'s',rows.findIndex(r=>r.t===line)]
  }
  const last=rests.filter(r=>r[1]<=t).at(-1)
- const i=rows.findLastIndex(r=>r.t<=t)
+ const i=wordStarts.slice(0,rows.length).findLastIndex(times=>times[0]<=t)
  const next=rests.find(r=>r[0]>t)
  const label=t>=296.6?'↻ Sing again':t-last[1]<1.6?(last[0]?'▶ Resume':'▶ Start singing'):'♪ Sing'
  const left=(next?next[0]:finish)-t
@@ -297,6 +314,7 @@ const motion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant
 function sync(force=false){
  if(!track||player.readyState===0)return
  const [kind,action,detail,i]=cueAt(player.currentTime)
+ highlightWord(kind,i,player.currentTime)
  const cue=$('cue')
  if(cue.dataset.kind!==kind)cue.dataset.kind=kind
  if($('action').textContent!==action)$('action').textContent=action
