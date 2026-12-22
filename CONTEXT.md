@@ -52,6 +52,8 @@ The Music only remaster restored the original instrumental intro, two breaks and
 
 Added a separate [pitch changer](https://pml2405.github.io/konkani-songbook/pitch.html) alongside the standard player. Browser checks at 320 and 1200 pixels covered both routes. Playback checks covered position transfer, key changes, switching recordings and the 42 marked lyric lines. Yellow highlighting follows the estimated word entries, including the final repeat, and clears during breaks. Breath points and timings are suggestions based on a guide vocal with different words.
 
+Corrected the fourth line to use ತುಮ್ಚ್ಯಾಚ್. Added personal markup to the pitch player. Use **Mark now** to capture the highlighted word or **Mark words** to tap several words without seeking. **Notes** lets you add corrections, replay lines, remove marks and export a text copy. Notes stay in browser storage on the current device and origin. They are separate from the public catalog. Browser checks cover marking, saving across a reload, export and removal.
+
 ### Verification and remaining work
 
 The initial cloud build passed. The published song-six switch, lyric seeking, auto-scroll and return to the original recording were checked in WebKit at a phone-sized viewport. Layout checks covered widths of 320, 390 and 1200 pixels. These were browser simulations. The PDF pages were rendered for visual review and the print colour values were checked.

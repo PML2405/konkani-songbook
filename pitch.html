@@ -33,6 +33,20 @@ nav [aria-current]{background:#103c3e;color:white}
 footer a{padding:5px;border:none;text-decoration:underline;font-size:12px}
 .word{font-weight:inherit}
 .current .singing{background:#ffdc65;color:#102d2e;border-radius:5px;box-shadow:0 0 0 2px #ffdc65}
+
+#marktools{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+#marktools button,#notes button{font-size:13px;padding:9px 11px}
+#marktools button[aria-pressed=true]{background:#852f55;color:white}
+#lines .flagged{box-shadow:inset 0 -3px #ef5283;border-radius:3px;background:#ffdfeb;color:#6b2240}
+#lines .flagged.singing{background:#ffdc65;color:#102d2e}
+#notes{width:min(94vw,520px);max-height:82dvh;border:0;border-radius:20px;background:#fffdf8;color:#143739;padding:18px}
+#notes::backdrop{background:#0a282bb0}
+#notes h2{margin:0;font:26px Georgia}
+#notes article{margin:15px 0;padding-top:12px;border-top:1px solid #ced7d2;overflow-wrap:anywhere}
+#notes textarea{width:100%;font:16px system-ui;padding:10px;border:1px solid #acbdb7;border-radius:10px;margin:10px 0;resize:vertical}
+#notes mark{background:#ffdfeb;color:#6b2240}
+#notes p,#markhelp{font-size:13px}
+#notes article button+button{margin-left:8px}
 </style>
 <main>
 <header><a href="./">← All songs</a><button id=openFile>＋ Open audio</button><input type=file accept="audio/*,video/mp4" hidden id=file></header>
@@ -49,6 +63,13 @@ footer a{padding:5px;border:none;text-decoration:underline;font-size:12px}
 <div class=line><h2>Lyrics</h2><button id=follow aria-pressed=true class=active>Auto-scroll on</button></div>
 <p id=hint>Tap a lyric to start there. Word timing is approximate.</p>
 <div style="font-size:14px"><b class=sample>/</b> Quick breath · Yellow marks the word to sing</div>
+<div id=marktools><button id=markMode aria-pressed=false>✎ Mark words</button><button id=markNow>Mark now</button><button id=review>Notes (0)</button></div>
+<p id=markhelp hidden role=status></p>
+<dialog id=notes aria-labelledby=notesTitle>
+<div class=line><h2 id=notesTitle>Lyric notes</h2><button id=done>Done</button></div>
+<p id=storage>Notes save in this browser only. Export a copy to keep or share.</p>
+<div id=entries></div><button id=exportNotes>Export notes ↓</button>
+</dialog>
 <div id=cue><b id=action></b><span id=detail></span></div>
 <div id=lines lang=kok-Knda></div></div>
 <div class=line><select id=override aria-label="Original key"></select><a id=save hidden>Save audio ↓</a></div>
@@ -224,7 +245,7 @@ menu.onchange=display
 $('music').onclick=()=>load('instrumental');$('voice').onclick=()=>load('vocals')
 $('openFile').onclick=()=>$('file').click()
 $('file').onchange=e=>{if(e.target.files.length)load(null,e.target.files[0]);e.target.value=''}
-const verses=[[[55, "ಆಲ್ತಾರಿಚಾ ವೆದಿ ಮುಕಾರ್"], [60, "ಸುರ್ವಾತ್ ಕೆಲ್ಯಾ ನವ್ಯಾ ಜಿವಿತಾಚಿ"], [64, "ದೆವಾ ಹುಜಿರ್ ಭಾಸಾವ್ಣಿ ಘೆವುನ್"], [69, "ಬುನ್ಯಾದ್ ಘಟ್ ಕೆಲ್ಯಾ ತುಮ್ಚ್ಯಾ ಮೊಗಾಚಿ"], [74, "ಎಕಾಮೆಕಾ ಖಾತಿರ್ ಜಿವಿತ್ ಸಾರುಂಕ್"], [79, "ವಾಟ್ ಧರ್ಲಿ ತುಮಿ ನವ್ಯಾ ಜಿಣ್ಯೈಚಿ"], [83, "ಬೊಟಾಕ್ ತುಮ್ಚ್ಯಾ  ಮುದ್ಯೊ ಘಾಲ್ತಚ್"], [88, "ಘಾಂಟ್ ವಾಜ್ಲಿ ಲೊರೆತ್ ಸಾಯ್ಬಿಣಿ ಇಗೊರ್ಜೆಚಿ"]], [[94, "ಆಯ್ಚೊ ಸೊಭಿತ್ ದೀಸ್ ತುಮಿ ವಿಂಚೊನ್ ಕಾಡ್ಲೊ"], [99, "ಹೊ ದೀಸ್ ಸಗ್ಳ್ಯಾಂಕ್ ಖುಶೆಚೊ ವರ್ತೊ"], [104, "ಪಾದ್ರಿನ್ ತುಮ್ಕಾ ರೆಸ್ಪೆರಾಂತ್ ಬಾಂದುನ್,ಎಕ್ವೊಟ್ ಕೆಲೊ"]], [[113, "ಮೊಗಾಚೊ ದಿವೊ ಆಜ್ ಉಜ್ವಾಡಾನ್ ಪೆಟ್ಲೊ"], [118, "ಆಲ್ತಾರಾ ಮುಕಾರ್ ಆಜ್ ಸಾಕ್ರಾಮೆಂತ್ ಜೊಡ್ಲೊ"], [123, "ಸುಖಾದುಖಾಂತ್ ವಾಂಟೊ ಘೆತೆಲ್ಯಾಂವ್ ಮ್ಹಣ್ ತುಮಿ ಭಾಸ್ ದಿಲೊ"]], [[153, "ಡೆನ್ಜಿಲ್ ತು ಮೊಗಾಳ್ ಭುರ್ಗೊ"], [158, "ಕುಟ್ಮಾಂತ್ಲ್ಯಾ ದೊಗಾ ಕಳ್ಯಾಂತ್ ಪಯ್ಲೊ"], [163, "ಡೆಡಿಮಾಮ್ಮಿನ್ ಮೊಗಾನ್ ತಶೆಂಚ್ ಮಿತ್ ದೆಕಿನ್ ತುಕಾ ವಾಡಯ್ಲೊ"], [172, "ಘರಾಣೆ ತುಮ್ಚೆ ಖುಶಾಲ್ ದವ್ರುನ್"], [177, "ಅಶೆಂಚ್ ಸಂತೊಸಾಂತ್ ತೆ ಸದಾಂಯ್ ಭರೊ"], [182, "ತುಮ್ಚಿ ಸೊಬಾಯೆಚಿ ಅಪುರ್ಬಾಯ್ ಪೊಳೊನ್"], [188, "ಆಮಿ ಸರ್ವಾ ತುಮ್ಕಾ ಬರೆ ಮಾಗ್ತಾವ"]], [[192, "ರವಿನಾ ಸೊಭಿತ್ ಫುಲ್ ಮಾಮ್ಮಾ ಡಾಡಾಚ್ಯಾ ಭಾಗಿಂತ್ಲೆ"], [197, "ಮೊಗಾಳ್ ಭಾವಾ ಸಂಗಿಂ ಅರ್ಪುಬಾಯೆಂತ್ ವಾಡ್ಲೆ"], [202, "ಬರೆ ತುಜೆ ಗುಣ ಪಳೆವ್ನ್ ಡೆನ್ಜಿಲಾನ್ ಕಾಳ್ಜಾಂತ್ ರಿಗೊಯ್ಲೆ"], [211, "ಘೊವಾಚೆ ಘರ್ ಆಜ್ ಪೊರ್ಮಳಾನ್ ಭರ್ಲೆ"], [216, "ಸಾಸ್ಣಾಕ್ ಆಯ್ಚ್ಯಾನ್ ತು ತಾಚೆ ಜಾಲೆ"], [221, "ರೆಸ್ಪರಾಕ್ ತು ಭಾಯ್ರ್ ಸರ್ತಾನಾ"], [225, "ದುಕಾನಿಂ ರಡ್ಲೆಯ್"]], [[251, "ಸಂಸಾರಾಂತ್ ತುಮಿ ಬೊರೆ ನಾಂವ್ ಜೊಡಾತ್"], [256, "ಮೊಗಾಚೊ ರಸ್ತೊ ಚಲೊಂಕ್  ಬರೊ"], [261, "ಚಡುಣೆ ಜಾಲ್ಯಾರ್ ಸೊಸುನ್ ವರಾತ್"], [266, "ಎಕಾಮೆಕಾಚೊ ಮೋಗ್ ಕರಾತ್ ಖರೊ"], [271, "ಕೊಣೆ ಕಿತೆಂ ಮ್ಹಳ್ಯಾರ್ ಪಾಸುನ್"], [277, "ದುರ್ಸೊಣೆ ದರ್ನಸ್ತಾ ಸೊಡುನ್ ದಿಯಾತ್"], [280, "ಎಕಾಮೆಕಾಕ್ ತುಮಿ ಮೊಗಾನ್, ಮಾನಾನ್ ಲೆಕಾತ್"], [285, "ಜಾಂವ್ಕ್ ದಿವ್ನಾಕಾತ್ ಮೊಗಾಚೊ ಚುರೊ"]], [[290, "ಚಿಂತ್ಲೆಲಿ ಚಿಂತ್ನಾ, ಸೊಪ್ಣೆಲಿ ಸರ್ವ್ ಸೊಪ್ಣಾಂ,"], [295, "ತುಮ್ಚಿ ಜಾಂವ್ ಖರಿ ಆಯ್ಚ್ಯಾನ್ ತಿ ಸದಾಂ"], [301, "ಎಕ್ವಟಾಚಾ ಹ್ಯಾ ರುಕಾಕ್ ತುಮ್ಚಿ ಸೊಭಿತ್ ಫೊಳಾಂ ಜಾಂವ್"], [310, "ತುಮ್ಚೆ ಪಾಸತ್ ರಜಾರಾಂತ್ ಸಗ್ಳಿ ಮಾಗ್ತಾತ್"], [314, "ವಿವಾ ವಿವಾ ಮ್ಹಣೊನ್ ಹಿ  ಸಾವುದ್ ಹಾಂಗಾ ಸಂಪಯ್ತಾ ಹಾಂವ್"]], [[320, "ದೆವಾ ಬಾಪಾನ್  ತುಮ್ಚಾ ಎಕ್ವಟಾಚೆರ್ ಘಾಲುಂ ಆಪ್ಲೆ ಬೆಸಾಂವ್ (೨)"]]]
+const verses=[[[55, "ಆಲ್ತಾರಿಚಾ ವೆದಿ ಮುಕಾರ್"], [60, "ಸುರ್ವಾತ್ ಕೆಲ್ಯಾ ನವ್ಯಾ ಜಿವಿತಾಚಿ"], [64, "ದೆವಾ ಹುಜಿರ್ ಭಾಸಾವ್ಣಿ ಘೆವುನ್"], [69, "ಬುನ್ಯಾದ್ ಘಟ್ ಕೆಲ್ಯಾ ತುಮ್ಚ್ಯಾಚ್ ಮೊಗಾಚಿ"], [74, "ಎಕಾಮೆಕಾ ಖಾತಿರ್ ಜಿವಿತ್ ಸಾರುಂಕ್"], [79, "ವಾಟ್ ಧರ್ಲಿ ತುಮಿ ನವ್ಯಾ ಜಿಣ್ಯೈಚಿ"], [83, "ಬೊಟಾಕ್ ತುಮ್ಚ್ಯಾ  ಮುದ್ಯೊ ಘಾಲ್ತಚ್"], [88, "ಘಾಂಟ್ ವಾಜ್ಲಿ ಲೊರೆತ್ ಸಾಯ್ಬಿಣಿ ಇಗೊರ್ಜೆಚಿ"]], [[94, "ಆಯ್ಚೊ ಸೊಭಿತ್ ದೀಸ್ ತುಮಿ ವಿಂಚೊನ್ ಕಾಡ್ಲೊ"], [99, "ಹೊ ದೀಸ್ ಸಗ್ಳ್ಯಾಂಕ್ ಖುಶೆಚೊ ವರ್ತೊ"], [104, "ಪಾದ್ರಿನ್ ತುಮ್ಕಾ ರೆಸ್ಪೆರಾಂತ್ ಬಾಂದುನ್,ಎಕ್ವೊಟ್ ಕೆಲೊ"]], [[113, "ಮೊಗಾಚೊ ದಿವೊ ಆಜ್ ಉಜ್ವಾಡಾನ್ ಪೆಟ್ಲೊ"], [118, "ಆಲ್ತಾರಾ ಮುಕಾರ್ ಆಜ್ ಸಾಕ್ರಾಮೆಂತ್ ಜೊಡ್ಲೊ"], [123, "ಸುಖಾದುಖಾಂತ್ ವಾಂಟೊ ಘೆತೆಲ್ಯಾಂವ್ ಮ್ಹಣ್ ತುಮಿ ಭಾಸ್ ದಿಲೊ"]], [[153, "ಡೆನ್ಜಿಲ್ ತು ಮೊಗಾಳ್ ಭುರ್ಗೊ"], [158, "ಕುಟ್ಮಾಂತ್ಲ್ಯಾ ದೊಗಾ ಕಳ್ಯಾಂತ್ ಪಯ್ಲೊ"], [163, "ಡೆಡಿಮಾಮ್ಮಿನ್ ಮೊಗಾನ್ ತಶೆಂಚ್ ಮಿತ್ ದೆಕಿನ್ ತುಕಾ ವಾಡಯ್ಲೊ"], [172, "ಘರಾಣೆ ತುಮ್ಚೆ ಖುಶಾಲ್ ದವ್ರುನ್"], [177, "ಅಶೆಂಚ್ ಸಂತೊಸಾಂತ್ ತೆ ಸದಾಂಯ್ ಭರೊ"], [182, "ತುಮ್ಚಿ ಸೊಬಾಯೆಚಿ ಅಪುರ್ಬಾಯ್ ಪೊಳೊನ್"], [188, "ಆಮಿ ಸರ್ವಾ ತುಮ್ಕಾ ಬರೆ ಮಾಗ್ತಾವ"]], [[192, "ರವಿನಾ ಸೊಭಿತ್ ಫುಲ್ ಮಾಮ್ಮಾ ಡಾಡಾಚ್ಯಾ ಭಾಗಿಂತ್ಲೆ"], [197, "ಮೊಗಾಳ್ ಭಾವಾ ಸಂಗಿಂ ಅರ್ಪುಬಾಯೆಂತ್ ವಾಡ್ಲೆ"], [202, "ಬರೆ ತುಜೆ ಗುಣ ಪಳೆವ್ನ್ ಡೆನ್ಜಿಲಾನ್ ಕಾಳ್ಜಾಂತ್ ರಿಗೊಯ್ಲೆ"], [211, "ಘೊವಾಚೆ ಘರ್ ಆಜ್ ಪೊರ್ಮಳಾನ್ ಭರ್ಲೆ"], [216, "ಸಾಸ್ಣಾಕ್ ಆಯ್ಚ್ಯಾನ್ ತು ತಾಚೆ ಜಾಲೆ"], [221, "ರೆಸ್ಪರಾಕ್ ತು ಭಾಯ್ರ್ ಸರ್ತಾನಾ"], [225, "ದುಕಾನಿಂ ರಡ್ಲೆಯ್"]], [[251, "ಸಂಸಾರಾಂತ್ ತುಮಿ ಬೊರೆ ನಾಂವ್ ಜೊಡಾತ್"], [256, "ಮೊಗಾಚೊ ರಸ್ತೊ ಚಲೊಂಕ್  ಬರೊ"], [261, "ಚಡುಣೆ ಜಾಲ್ಯಾರ್ ಸೊಸುನ್ ವರಾತ್"], [266, "ಎಕಾಮೆಕಾಚೊ ಮೋಗ್ ಕರಾತ್ ಖರೊ"], [271, "ಕೊಣೆ ಕಿತೆಂ ಮ್ಹಳ್ಯಾರ್ ಪಾಸುನ್"], [277, "ದುರ್ಸೊಣೆ ದರ್ನಸ್ತಾ ಸೊಡುನ್ ದಿಯಾತ್"], [280, "ಎಕಾಮೆಕಾಕ್ ತುಮಿ ಮೊಗಾನ್, ಮಾನಾನ್ ಲೆಕಾತ್"], [285, "ಜಾಂವ್ಕ್ ದಿವ್ನಾಕಾತ್ ಮೊಗಾಚೊ ಚುರೊ"]], [[290, "ಚಿಂತ್ಲೆಲಿ ಚಿಂತ್ನಾ, ಸೊಪ್ಣೆಲಿ ಸರ್ವ್ ಸೊಪ್ಣಾಂ,"], [295, "ತುಮ್ಚಿ ಜಾಂವ್ ಖರಿ ಆಯ್ಚ್ಯಾನ್ ತಿ ಸದಾಂ"], [301, "ಎಕ್ವಟಾಚಾ ಹ್ಯಾ ರುಕಾಕ್ ತುಮ್ಚಿ ಸೊಭಿತ್ ಫೊಳಾಂ ಜಾಂವ್"], [310, "ತುಮ್ಚೆ ಪಾಸತ್ ರಜಾರಾಂತ್ ಸಗ್ಳಿ ಮಾಗ್ತಾತ್"], [314, "ವಿವಾ ವಿವಾ ಮ್ಹಣೊನ್ ಹಿ  ಸಾವುದ್ ಹಾಂಗಾ ಸಂಪಯ್ತಾ ಹಾಂವ್"]], [[320, "ದೆವಾ ಬಾಪಾನ್  ತುಮ್ಚಾ ಎಕ್ವಟಾಚೆರ್ ಘಾಲುಂ ಆಪ್ಲೆ ಬೆಸಾಂವ್ (೨)"]]]
 // Seconds measured from the trimmed backing track. Keep songbook seek points.
 const rests=[
  [0,21.9,21,'Intro'],
@@ -274,7 +295,14 @@ for(const verse of verses){
   }
   words.append(line.slice(cursor))
   b.append(time,words)
-  b.onclick=()=>{player.currentTime=t;clearTimeout(resumeTimer);browsing=false;sync(true);player.play().catch(()=>{})}
+  b.onclick=e=>{
+   if(marking){
+    const hit=e.target.closest('.word')
+    if(hit)flag(hit,true)
+    else help('Tap a word to mark it. Tap it again to undo.')
+    return
+   }
+   player.currentTime=t;clearTimeout(resumeTimer);browsing=false;sync(true);player.play().catch(()=>{})}
   const gap=rests.find(r=>r[2]===t&&r[3]!=='Repeat last line')
   if(gap)marker(group,(gap[0]===0?'▶ Start':gap[3]==='Instrumental'?'Ⅱ Pause · Music only':'Ⅱ '+gap[3])+'  ·  '+(gap[0]?'Resume at ':'')+stampText(Math.round(gap[1])))
   group.append(b);rows.push({t,b,breaths,tokens:[...words.querySelectorAll('.word')]})
@@ -284,6 +312,89 @@ for(const verse of verses){
 marker(panel,'↻ Repeat last line at 4:57')
 marker(panel,'■ Stop singing at 5:04 · Music continues',true)
 let singing
+// Store only local annotations. Anchor by line time and word position across keys.
+const noteKey='konkani.denzil-ravina.notes.v1'
+const anchors=new Map()
+let marking=false,stored=true,notes={}
+try{notes=JSON.parse(localStorage.getItem(noteKey)||'{}')||{}}catch{stored=false}
+rows.forEach((row,i)=>row.tokens.forEach((word,k)=>{
+ if(k>=wordStarts[i].length)return
+ const id=row.t+'-'+k
+ word.dataset.anchor=id
+ anchors.set(id,{row,word,time:wordStarts[i][k]})
+ if(Object.hasOwn(notes,id))word.classList.add('flagged')
+}))
+function help(message){
+ $('markhelp').hidden=!message
+ $('markhelp').textContent=message
+}
+function marked(){return [...anchors].filter(([id])=>Object.hasOwn(notes,id))}
+function updateCount(){
+ $('review').textContent='Notes ('+marked().length+')'
+ $('storage').textContent=stored?'Notes save in this browser only. Export a copy to keep or share.':'Storage unavailable. Export your notes before closing this page.'
+}
+function persist(){
+ try{localStorage.setItem(noteKey,JSON.stringify(notes));stored=true}catch{stored=false}
+ updateCount()
+ if(!stored)help($('storage').textContent)
+}
+function flag(word,toggle=false){
+ const id=word?.dataset.anchor
+ if(!id){help('Use Mark words to select a lyric, or press Mark now while singing.');return}
+ if(toggle&&Object.hasOwn(notes,id)){
+  if(notes[id]){help('This word has a note. Open Notes to edit or remove it.');return}
+  delete notes[id]
+ }else if(!Object.hasOwn(notes,id))notes[id]=''
+ const on=Object.hasOwn(notes,id)
+ word.classList.toggle('flagged',on)
+ help((on?'Marked “':'Unmarked “')+word.textContent+'”. '+(marking?'Tap other words or choose Finish marking.':'Open Notes to add a correction.'))
+ persist()
+}
+$('markMode').onclick=()=>{
+ marking=!marking
+ $('markMode').setAttribute('aria-pressed',String(marking))
+ $('markMode').textContent=marking?'Finish marking':'✎ Mark words'
+ help(marking?'Tap words to underline them without seeking. Tap again to undo.':'')
+}
+$('markNow').onclick=()=>flag(singing)
+function review(){
+ const list=$('entries');list.replaceChildren()
+ $('exportNotes').disabled=!marked().length
+ if(!marked().length)list.textContent='Choose Mark words and tap a lyric, or press Mark now to capture the highlighted word.'
+ for(const [id,{row,word,time}] of marked()){
+  const item=document.createElement('article'),line=document.createElement('div')
+  line.lang='kok-Knda'
+  const copy=row.b.querySelector('.words').cloneNode(true)
+  copy.querySelectorAll('b').forEach(el=>el.className='')
+  const chosen=copy.querySelector('[data-anchor="'+id+'"]')
+  const highlight=document.createElement('mark')
+  highlight.textContent=chosen.textContent;chosen.replaceWith(highlight)
+  line.append(stampText(time)+' · ',copy)
+  const input=document.createElement('textarea')
+  input.rows=2;input.placeholder='What should change?';input.value=notes[id]
+  input.setAttribute('aria-label','Correction for '+word.textContent)
+  input.oninput=()=>{notes[id]=input.value;persist()}
+  const jump=document.createElement('button'),remove=document.createElement('button')
+  jump.textContent='Play line';jump.disabled=!ready
+  jump.onclick=()=>{$('notes').close();player.currentTime=row.t;if(!following)$('follow').click();reveal();player.play().catch(()=>{})}
+  remove.textContent='Remove'
+  remove.onclick=()=>{
+   if(notes[id]&&!confirm('Remove this word and its note?'))return
+   delete notes[id];word.classList.remove('flagged');persist();review()
+  }
+  item.append(line,input,jump,remove);list.append(item)
+ }
+}
+$('review').onclick=()=>{review();$('notes').showModal()}
+$('done').onclick=()=>$('notes').close()
+$('exportNotes').onclick=()=>{
+ const text=marked().map(([id,{row,word,time}])=>stampText(time)+' · '+word.textContent+'\n'+row.b.querySelector('.words').textContent+'\n'+notes[id]).join('\n\n')
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob(['Denzil and Ravina · Lyric notes\n\n',text],{type:'text/plain;charset=utf-8'}))
+ link.download='Denzil and Ravina - Lyric notes.txt';link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+updateCount()
 function highlightWord(kind,i,t){
  const times=wordStarts[t>=296.6?rows.length:i]
  const next=kind==='sing'?rows[i].tokens[times.findLastIndex(start=>start<=t)]:null
