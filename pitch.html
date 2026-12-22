@@ -1,105 +1,378 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>Denzil and Ravina · Pitch changer · Konkani Songbook</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f2ea;color:#143739;font:16px system-ui}main{max-width:610px;margin:5vh auto;padding:20px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:24px}strong,small{font-weight:650;letter-spacing:.1em;text-transform:uppercase;font-size:11px}h1{font:38px Georgia;margin:0 0 20px;overflow-wrap:anywhere}button,a,label,select{font:600 14px system-ui;cursor:pointer;color:inherit;border:1px solid #c9cec5;background:transparent;border-radius:30px;padding:11px 16px;text-decoration:none;display:inline-block}button:hover,a:hover,label:hover,button.active{background:#d1e9d9}button:disabled{opacity:.42;cursor:default}section{background:#103c3e;color:#fff;border-radius:24px;margin:20px 0;padding:26px;text-align:center}section small{color:#b2dbcd}section button{color:#fff;border-color:#568380}section button:hover,section button.active{background:#c4f297;color:#12383a}#key{font:58px Georgia;color:#cff8a7}#steps{margin-top:5px;font-size:14px}.round{font:30px system-ui;width:54px;height:54px;padding:0}#keys{margin:26px 0}#presets{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}audio{width:100%;margin:20px 0 0}#status{font-size:14px;min-height:21px}#save{background:#103c3e;color:white}footer{font-size:13px;color:#536866;line-height:1.6;margin-top:20px}select{max-width:150px} [hidden]{display:none!important}@media(max-width:480px){section{padding:20px 12px}#key{font-size:37px}button,a,label,select{padding:10px 11px;font-size:13px}main{margin:1vh auto}h1{font-size:32px}.round{width:46px;height:46px}}
-
-#lyrics{margin:16px 0 22px}#lyrics h2{font:26px Georgia;margin:0}
-#lyrics p{font-size:13px;margin:6px 0 12px}
-#lines{max-height:43vh;overflow:auto;background:#fffdf8;border-radius:16px;padding:8px;overscroll-behavior:contain}
-#lines button{width:100%;border:0;border-radius:10px;display:flex;align-items:baseline;gap:12px;text-align:left;font:18px/1.65 system-ui;padding:9px}
-#lines button.current{background:#103c3e;color:#cff8a7}
-#lines span{font:12px system-ui;font-variant-numeric:tabular-nums;opacity:.8}
-#lines div+div{border-top:1px solid #deded1;margin-top:10px;padding-top:10px}
-#follow{padding:7px 12px}
-@media(max-width:480px){main{margin-top:0;padding:14px}header,h1{margin-bottom:10px}section{margin:12px 0;padding:12px}#keys{margin:12px 0}audio{margin-top:10px}}
-
-#cue{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 14px;border-radius:14px;margin:10px 0;background:#f9e3ac;color:#60400c}
-#cue[data-kind=sing]{background:#c4f297;color:#143739}
-#cue[data-kind=stop]{background:#ffd8c9;color:#732c19}
-#action{font-size:18px}#detail{font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
-#lines .marker{font:700 12px system-ui;letter-spacing:.04em;padding:8px 10px;color:#855113;background:#fff2ce;border-radius:8px;margin:5px 0}
-#lines .end{background:#ffe1d4;color:#782f1d}
-#lines button.next{background:#f8edcd;box-shadow:inset 4px 0 #d69627}
-#lines .marker+button{border-top:0}
-#lines{max-height:min(39vh,calc(100dvh - 195px))}
-#lines .words{font:inherit;opacity:1;min-width:0}
-.breath{white-space:nowrap;font-weight:inherit}
-.breath::after,.sample{content:"/";font:900 20px system-ui;color:#a8420a;padding:0 4px;margin-left:3px;border-radius:5px;background:#ffebcb}
-.current .breath::after{color:#ffcc83;background:transparent}
-.current .breath.now::after{background:#ffce7a;color:#103c3e;box-shadow:0 0 0 2px #ffce7a}
-nav{display:flex;background:#e4e8dc;border-radius:24px;padding:4px;margin-bottom:20px}
-nav a{flex:1;border:none;text-align:center;padding:11px 4px}
-nav [aria-current]{background:#103c3e;color:white}
-footer a{padding:5px;border:none;text-decoration:underline;font-size:12px}
-.word{font-weight:inherit}
-.current .singing{background:#ffdc65;color:#102d2e;border-radius:5px;box-shadow:0 0 0 2px #ffdc65}
-
-#marktools{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
-#marktools button,#notes button{font-size:13px;padding:9px 11px}
-#marktools button[aria-pressed=true]{background:#852f55;color:white}
-#lines .flagged{box-shadow:inset 0 -3px #ef5283;border-radius:3px;background:#ffdfeb;color:#6b2240}
-#lines .flagged.singing{background:#ffdc65;color:#102d2e}
-#notes{width:min(94vw,520px);max-height:82dvh;border:0;border-radius:20px;background:#fffdf8;color:#143739;padding:18px}
-#notes::backdrop{background:#0a282bb0}
-#notes h2{margin:0;font:26px Georgia}
-#notes article{margin:15px 0;padding-top:12px;border-top:1px solid #ced7d2;overflow-wrap:anywhere}
-#notes textarea{width:100%;font:16px system-ui;padding:10px;border:1px solid #acbdb7;border-radius:10px;margin:10px 0;resize:vertical}
-#notes mark{background:#ffdfeb;color:#6b2240}
-#notes p,#markhelp{font-size:13px}
-#notes article button+button{margin-left:8px}
-
-:root{--bar-height:calc(84px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:var(--bar-height)}
-body{padding-bottom:var(--bar-height)}
-#transport{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,590px);display:flex;align-items:center;justify-content:space-between;gap:6px;background:#103c3e;color:white;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;box-shadow:0 -4px 22px #103c3e24}
-#transport button{padding:0 12px;height:46px;border-color:#72908a;touch-action:manipulation}
-#transport button:hover{background:#315959}
-#transport #toggle{background:#c4f297;color:#103c3e;min-width:105px;font-size:17px}
-#transport .adjust{width:46px;font-size:24px;padding:0}
-#transport label{padding:0;display:grid;justify-items:center;gap:1px;border:none;font-size:11px;font-weight:500;color:#cde3d9;line-height:1.2}
-#tempo{appearance:textfield;-moz-appearance:textfield;background:transparent;border:0;color:white;text-align:center;padding:0;font:700 23px system-ui;width:63px}
+:root{--ink:#133e39;--paper:#f6f5ee;--quiet:#526c65;--line:#dce3da;--mint:#d9efdf;--green:#166550;--lime:#d3f298;--cream:#fffef9;--bar:calc(94px + env(safe-area-inset-bottom,0px));--width:1160px;--lyric:22px;--top:82px;--pad:clamp(16px,4vw,60px);scroll-padding-bottom:var(--bar)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 system-ui,sans-serif;padding:0 var(--pad) var(--bar)}
+[hidden],audio{display:none!important}
+h1,h2,p{margin:0}
+a,button,select{border:0;background:none;text-decoration:none;color:inherit;font:600 14px system-ui;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 12px;border-radius:12px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.42;cursor:default}
+button,a,select{transition:background-color .15s,color .15s}
+:focus-visible{outline:3px solid #bc6717;outline-offset:2px}
+svg:not(.coast){width:19px;height:19px;flex:none;vertical-align:middle;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+header,.line,.headerActions,.tools,.saveRow,#marktools,#cue,.bar,.playback,.rate,.timeline,#keys,#tracks,#presets,.typeButtons{display:flex;align-items:center;gap:10px}
+header,main,.bar{max-width:var(--width);margin:auto}
+header,.line,#cue,#keys,.saveRow{justify-content:space-between}
+header{height:var(--top)}
+.brand{font:600 22px Georgia,serif;letter-spacing:-.6px;padding:0;gap:10px}
+.brand svg{background:var(--ink);color:var(--lime);width:38px;height:38px;padding:7px;border-radius:12px;stroke-width:2.1}
+#openFile{border:1px solid #cbd7ce;background:var(--cream)}
+#guideBtn{padding:0;width:40px}
+#guideBtn svg{width:22px;height:22px}
+main{display:grid;grid-template-columns:clamp(330px,32vw,390px) minmax(0,1fr);gap:clamp(18px,2.4vw,34px);align-items:start;padding:6px 0 22px}
+aside,#lyrics{border-radius:24px;box-shadow:0 8px 28px #14362807,0 2px 4px #12382a06;overflow:hidden;min-width:0}
+aside{background:var(--ink);color:white;text-align:center;--edge:24px;position:relative}
+.coast{display:block;width:100%;height:clamp(115px,20vh,185px);background:#103e39}
+.album{background:linear-gradient(#103e39 65%,var(--ink))}
+h1{font:normal clamp(30px,2.6vw,38px)/1.13 Georgia,serif;letter-spacing:-1px;padding:4px 14px 20px;overflow-wrap:anywhere;color:#fffbea}
+#tracks{margin:0 var(--edge);padding:4px;background:#082d2b;border-radius:14px;gap:3px}
+#tracks button{flex:1;color:#d6e6e2;font-size:13px;padding:0 3px;gap:6px}
+#tracks .active,#tracks .active:hover{background:#f8f7ed;color:var(--ink);border-radius:10px}
+section{margin:0 var(--edge);padding:24px 0;border-bottom:1px solid #ffffff2b}
+#keys button,.rate button{border:1px solid #ffffff4d;border-radius:50%;height:46px;width:46px;padding:0}
+#keys svg{width:23px;height:23px}
+#key{color:var(--lime);font:normal clamp(34px,3.2vw,46px)/1.1 Georgia,serif;letter-spacing:-1px}
+#steps{color:#ccddd6;margin:5px 0 0;font-size:13px}
+#presets{margin-top:20px;gap:6px}
+#presets button{flex:auto;font-size:13px;font-weight:500;padding:0 5px;background:#ffffff10;color:#f7f9ee;min-height:38px;border-radius:10px}
+#presets button.active{background:var(--lime);color:#123a35;font-weight:650}
+.saveRow{margin:14px var(--edge);gap:3px}
+#override,#save{padding:0 5px;font-size:14px;color:#edf6eb}
+#override{max-width:48%;background:var(--ink);border:1px solid #ffffff38}
+#status{font-size:13px;color:#ffdfa9;margin:0 12px 14px}
+#status:empty{display:none}
+#lyrics{background:var(--cream);border:1px solid #dfe4da;display:flex;flex-direction:column;height:max(490px,calc(100dvh - var(--top) - var(--bar) - 28px));--side:26px}
+.tools{padding:16px var(--side);gap:14px}
+h2{font:normal 30px Georgia,serif;letter-spacing:-.65px}
+.tools h2{margin-right:auto}
+#follow{font-size:13px;padding:0 4px;gap:9px}
+#follow:after{content:"";background:radial-gradient(circle at 11px center,#fff 7px,transparent 7.5px),#899891;width:36px;height:22px;border-radius:22px}
+#follow.active:after{background:radial-gradient(circle at 25px center,#fff 7px,transparent 7.5px),var(--green)}
+.typeButtons{border:1px solid var(--line);border-radius:12px;gap:0}
+.typeButtons button,#focusMode{width:41px;min-height:39px;padding:0}
+#larger{font-size:17px}
+#focusMode{border:1px solid var(--line)}
+#cue{padding:12px 17px;margin:0 var(--side) 8px;border-radius:12px;font-size:16px;background:#ffedcc;color:#754210}
+#action{display:flex;gap:10px;align-items:center}
+#action:before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%;box-shadow:0 0 0 4px #0000000a}
+#cue[data-kind=sing]{background:#def3dd;color:#155a43}
+#cue[data-kind=stop]{background:#ffe1da;color:#913628}
+#detail{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+#lines{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#ccd9d0 transparent;scrollbar-width:thin;padding:0 calc(var(--side) - 4px) 20px var(--side)}
+#lines:focus-visible{outline-offset:-3px}
+#lines button{font:var(--lyric)/1.65 system-ui;text-align:left;width:100%;padding:13px 16px;gap:18px;justify-content:start;align-items:baseline;color:#264c47;min-height:54px}
+#lines button>span:first-child{font:500 13px system-ui;font-variant-numeric:tabular-nums;color:#60756d;min-width:34px}
+.words{overflow-wrap:anywhere;min-width:0}
+#lines .current{color:#fffdf3;background:#103e39}
+#lines .current>span:first-child{color:var(--lime)}
+#lines .next{background:#fff5e1;box-shadow:inset 4px 0 #e8a448}
+#lines .marker{font:600 12px system-ui;letter-spacing:.025em;color:#87531a;display:flex;gap:10px;align-items:center;padding:13px 5px}
+.marker:after{content:"";height:1px;background:#e7deca;flex:1}
+#lines div+div{margin-top:6px;padding-top:6px;border-top:1px solid #e3eae2}
+#lines div:has(.marker){border:none}
+.word,.flow,.breath{font-weight:inherit}
+.flow::after{content:" ·";opacity:.7}
+.breath::after{content:"/";padding:0 4px;color:#b3571a;font-weight:800;border-radius:5px}
+.current .breath::after{color:#ffbf80}
+.current .breath.now::after{color:var(--ink);background:#ffc582}
+.flagged{box-shadow:inset 0 -3px #ef5283;background:#ffdfeb;color:#6b2240;border-radius:4px}
+.current .singing,mark{background:#ffe078;color:#112e29;border-radius:4px;box-shadow:0 0 0 2px #ffe078}
+#marktools{border-top:1px solid var(--line);padding:9px calc(var(--side) - 8px);gap:6px}
+#review{margin-left:auto}
+#markMode[aria-pressed=true]{background:#852f55;color:white}
+#markhelp{padding:0 var(--side) 12px;font-size:13px;color:#813c56}
+dialog{width:min(94vw,510px);max-height:84dvh;border:none;border-radius:24px;padding:24px;background:var(--cream);color:var(--ink)}
+dialog::backdrop{background:#062b29aa}
+dialog p,dialog article{margin:16px 0;line-height:1.6}
+dialog article{padding-top:12px;border-top:1px solid var(--line)}
+dialog button{background:var(--mint);margin-right:6px}
+dialog a{font-size:13px;text-decoration:underline;padding:0 6px}
+dialog textarea{display:block;margin:10px 0;padding:10px;border-radius:10px;border:1px solid #acbdb7;width:100%;font:16px system-ui}
+#transport{position:fixed;bottom:0;inset-inline:0;background:#0c322f;color:white;z-index:5;padding:0 var(--pad) env(safe-area-inset-bottom,0px)}
+.bar{height:calc(var(--bar) - env(safe-area-inset-bottom,0px));gap:clamp(22px,3.6vw,54px)}
+.playback{gap:10px}
+.playback button{width:44px;height:44px;padding:0;border-radius:50%}
+.playback svg{width:27px;height:27px}
+#toggle{background:var(--lime);color:#103e39;width:56px;height:56px}
+#toggle svg{fill:currentColor;stroke-width:1}
+#toggle:not(.playing) .pause,#toggle.playing .play{display:none}
+.timeline{flex:1;min-width:0;gap:16px}
+time{font-variant-numeric:tabular-nums;font-size:14px;color:#e0ede6}
+#scrub{appearance:none;cursor:pointer;margin:0;flex:1;background:transparent;height:34px;min-width:0;width:100%;--pct:0%}
+#scrub::-webkit-slider-runnable-track{height:5px;border-radius:8px;background:linear-gradient(to right,var(--lime) var(--pct),#50716a var(--pct))}
+#scrub::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;margin-top:-5px;background:var(--lime)}
+#scrub::-moz-range-track{background:#50716a;height:5px}
+#scrub::-moz-range-progress{background:var(--lime);height:5px}
+#scrub::-moz-range-thumb{background:var(--lime);border:none}
+.rate{gap:9px}
+.rate button{width:42px;height:42px}
+.rate label{display:grid;justify-items:center;font-size:11px;font-weight:650;color:#cce0d9}
+#tempo{appearance:textfield;-moz-appearance:textfield;border:0;color:white;background:transparent;text-align:center;font:650 21px system-ui;width:54px;padding:0}
 #tempo::-webkit-inner-spin-button,#tempo::-webkit-outer-spin-button{-webkit-appearance:none}
-#resetTempo{font-size:13px;line-height:1.25}
-#lines{max-height:min(39vh,calc(100dvh - 165px - var(--bar-height)))}
-@media(max-width:405px){#transport{gap:3px;padding-inline:7px}#transport #toggle{min-width:76px;font-size:14px}#transport button{padding:0 6px}#transport .adjust{width:40px}#resetTempo{font-size:12px}#tempo{width:53px}}
-.flow{font-weight:inherit;white-space:nowrap}
-.flow::after{content:" ·";font-weight:bold;opacity:.7}
-#lyrics mark{background:#ffdc65;border-radius:4px;padding:1px 3px;color:#102d2e}
+#resetTempo{width:auto;border-radius:10px;padding:0 11px;font-size:13px}
+body.focus main,main:has(#lyrics[hidden]){display:block}
+body.focus aside,body.focus header{display:none}
+body.focus #lyrics{max-width:1000px;margin:auto;height:calc(100dvh - var(--bar) - 14px)}
+body.focus #lines button{font-size:calc(var(--lyric) + 4px)}
+main:has(#lyrics[hidden]) aside{max-width:450px;margin:auto}
+@media(hover:hover){
+ button:hover,a:hover,#lines button:hover:not(.current){background:#edf3eb}
+ aside button:hover,aside a:hover,#transport button:hover,#presets button:not(.active):hover{background:#ffffff24}
+ #toggle:hover{background:#e4ffb6}
+}
+@media(max-height:760px) and (min-width:851px){
+ :root{--top:65px;--bar:80px}
+ .coast{height:105px}
+ h1{padding-bottom:14px}
+ section{padding:16px 0}
+ #presets{margin-top:12px}
+ .saveRow{margin-block:10px}
+}
+#extras{display:none}
+@media(max-width:850px){
+ :root{--top:60px;--pad:14px;--bar:calc(108px + env(safe-area-inset-bottom,0px));--lyric:20px}
+ header,main,.bar{max-width:660px}
+ .brand{font-size:18px;gap:7px}
+ .brand svg{width:31px;height:31px;padding:5px}
+ .headerActions{gap:3px}
+ #openFile,#standard,#guideBtn{font-size:13px;min-height:38px;padding:0 7px;width:auto}
+ #openFile{border:0;background:none}
+ main{display:flex;flex-direction:column;gap:12px;padding:0 0 12px}
+ aside,#lyrics{border-radius:19px;width:100%}
+ aside{--edge:16px}
+ .album{display:grid;grid-template-columns:90px 1fr;grid-template-rows:auto auto;gap:7px 14px;padding:13px var(--edge);text-align:left;background:none;align-items:center}
+ .coast{grid-row:1/3;height:88px;border-radius:12px}
+ h1{font-size:26px;padding:0;letter-spacing:-.65px}
+ #tracks{margin:0;padding:3px;border-radius:11px}
+ #tracks button{min-height:36px}
+ section{margin:0 var(--edge);padding:7px 0;border-top:1px solid #ffffff30;border-bottom:none;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 14px}
+ #keys{gap:4px}
+ #keys button,#extras{height:40px;width:40px;min-height:40px}
+ #keys>div{display:flex;align-items:center;gap:9px}
+ #key{font:600 20px system-ui;letter-spacing:-.5px}
+ #steps{margin:0;font-size:12px}
+ #extras{display:flex;background:#ffffff1c;padding:0;border-radius:10px}
+ #presets{grid-column:span 2;margin:9px 0 0}
+ aside:not(.expanded) #presets,aside:not(.expanded) .saveRow{display:none}
+ .saveRow{margin:4px var(--edge) 10px}
+ #lyrics{--side:14px;height:max(410px,calc(100dvh - var(--top) - var(--bar) - 198px))}
+ .tools{padding:9px var(--side);gap:9px}
+ .tools h2{font-size:25px}
+ #cue{padding:9px 13px;font-size:15px}
+ #detail{font-size:13px}
+ #lines button{gap:8px;padding:10px;line-height:1.6}
+ #lines button>span:first-child{font-size:12px;min-width:29px}
+ #marktools{justify-content:space-between;padding:6px 9px;gap:0}
+ #marktools button{font-size:13px;gap:5px;padding:0 6px}
+ #review{margin:0}
+ .bar{display:grid;grid-template-columns:auto auto;grid-template-rows:37px 61px;gap:0;justify-content:space-between}
+ .timeline{grid-row:1;grid-column:1/-1;gap:10px}
+ .playback,.rate{gap:6px}
+ #toggle{width:48px;height:48px}
+ .rate button,.playback button{width:40px;height:40px;min-height:40px}
+ #resetTempo{padding:0;width:40px;border-radius:50%}
+ #baseTempo{display:none}
+ #tempo{width:42px;font-size:19px}
+ time{font-size:12px}
+ body.focus main{padding:7px 0}
+}
+@media(max-width:540px){
+ #openFile span{display:none}
+ #openFile,#guideBtn{width:36px}
+ .brand{font-size:17px}
+ .album{grid-template-columns:70px minmax(0,1fr);gap:6px 10px;padding-block:11px}
+ .coast{height:78px}
+ h1{font-size:24px}
+ #tracks button{font-size:12px;gap:4px}
+ #tracks svg{width:15px}
+ #steps{display:none}
+ .tools{gap:6px}
+ #follow{font-size:12px;gap:5px}
+ #follow:after{width:32px;height:20px}
+ #follow.active:after{background:radial-gradient(circle at 22px center,#fff 6px,transparent 6.5px),var(--green)}
+ .tools button,.typeButtons button{min-height:38px}
+ .typeButtons button,#focusMode{width:35px}
+}
+@media(max-width:380px){
+ :root{--pad:8px;--top:53px}
+ .brand{font-size:15px;letter-spacing:-.4px}
+ .brand svg{width:25px;height:25px}
+ .headerActions{gap:0}
+ #standard{font-size:11px;padding:0 3px}
+ aside{--edge:11px}
+ .album{grid-template-columns:55px minmax(0,1fr)}
+ h1{font-size:22px}
+ #tracks svg,#marktools svg{display:none}
+ #lyrics{--side:9px}
+ .tools h2{font-size:22px}
+ .tools{gap:3px}
+ #follow{font-size:11px}
+ #lines button{padding:8px;gap:6px}
+ .playback,.rate{gap:1px}
+ .playback button,.rate button,#resetTempo{width:36px}
+ #toggle{width:44px;height:44px}
+ #marktools button{font-size:12px}
+}
+@media(max-height:510px){body.focus #lyrics{min-height:220px}body.focus #marktools{display:none}.tools{padding-block:3px}#cue{padding-block:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.brand{display:flex;align-items:center;gap:9px;white-space:nowrap}
+#standard{white-space:nowrap}
+#guide #detected{font-weight:700}
+#guide strong{color:#155743}
+#keys>div:before{content:"Pitch";display:block;letter-spacing:.18em;font:650 10px system-ui;text-transform:uppercase;color:#c2dcd2;margin-bottom:5px}
+#left{min-width:0}
+.legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;color:var(--quiet);margin:20px auto 0;font-size:13px}
+.legend span{display:flex;gap:6px;align-items:center}
+.legend b{font-size:18px;color:#9c511a}
+.legend mark{font-weight:600;box-shadow:none;padding:1px 5px}
+#lines .marker:first-child{padding-top:8px}
+#lines .words{white-space:normal}
+#lines button{margin-block:2px}
+#lines .breath,#lines .flow{white-space:nowrap}
+#lines .word{white-space:normal;overflow-wrap:anywhere}
+#lines .flow:after{content:" ·"}
+#lyrics{position:relative}
+#markhelp{position:absolute;bottom:64px;left:12px;right:12px;background:#ffedf3;border-radius:9px;box-shadow:0 3px 10px #36211514;padding:9px 12px;pointer-events:none}
+#vocalNote{margin:0 var(--side) 8px;font-size:13px;color:var(--quiet)}
+#lines button>span:first-child{align-self:baseline}
+@media(max-width:850px){
+ #left{width:100%}
+ .legend,#keys>div:before{display:none}
+ #lyrics{height:max(325px,calc(100dvh - var(--top) - var(--bar) - 193px))}
+ .brand{font-size:17px}
+ #markhelp{bottom:56px}
+}
+@media(max-width:540px){
+ #standard span{display:none}
+ #lyrics{height:max(315px,calc(100dvh - var(--top) - var(--bar) - 179px))}
+ .brand{font-size:16px}
+ #vocalNote{font-size:12px}
+}
+@media(max-width:380px){
+ .brand{font-size:15px;gap:5px}
+ #openFile,#guideBtn{width:32px}
+ #lyrics{--side:9px}
+ #lines button{font-size:min(var(--lyric),29px)}
+ #lines .words{min-width:0}
+ #lines .breath,#lines .flow{white-space:normal}
+}
+@media(max-height:750px) and (min-width:851px){.legend{margin-top:9px}}
+@media(max-height:820px) and (min-width:851px){.coast{height:125px}}
+@media(max-height:700px) and (min-width:851px){.legend{display:none}}
+@media(max-height:510px){body.focus #lyrics{min-height:0}body.focus #vocalNote{display:none}}
+body.focus #left{display:none}
+main:has(#lyrics[hidden]) .legend{display:none}
+
+body.focus .expand,body:not(.focus) .collapse{display:none}
+#extras[aria-expanded=true]{background:var(--lime);color:var(--ink)}
+#lyrics[hidden]{display:none}
+
+.volume{display:flex;gap:4px;align-items:center}
+#level{width:72px;margin:0;accent-color:var(--lime);cursor:pointer}
+#mute{padding:0;width:36px}
+#mute[aria-pressed=true] .sound,#mute:not([aria-pressed=true]) .silent{display:none}
+@media(max-width:1040px){.volume{display:none}}
+#lines{scroll-padding-block:12px}
+#lines .words{word-break:normal}
+#lines .current .word.singing{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#lyrics #markhelp{font-size:12px}
+@media(max-width:850px){#lines{overscroll-behavior-y:auto}}
+@media(max-width:380px){body.focus #lines button{font-size:min(calc(var(--lyric) + 4px),32px)}}
 </style>
+<header>
+ <a class=brand href="./" title="All songs"><svg aria-hidden="true" class="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-13v8m4-11v14m4-9v4"/></svg>Konkani Songbook</a>
+ <div class="headerActions"><a id=standard href="denzil-and-ravina.html" aria-label="Standard player">Standard<span>player</span></a><button id=openFile title="Open audio" aria-label="Open audio"><svg aria-hidden="true" class="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5"/></svg><span>Open audio</span></button><input type=file accept="audio/*,video/mp4" hidden id=file><button id=guideBtn title="Player guide" aria-label="Player guide"><svg aria-hidden="true" class="help" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14M12 17h.01"/></svg></button></div>
+</header>
 <main>
-<header><a href="./">← All songs</a><button id=openFile>＋ Open audio</button><input type=file accept="audio/*,video/mp4" hidden id=file></header>
-<nav aria-label="Choose player"><a id=standard href="denzil-and-ravina.html">Standard player</a><a aria-current=page href="pitch.html">Pitch changer</a></nav>
-<h1 id=titleText>Denzil and Ravina</h1>
-<div id=tracks><button id=music>Music only</button> <button id=voice>With vocals</button></div>
-<section>
-<small id=detected>Detecting key…</small>
-<div class=line id=keys><button class=round id=down aria-label="Lower one semitone">−</button><div><div id=key>…</div><div id=steps>Original</div></div><button class=round id=up aria-label="Raise one semitone">+</button></div>
-<div id=presets><button data-n="-2">Whole step ↓</button><button data-n="-1">Half step ↓</button><button data-n="0">Original</button></div>
-<audio controls preload=auto></audio>
-</section>
-<div id=lyrics>
-<div class=line><h2>Lyrics</h2><button id=follow aria-pressed=true class=active>Auto-scroll on</button></div>
-<p id=hint>Tap a lyric to start there. Word timing is approximate.</p>
-<div style="font-size:14px"><b class=sample>/</b> Breathe &nbsp; <b>·</b> Keep singing &nbsp; <mark>Yellow</mark> Sing this word</div>
-<div id=marktools><button id=markMode aria-pressed=false>✎ Mark words</button><button id=markNow>Mark now</button><button id=review>Notes (0)</button></div>
-<p id=markhelp hidden role=status></p>
+ <div id=left><aside>
+  <div class="album">
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 248" preserveAspectRatio="xMidYMid slice" class="coast" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8acac1"/><stop offset=".57" stop-color="#ffdfa4"/><stop offset="1" stop-color="#f69667"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#ffa97b"/><stop offset=".47" stop-color="#e5ac81"/><stop offset="1" stop-color="#366958"/></linearGradient>
+<linearGradient id="shade" x2="0" y2="1"><stop stop-color="#103e39" stop-opacity="0"/><stop offset="1" stop-color="#103e39"/></linearGradient>
+<path id="gull" d="M-15 0Q-6 -3 0 4Q3 -4 14 -5Q5 -1 1 8Z"/>
+<g id="frond">
+<path d="M0 0Q41 -41 98 -4Q80 -10 75 -9L84 -4L69 -8L72 -4L61 -8L68 -1L52 -8L58 -1L43 -7L50 0L37 -6L41 0L29 -4L32 2L25 -3L21 2L22 -3L10 2Z"/>
+<path d="M7 -4Q54 -32 103 2Q65 -34 7 -7Z"/>
+</g>
+<g id="palm">
+<path d="M-28 235Q13 116 -3 0L3 0Q25 122 -11 235Z"/>
+<use href="#frond" transform="rotate(-14)"/><use href="#frond" transform="rotate(15) scale(.93)"/><use href="#frond" transform="rotate(46) scale(.85)"/><use href="#frond" transform="rotate(82) scale(.64)"/>
+<g transform="scale(-1 1)"><use href="#frond" transform="rotate(-30) scale(.75)"/><use href="#frond" transform="rotate(5)"/><use href="#frond" transform="rotate(39) scale(.91)"/><use href="#frond" transform="rotate(69) scale(.8)"/></g>
+<use href="#frond" transform="rotate(-52) scale(.64)"/>
+</g>
+</defs>
+<path fill="url(#sky)" d="M0 0h600v248H0z"/>
+<circle cx="391" cy="108" r="59" fill="#fff3bd"/>
+<g fill="#fff4cf" opacity=".68"><path d="M0 74q83 -17 141 -4l87 2 -93 4H0M244 104l75 -4 61 5ZM424 64l86 -5 90 6Z"/></g>
+<path fill="#db9374" d="M0 84Q62 51 178 114Q217 138 302 133L392 154H0M413 153Q460 145 482 126T600 91V166H413Z"/>
+<path fill="#6d9880" d="M0 107Q67 66 130 101T241 141L326 155H0M470 155Q496 146 544 123T600 119V155Z"/>
+<path fill="#35756b" d="M0 120Q82 98 167 132L259 156H0M480 155L600 128V156Z"/>
+<path fill="url(#water)" d="M0 154h600v94H0z"/>
+<g fill="#ffedb2"><path d="M337 154h108l-32 5 13 2 -55 2 29 3 -53 1 19 -6 -24 -1 37 -3Z"/><path d="M360 169h82l-48 4 20 3 -75 3 43 -6ZM343 186l74 -6 -32 6 41 3 -87 1 34 -3ZM320 196l123 -3 -80 7ZM236 161l66 1 -63 2ZM469 165l77 -3 -40 4Z"/></g>
+<g fill="#204e46"><use href="#gull" transform="translate(288 52) rotate(8) scale(.75)"/><use href="#gull" transform="translate(254 68) rotate(-9) scale(.45)"/><use href="#gull" transform="translate(312 78) rotate(16) scale(.42)"/>
+<path d="M297 175h45l-10 6h-28Z"/><path fill="#fff7d9" d="M319 173v-42l-18 42ZM322 173v-32l13 32Z"/>
+<use href="#palm" transform="translate(554 121) scale(.34)"/><use href="#palm" transform="translate(585 108) scale(-.5 .5)"/>
+<path d="M600 142Q562 131 503 151L443 157H600Z"/></g>
+<g fill="#103e39"><use href="#palm" transform="translate(93 54) rotate(15) scale(1.12)"/><use href="#palm" transform="translate(180 109) rotate(22) scale(.72)"/><use href="#palm" transform="translate(16 116) rotate(-11) scale(-.72 .72)"/>
+<path d="M0 148Q27 123 63 158Q89 139 116 169Q152 152 183 183Q233 184 274 210Q373 231 485 206Q522 183 542 185Q562 155 600 159V248H0Z"/></g>
+<path fill="url(#shade)" d="M0 166h600v82H0z"/>
+</svg>
+
+   <h1 id=titleText>Denzil and Ravina</h1>
+   <div id=tracks><button id=music><svg aria-hidden="true" class="music" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg> Music only</button><button id=voice><svg aria-hidden="true" class="mic" viewBox="0 0 24 24"><path d="M9 5a3 3 0 1 1 6 0v6a3 3 0 1 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6"/></svg> With vocals</button></div>
+  </div>
+  <section>
+   <div id=keys><button id=down aria-label="Lower one semitone"><svg aria-hidden="true" class="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><div><div id=key>…</div><div id=steps>Original</div></div><button id=up aria-label="Raise one semitone"><svg aria-hidden="true" class="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div>
+   <button id=extras aria-label="Pitch presets and download" aria-expanded=false><svg aria-hidden="true" class="tune" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"/></svg></button>
+   <div id=presets><button data-n="-2">Whole step ↓</button><button data-n="-1">Half step ↓</button><button data-n="0">Original</button></div>
+  </section>
+  <div class=saveRow><select id=override aria-label="Set original key" title="Set original key"></select><a id=save hidden><svg aria-hidden="true" class="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg> Save audio</a></div>
+  <p id=status role=status></p>
+  <audio preload=auto playsinline></audio>
+ </aside>
+ <div class=legend><span><mark>Sing</mark> Current word</span><span><b>/</b> Breathe</span><span><b>·</b> Keep singing</span></div></div>
+ <div id=lyrics>
+  <div class=tools><h2>Lyrics</h2>
+   <button id=follow aria-pressed=true class=active>Auto-scroll</button>
+   <div class=typeButtons><button id=smaller aria-label="Smaller lyrics">A−</button><button id=larger aria-label="Larger lyrics">A+</button></div>
+   <button id=focusMode title="Focus view" aria-label="Focus view" aria-pressed=false><svg aria-hidden="true" class="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><svg aria-hidden="true" class="collapse" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></svg></button>
+  </div>
+  <p id=vocalNote hidden>Guide vocals use the original Wilroy and Janice lyrics.</p><div id=cue><b id=action></b><span id=detail></span></div>
+  <div id=lines lang=kok-Knda tabindex=0 aria-label="Timed lyrics"></div>
+  <div id=marktools><button id=markMode aria-pressed=false><svg aria-hidden="true" class="pen" viewBox="0 0 24 24"><path d="M3 21l1-5L17 3q1-1 2 0l2 2q1 1 0 2L8 20zM15 5l4 4"/></svg> <span id=markLabel>Mark words</span></button><button id=markNow><svg aria-hidden="true" class="flag" viewBox="0 0 24 24"><path d="M5 22V4q4-3 8-1t7 0v11q-4 2-7 0t-8 1"/></svg> Mark now</button><button id=review><svg aria-hidden="true" class="notes" viewBox="0 0 24 24"><path d="M4 3h16v13l-5 5H4ZM15 21v-5h5M8 8h8M8 12h5"/></svg> <span id=noteCount>Notes (0)</span></button></div>
+  <p id=markhelp hidden role=status></p>
+ </div>
+</main>
+<div id=transport role=group aria-label="Playback and tempo"><div class=bar>
+ <div class=playback><button id=backTen aria-label="Back 10 seconds" title="Back 10 seconds"><svg aria-hidden="true" class="back" viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 8 2M10 3 7 1m3 2L7 6"/><text x="12" y="15.7" font-size="9" text-anchor="middle" fill="currentColor" stroke="none">10</text></svg></button><button id=toggle aria-label="Play" disabled><svg aria-hidden="true" class="play" viewBox="0 0 24 24"><path d="M7 4L21 12 7 20Z"/></svg><svg aria-hidden="true" class="pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><button id=skipTen aria-label="Forward 10 seconds" title="Forward 10 seconds"><svg aria-hidden="true" class="forward" viewBox="0 0 24 24"><path d="M14 3a9 9 0 1 1-8 2M14 3l3-2m-3 2 3 3"/><text x="12" y="15.7" font-size="9" text-anchor="middle" fill="currentColor" stroke="none">10</text></svg></button></div>
+ <div class=timeline><time id=elapsed>0:00</time><input id=scrub type=range min=0 max=1 step=.05 value=0 aria-label="Seek in song"><time id=duration>–:––</time></div>
+ <div class=volume><button id=mute aria-label="Mute" title="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class=sound d="M16 9q3 3 0 6M19 6q6 6 0 12"/><path class=silent d="M16 9l6 6m0-6-6 6"/></svg></button><input type=range id=level min=0 max=1 value=1 step=.01 aria-label="Volume"></div>
+ <div class=rate>
+  <button id=slower aria-label="Decrease tempo"><svg aria-hidden="true" class="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <label><input type=number id=tempo min=50 max=150 step=1 value=100 inputmode=numeric aria-label="Tempo in BPM"><span id=unit>BPM</span></label>
+  <button id=faster aria-label="Increase tempo"><svg aria-hidden="true" class="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  <button id=resetTempo title="Restore original tempo" aria-label="Reset to original tempo"><svg aria-hidden="true" class="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg><span id=baseTempo>100 BPM</span></button>
+ </div>
+</div></div>
 <dialog id=notes aria-labelledby=notesTitle>
 <div class=line><h2 id=notesTitle>Lyric notes</h2><button id=done>Done</button></div>
 <p id=storage>Notes save in this browser only. Export a copy to keep or share.</p>
 <div id=entries></div><button id=exportNotes>Export notes ↓</button>
 </dialog>
-<div id=cue><b id=action></b><span id=detail></span></div>
-<div id=lines lang=kok-Knda></div></div>
-<div class=line><select id=override aria-label="Original key"></select><a id=save hidden>Save audio ↓</a></div>
-<p id=status role=status></p>
-<footer>Tempo changes playback only. Saved audio keeps the original speed. Each pitch step is one semitone. If the estimate sounds off, choose the original key in the menu. Files you open stay on this device. Breath marks are approximate.<br><a href="project.html">Guide</a><a href="songbook.pdf">Songbook PDF</a><a href="print.pdf">Print lyrics</a><a href="songs.json">Catalog</a><a href="CONTEXT.md">Context</a></footer>
-</main>
-<div id=transport role=group aria-label="Playback and tempo">
-<button id=toggle disabled>▶ Play</button>
-<button id=slower class=adjust aria-label="Decrease tempo">−</button>
-<label><span id=unit>Tempo · BPM</span><input type=number id=tempo min=50 max=150 step=1 value=100 inputmode=numeric aria-label="Tempo in BPM"></label>
-<button id=faster class=adjust aria-label="Increase tempo">+</button>
-<button id=resetTempo aria-label="Reset to original tempo">Original<br><span id=baseTempo>100 BPM</span></button>
-</div>
+<dialog id=guide aria-labelledby=guideTitle>
+ <div class=line><h2 id=guideTitle>Practice guide</h2><button id=closeGuide>Done</button></div>
+ <p id=hint></p>
+ <p><mark>Yellow</mark> shows the word to sing. Take a quick breath at <strong>/</strong> and keep singing through <strong>·</strong>. Tap any line to start there.</p>
+ <p><strong>Mark now</strong> saves the current word. Choose <strong>Mark words</strong> to select several words, then open Notes to write or export corrections.</p>
+ <p id=detected></p>
+ <p>Change pitch by one semitone with − or +. Use the key menu to correct the estimate. Files you open stay on this device.</p>
+ <p>Tap the tempo to type a value. Reset returns to the original speed. Saved audio includes pitch changes at the original tempo.</p>
+ <p>Press Space to play or pause. Press Escape to leave focus view.</p>
+ <a href="project.html">Guide</a><a href="songbook.pdf">Songbook PDF</a><a href="print.pdf">Print lyrics</a><a href="songs.json">Catalog</a><a href="CONTEXT.md">Context</a>
+</dialog>
 <script id=worker type=text/plain>
 onmessage=({data:{channels,rate,shift,size}})=>{
  const x=channels[0],N=x.length,C=channels.length
@@ -178,9 +451,12 @@ function display(){
  $('key').textContent=ready?(original()<0?'Set key':label(original(),n)):'…'
  $('steps').textContent=n?(n>0?'+':'')+n+' semitone'+(Math.abs(n)==1?'':'s'):'Original'
  menu.disabled=!ready
- document.querySelectorAll('section button').forEach(b=>{
+ menu.options[0].textContent=ready&&estimate>=0?'Auto · '+label(estimate):'Auto key'
+ for(const id of ['music','voice'])$(id).setAttribute('aria-pressed',String($(id).classList.contains('active')))
+ document.querySelectorAll('section button:not(#extras)').forEach(b=>{
  b.disabled=!ready||(b.id==='down'&&n===-12)||(b.id==='up'&&n===12)
  b.classList.toggle('active',Number(b.dataset.n)===n)
+  if(b.dataset.n)b.setAttribute('aria-pressed',String(Number(b.dataset.n)===n))
  })
  if(source)save.download=$('titleText').textContent+(track?' - '+track:'')+' - '+(original()<0?n+' semitones':label(original(),n))+'.'+(n?(track&&[-1,-2].includes(n)?'m4a':'wav'):source.name.split('.').pop())
 }
@@ -199,8 +475,8 @@ player.onerror=()=>{if(player.src)msg.textContent='Playback failed. Choose the t
 let speed=100
 function showTempo(){
  $('tempo').value=speed
- $('unit').textContent=track?'Tempo · BPM':'Speed · %'
- $('baseTempo').textContent=track?'100 BPM':'100%'
+ $('unit').textContent=track?'BPM':'%'
+ $('baseTempo').textContent=track?'Reset':'100%'
  $('tempo').setAttribute('aria-label',track?'Tempo in BPM':'Playback speed in percent')
  $('slower').disabled=speed<=50
  $('faster').disabled=speed>=150
@@ -221,7 +497,8 @@ $('tempo').onfocus=e=>e.target.select()
 $('tempo').onkeydown=e=>{if(e.key==='Enter')e.target.blur()}
 function showPlayback(){
  $('toggle').disabled=!player.getAttribute('src')||!!player.error
- $('toggle').textContent=player.paused||player.ended?'▶ Play':'Ⅱ Pause'
+ $('toggle').classList.toggle('playing',!player.paused&&!player.ended)
+ $('toggle').setAttribute('aria-label',player.paused||player.ended?'Play':'Pause')
 }
 $('toggle').onclick=()=>{
  if(player.paused||player.ended)player.play().catch(()=>{msg.textContent='Press play on the audio player to resume.'})
@@ -242,7 +519,7 @@ function install(blob){
  player.src=url||blob;save.href=player.src;save.hidden=false
  showPlayback()
  player.onloadedmetadata=()=>{setTempo(speed);if(time<player.duration)player.currentTime=time;sync(true);if(playing)player.play().catch(()=>{})}
- msg.textContent=n?'Pitch · '+(n<0?'Lowered':'Raised')+' by '+Math.abs(n)+(Math.abs(n)===1?' semitone':' semitones'):'Ready to play'
+ msg.textContent=''
  display()
 }
 function cancel(){clearTimeout(timer);worker?.terminate();save.hidden=true;return ++job}
@@ -265,6 +542,11 @@ async function load(kind,file){
  if(!keep){n=0;player.pause();player.removeAttribute('src');player.load()}
  track=kind;ready=false;showTempo();
  $('lyrics').hidden=!kind
+ $('vocalNote').hidden=kind!=='vocals'
+ if(!keep){
+  document.querySelector('aside').classList.toggle('expanded',!kind)
+  $('extras').setAttribute('aria-expanded',String(!kind))
+ }
  $('hint').textContent=kind==='vocals'?'The Wilroy and Janice recording uses different words. Follow the tune with these adapted lyrics.':'Tap a lyric to start there. Word timing is approximate.'
  $('lines').inert=true;menu.value='auto';audio=null
  $('music').classList.toggle('active',kind==='instrumental');$('voice').classList.toggle('active',kind==='vocals')
@@ -384,13 +666,16 @@ rows.forEach((row,i)=>row.tokens.forEach((word,k)=>{
  anchors.set(id,{row,word,time:wordStarts[i][k]})
  if(Object.hasOwn(notes,id))word.classList.add('flagged')
 }))
+let helpTimer
 function help(message){
+ clearTimeout(helpTimer)
+ helpTimer=setTimeout(()=>{$('markhelp').hidden=true},3200)
  $('markhelp').hidden=!message
  $('markhelp').textContent=message
 }
 function marked(){return [...anchors].filter(([id])=>Object.hasOwn(notes,id))}
 function updateCount(){
- $('review').textContent='Notes ('+marked().length+')'
+ $('noteCount').textContent='Notes ('+marked().length+')'
  $('storage').textContent=stored?'Notes save in this browser only. Export a copy to keep or share.':'Storage unavailable. Export your notes before closing this page.'
 }
 function persist(){
@@ -413,7 +698,7 @@ function flag(word,toggle=false){
 $('markMode').onclick=()=>{
  marking=!marking
  $('markMode').setAttribute('aria-pressed',String(marking))
- $('markMode').textContent=marking?'Finish marking':'✎ Mark words'
+ $('markLabel').textContent=marking?'Done':'Mark words'
  help(marking?'Tap words to underline them without seeking. Tap again to undo.':'')
 }
 $('markNow').onclick=()=>flag(singing)
@@ -491,7 +776,9 @@ function sync(force=false){
  if(!track||player.readyState===0)return
  const clock=player.currentTime
  const [kind,action,detail,i]=cueAt(clock)
+ const previousWord=singing
  highlightWord(kind,i,clock)
+ if(previousWord!==singing&&singing&&rows[i].b.offsetHeight>panel.clientHeight)force=true
  const cue=$('cue')
  if(cue.dataset.kind!==kind)cue.dataset.kind=kind
  if($('action').textContent!==action)$('action').textContent=action
@@ -510,19 +797,20 @@ function sync(force=false){
  const b=rows[i]?.b
  b?.classList.add(cls)
  if(!following||browsing)return
- const target=i===0?0:b?panel.scrollTop+b.getBoundingClientRect().top-panel.getBoundingClientRect().top-(panel.clientHeight-b.offsetHeight)*.35:panel.scrollHeight
+ const current=singing&&b&&b.offsetHeight>panel.clientHeight?singing:b
+ const target=current===b&&i===0?0:current?panel.scrollTop+current.getBoundingClientRect().top-panel.getBoundingClientRect().top-(panel.clientHeight-current.offsetHeight)*.35:panel.scrollHeight
  panel.scrollTo({top:target,behavior:motion()})
 }
 function reveal(){
  if(!track||!following)return
  clearTimeout(resumeTimer);browsing=false
  sync(true)
- if(panel.getBoundingClientRect().bottom>$('transport').getBoundingClientRect().top||$('cue').getBoundingClientRect().top<0)
-  panel.scrollIntoView({block:'end',behavior:motion()})
+ if($('lyrics').getBoundingClientRect().bottom>$('transport').getBoundingClientRect().top+1||$('cue').getBoundingClientRect().top<0)
+  $('lyrics').scrollIntoView({block:'end',behavior:motion()})
 }
 $('follow').onclick=()=>{
  following=!following
- $('follow').textContent=following?'Auto-scroll on':'Auto-scroll off'
+ $('follow').setAttribute('aria-label',following?'Disable auto-scroll':'Enable auto-scroll')
  $('follow').classList.toggle('active',following);$('follow').setAttribute('aria-pressed',String(following))
  if(following)reveal()
 }
@@ -541,6 +829,74 @@ player.addEventListener('timeupdate',()=>sync())
 player.addEventListener('seeked',()=>sync(true))
 window.addEventListener('resize',()=>sync(true))
 $('action').textContent='Intro';$('detail').textContent='Start in 22s'
+function updateVolume(){
+ const silent=player.muted||player.volume===0
+ $('level').value=player.muted?0:player.volume
+ $('mute').setAttribute('aria-pressed',String(silent))
+ $('mute').title=silent?'Unmute':'Mute'
+ $('mute').setAttribute('aria-label',$('mute').title)
+}
+$('level').oninput=e=>{player.volume=+e.target.value;player.muted=false}
+$('mute').onclick=()=>{
+ if(!player.volume){player.volume=.5;player.muted=false}
+ else player.muted=!player.muted
+}
+player.addEventListener('volumechange',updateVolume)
+updateVolume()
+const scrub=$('scrub')
+function updatePosition(){
+ const end=player.duration,t=player.currentTime||0
+ scrub.disabled=!Number.isFinite(end)||end<=0
+ scrub.max=scrub.disabled?1:end
+ scrub.value=t
+ scrub.style.setProperty('--pct',scrub.disabled?'0%':(100*t/end)+'%')
+ $('elapsed').textContent=stampText(t)
+ $('duration').textContent=scrub.disabled?'–:––':stampText(end)
+ scrub.setAttribute('aria-valuetext',stampText(t)+' of '+$('duration').textContent)
+}
+scrub.oninput=()=>{player.currentTime=+scrub.value;updatePosition();sync()}
+for(const event of ['timeupdate','loadedmetadata','durationchange','emptied','seeked'])player.addEventListener(event,updatePosition)
+for(const [id,offset] of [['backTen',-10],['skipTen',10]]){
+ $(id).onclick=()=>{if(player.readyState)player.currentTime=Math.min(player.duration,Math.max(0,player.currentTime+offset))}
+}
+updatePosition()
+$('guideBtn').onclick=()=>$('guide').showModal()
+$('closeGuide').onclick=()=>$('guide').close()
+$('extras').onclick=()=>{
+ const open=document.querySelector('aside').classList.toggle('expanded')
+ $('extras').setAttribute('aria-expanded',String(open))
+ if(!open&&window.scrollY)window.scrollTo(0,0)
+}
+let size
+try{size=Number(localStorage.getItem('konkani.pitch.size'))}catch{}
+function resizeLyrics(delta){
+ size=Math.min(36,Math.max(16,(size||parseInt(getComputedStyle(document.documentElement).getPropertyValue('--lyric')))+delta))
+ document.documentElement.style.setProperty('--lyric',size+'px')
+ $('smaller').disabled=size<=16
+ $('larger').disabled=size>=36
+ try{localStorage.setItem('konkani.pitch.size',size)}catch{}
+ sync(true)
+}
+if(size)resizeLyrics(0)
+$('smaller').onclick=()=>resizeLyrics(-2)
+$('larger').onclick=()=>resizeLyrics(2)
+function focusLyrics(){
+ const on=document.body.classList.toggle('focus')
+ $('focusMode').setAttribute('aria-pressed',String(on))
+ $('focusMode').title=on?'Exit focus view':'Focus view'
+ $('focusMode').setAttribute('aria-label',$('focusMode').title)
+ window.scrollTo(0,0)
+ sync(true)
+}
+$('focusMode').onclick=focusLyrics
+document.addEventListener('keydown',e=>{
+ if(document.querySelector('dialog[open]'))return
+ if(e.key==='Escape'&&document.body.classList.contains('focus'))focusLyrics()
+ if(e.code==='Space'&&!e.target.closest('input,button,a,select,textarea')&&!e.repeat){
+  e.preventDefault();$('toggle').click()
+ }
+})
+$('focusMode').setAttribute('aria-keyshortcuts','Escape')
 window.onload=()=>load(location.search==='?vocals'?'vocals':'instrumental')
 </script>
 </html>

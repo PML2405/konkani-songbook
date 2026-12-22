@@ -58,6 +58,8 @@ Added a fixed playback bar to the pitch changer. The backing track has a steady 
 
 Retimed the practice player by listening to the isolated vocal in short sections and checking proposed word boundaries against the performance. The 42 lines and final repeat have 214 word entries. Line taps use the sung entrance. A slash marks a short breath, while a dot groups words sung continuously. The yellow highlight clears at releases. The adapted syllables, especially those in the longer wedding toast, remain performance suggestions. The standard player keeps its original links and times. Timing checks sampled all six practice recordings and validated the entries, releases and repeat.
 
+Redesigned the practice page around a dedicated lyric pane with a coastal illustration, fixed playback controls, seeking and ten-second skips. A− and A+ adjust the saved lyric size. The expand icon opens a focus view with larger words. On narrow screens the sliders button opens pitch presets, key selection and downloads. The question mark opens the singing guide. Browser checks covered phone, tablet and desktop widths, focus mode, playback, track changes and lyric markup. The standard player is unchanged.
+
 ### Verification and remaining work
 
 The initial cloud build passed. The published song-six switch, lyric seeking, auto-scroll and return to the original recording were checked in WebKit at a phone-sized viewport. Layout checks covered widths of 320, 390 and 1200 pixels. These were browser simulations. The PDF pages were rendered for visual review and the print colour values were checked.
