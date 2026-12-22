@@ -279,6 +279,9 @@ body.focus .expand,body:not(.focus) .collapse{display:none}
 #lyrics #markhelp{font-size:12px}
 @media(max-width:850px){#lines{overscroll-behavior-y:auto}}
 @media(max-width:380px){body.focus #lines button{font-size:min(calc(var(--lyric) + 4px),32px)}}
+#restart svg{width:22px;height:22px}
+@media(max-width:410px){.playback,.rate{gap:1px}}
+@media(max-width:345px){.playback button,.rate button,#resetTempo{width:34px}}
 </style>
 <header>
  <a class=brand href="./" title="All songs"><svg aria-hidden="true" class="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-13v8m4-11v14m4-9v4"/></svg>Konkani Songbook</a>
@@ -347,7 +350,7 @@ body.focus .expand,body:not(.focus) .collapse{display:none}
  </div>
 </main>
 <div id=transport role=group aria-label="Playback and tempo"><div class=bar>
- <div class=playback><button id=backTen aria-label="Back 10 seconds" title="Back 10 seconds"><svg aria-hidden="true" class="back" viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 8 2M10 3 7 1m3 2L7 6"/><text x="12" y="15.7" font-size="9" text-anchor="middle" fill="currentColor" stroke="none">10</text></svg></button><button id=toggle aria-label="Play" disabled><svg aria-hidden="true" class="play" viewBox="0 0 24 24"><path d="M7 4L21 12 7 20Z"/></svg><svg aria-hidden="true" class="pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><button id=skipTen aria-label="Forward 10 seconds" title="Forward 10 seconds"><svg aria-hidden="true" class="forward" viewBox="0 0 24 24"><path d="M14 3a9 9 0 1 1-8 2M14 3l3-2m-3 2 3 3"/><text x="12" y="15.7" font-size="9" text-anchor="middle" fill="currentColor" stroke="none">10</text></svg></button></div>
+ <div class=playback><button id=restart aria-label="Restart song" title="Restart song"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5v14" stroke-width="2.5"/><path d="M19 5 8 12l11 7Z" fill="currentColor"/></svg></button><button id=backTen aria-label="Back 10 seconds" title="Back 10 seconds"><svg aria-hidden="true" class="back" viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 8 2M10 3 7 1m3 2L7 6"/><text x="12" y="15.7" font-size="9" text-anchor="middle" fill="currentColor" stroke="none">10</text></svg></button><button id=toggle aria-label="Play" disabled><svg aria-hidden="true" class="play" viewBox="0 0 24 24"><path d="M7 4L21 12 7 20Z"/></svg><svg aria-hidden="true" class="pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><button id=skipTen aria-label="Forward 10 seconds" title="Forward 10 seconds"><svg aria-hidden="true" class="forward" viewBox="0 0 24 24"><path d="M14 3a9 9 0 1 1-8 2M14 3l3-2m-3 2 3 3"/><text x="12" y="15.7" font-size="9" text-anchor="middle" fill="currentColor" stroke="none">10</text></svg></button></div>
  <div class=timeline><time id=elapsed>0:00</time><input id=scrub type=range min=0 max=1 step=.05 value=0 aria-label="Seek in song"><time id=duration>–:––</time></div>
  <div class=volume><button id=mute aria-label="Mute" title="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class=sound d="M16 9q3 3 0 6M19 6q6 6 0 12"/><path class=silent d="M16 9l6 6m0-6-6 6"/></svg></button><input type=range id=level min=0 max=1 value=1 step=.01 aria-label="Volume"></div>
  <div class=rate>
@@ -856,6 +859,16 @@ function updatePosition(){
 }
 scrub.oninput=()=>{player.currentTime=+scrub.value;updatePosition();sync()}
 for(const event of ['timeupdate','loadedmetadata','durationchange','emptied','seeked'])player.addEventListener(event,updatePosition)
+$('restart').onclick=()=>{
+ if(!player.readyState)return
+ player.currentTime=0
+ clearTimeout(resumeTimer)
+ browsing=false
+ panel.scrollTop=0
+ updatePosition()
+ sync(true)
+ if(player.paused)player.play().catch(()=>{msg.textContent='Press play to start the song.'})
+}
 for(const [id,offset] of [['backTen',-10],['skipTen',10]]){
  $(id).onclick=()=>{if(player.readyState)player.currentTime=Math.min(player.duration,Math.max(0,player.currentTime+offset))}
 }
