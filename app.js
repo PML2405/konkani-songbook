@@ -47,6 +47,18 @@ if($('.reader')){
  const player=$('#recording'),dock=$('.dock'),external=$('.external');
  const stamps=Array.from(document.querySelectorAll('.row[data-sec]'));
  const source=player.dataset.src;
+ const medium=player.tagName==='AUDIO'?'audio':'video';
+ const alternate=$('.versions a:not([aria-current])');
+ if(alternate){
+  alternate.addEventListener('click',e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   const url=new URL(alternate.href);
+   url.hash=video.hidden||player.ended?'':'t='+Math.floor(pending??player.currentTime);
+   alternate.href=url.href;
+   player.pause();
+  });
+  $('.versions a[aria-current]').onclick=e=>e.preventDefault();
+ }
  let pending=null,selected=null,request=0;
  function mark(link){
   if(link===selected)return;
@@ -58,7 +70,7 @@ if($('.reader')){
  }
  function showPlayer(open){
   video.hidden=!open;
-  play.querySelector('span').textContent=open?'Close video':'Play song';
+  play.querySelector('span').textContent=open?'Close '+medium:'Play song';
   play.querySelector('svg').style.display=open?'none':'';
   play.setAttribute('aria-expanded',String(open));
  }
@@ -79,7 +91,7 @@ if($('.reader')){
   if(active!==selected){mark(active);if(active)reveal(active,true)}
  });
  player.addEventListener('error',()=>{
-  if(!video.hidden)message('Unable to load the video. Try the direct MP4 link.');
+  if(!video.hidden)message('Unable to load the recording. Try the direct file link.');
  });
  function reveal(row,follow=false){
   requestAnimationFrame(()=>{
@@ -106,20 +118,20 @@ if($('.reader')){
   showPlayer(true);
   mark(link);
   external.href=source+'#t='+seconds;
-  external.setAttribute('aria-label','Open video at '+(link?.querySelector('.stamp').textContent||'0:00'));
+  external.setAttribute('aria-label','Open '+medium+' at '+(link?.querySelector('.stamp').textContent||'0:00'));
   pending=seconds;
   if(!player.hasAttribute('src')||player.error)player.src=source;
   seekWhenReady();
   // Call play during the tap for iOS, even when metadata is still loading.
   player.play().catch(error=>{
-   if(token===request&&error.name!=='AbortError'&&!player.error)message('Press play on the video to continue.');
+   if(token===request&&error.name!=='AbortError'&&!player.error)message('Press play on the player to continue.');
   });
   if(link)reveal(link);
  }
  play.onclick=()=>{
   if(video.hidden){playFrom(0,null);return}
   ++request;pending=null;player.pause();showPlayer(false);mark(null);
-  external.href=source;external.setAttribute('aria-label','Open video file');
+  external.href=source;external.setAttribute('aria-label','Open '+medium+' file');
  };
  for(const link of stamps){
   link.onclick=e=>{
@@ -130,8 +142,11 @@ if($('.reader')){
  function openTimestamp(){
   const match=location.hash.match(/^#t=(\d+)$/);
   if(!match)return;
-  const link=stamps.find(a=>Number(a.dataset.sec)===Number(match[1]));
-  if(link)playFrom(Number(link.dataset.sec),link);
+  // Older PDFs can point to a time between two revised lyric cues.
+  const seconds=Number(match[1]);
+  if(seconds>=Number(player.dataset.duration))return;
+  const link=stamps.filter(a=>Number(a.dataset.sec)<=seconds).pop();
+  playFrom(seconds,link||null);
  }
  window.addEventListener('hashchange',openTimestamp);
  openTimestamp();

@@ -1,0 +1,18 @@
+# Konkani Songbook
+
+> Public Roman Konkani lyrics with timed native recordings. The GitHub main branch is the editable project. The website is its published view.
+
+## Start here
+
+- [Project context](https://pml2405.github.io/konkani-songbook/CONTEXT.md) — goals, editing workflow, transcription status, publishing and verification.
+- [Readable guide](https://pml2405.github.io/konkani-songbook/project.html)
+- [Canonical song data](https://pml2405.github.io/konkani-songbook/songs.json) — all songs, timed lyrics, credits, media and original links.
+- [Repository](https://github.com/PML2405/konkani-songbook)
+- [Contributor notes](https://raw.githubusercontent.com/PML2405/konkani-songbook/main/AGENTS.md)
+- [Live song pages](https://pml2405.github.io/konkani-songbook/sitemap.xml)
+- [Song six alternate](https://pml2405.github.io/konkani-songbook/denzil-and-ravina.html) — user-supplied Kannada-script lyrics with the instrumental track.
+
+## Downloads
+
+- [Illustrated edition](https://pml2405.github.io/konkani-songbook/songbook.pdf)
+- [Dark blue print edition](https://pml2405.github.io/konkani-songbook/print.pdf)

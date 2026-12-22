@@ -1,0 +1,148 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Project guide | Konkani Songbook</title>
+<meta name="description" content="Song sources, editing, printing and publishing the Konkani Songbook."><meta name="theme-color" content="#091721"><meta name="apple-mobile-web-app-title" content="Konkani Songs"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://pml2405.github.io/konkani-songbook/project.html">
+<link rel="help" href="project.html" title="Songbook project guide">
+<link rel="alternate" type="text/markdown" href="CONTEXT.md" title="Project context">
+<link rel="alternate" type="application/json" href="songs.json" title="Timed lyrics and recordings">
+<link rel="icon" href="tile-1.svg"><link rel="apple-touch-icon" href="touch.png"><link rel="manifest" href="app.webmanifest"><link rel="stylesheet" href="style.css?v=ea95c51d7f"><script src="app.js?v=2ea5b685c3" defer></script></head><body>
+<header><div class="bar"><a class="brand" href="./"><img src="tile-1.svg" alt="" width="34" height="34">Konkani Songbook</a><div class="tools"><a class="tool" href="songbook.pdf" aria-label="Open songbook PDF"><svg aria-hidden="true" class="icon pdf" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5v5h5M12 10v8m-3-3 3 3 3-3"/></svg><span>PDF</span></a><button class="tool" id="share" aria-label="Share this page"><svg aria-hidden="true" class="icon share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg></button><button class="tool" id="theme" aria-label="Switch to light mode"><svg aria-hidden="true" class="icon sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19M17 12a5 5 0 1 0-10 0 5 5 0 0 0 10 0"/></svg><svg aria-hidden="true" class="icon moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg></button></div></div></header><main class="project"><h1 id="konkani-songbook-project-guide">Konkani Songbook project guide</h1>
+<p><a href="https://pml2405.github.io/konkani-songbook/">Open the songbook</a> · <a href="https://github.com/PML2405/konkani-songbook">GitHub repository</a> · <a href="https://pml2405.github.io/konkani-songbook/songs.json">All songs and timings</a> · <a href="https://raw.githubusercontent.com/PML2405/konkani-songbook/main/CONTEXT.md">Plain text guide</a></p>
+<p>This is a public family songbook for singing along to Roman Konkani love songs and wedding toasts on phones and laptops. The GitHub repository holds the editable project. GitHub Pages serves the latest published copy. A fresh checkout contains everything needed to read, change, rebuild and publish it.</p>
+<h2 id="continue-with-an-ai-from-any-device">Continue with an AI from any device</h2>
+<p>Share the website link and describe the change. Here is a request you can copy.</p>
+<blockquote>
+<p>Open https://pml2405.github.io/konkani-songbook/ and follow the Project guide link. Check the latest files on GitHub. I want to change ____. Update the source, rebuild the affected pages and PDFs, and check the result. If you have no write access, give me a patch and say what still needs publishing.</p>
+</blockquote>
+<p>An assistant needs web access to read links. If it cannot follow links automatically, give it this guide and the <a href="https://raw.githubusercontent.com/PML2405/konkani-songbook/main/songs.json">raw catalog</a>. A public link gives read access. To save changes, use an authorized GitHub connection or <a href="https://codespaces.new/PML2405/konkani-songbook">open a Codespace in the browser</a>. Keep credentials out of chat, site files and commits.</p>
+<h2 id="where-to-make-changes">Where to make changes</h2>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Editable source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lyrics, timing, credits, order and recording links</td>
+<td><a href="https://github.com/PML2405/konkani-songbook/blob/main/songs.json">songs.json</a></td>
+</tr>
+<tr>
+<td>Playback, following, size, search, favourites and sharing</td>
+<td><a href="https://github.com/PML2405/konkani-songbook/blob/main/app.js">app.js</a></td>
+</tr>
+<tr>
+<td>Colours, typography and mobile layout</td>
+<td><a href="https://github.com/PML2405/konkani-songbook/blob/main/style.css">style.css</a></td>
+</tr>
+<tr>
+<td>Shared page layout, navigation and sitemap</td>
+<td><a href="https://github.com/PML2405/konkani-songbook/blob/main/tools/website.py">tools/website.py</a></td>
+</tr>
+<tr>
+<td>Illustrated songbook and print layout</td>
+<td><a href="https://github.com/PML2405/konkani-songbook/blob/main/tools/book.py">tools/book.py</a> and <a href="https://github.com/PML2405/konkani-songbook/blob/main/tools/print_lyrics.py">tools/print_lyrics.py</a></td>
+</tr>
+<tr>
+<td>Recordings and artwork</td>
+<td><a href="https://github.com/PML2405/konkani-songbook/tree/main/media">media</a>, tile SVGs, coastal illustrations and touch icon</td>
+</tr>
+<tr>
+<td>Project decisions and instructions</td>
+<td><a href="https://github.com/PML2405/konkani-songbook/blob/main/CONTEXT.md">CONTEXT.md</a>, <a href="https://github.com/PML2405/konkani-songbook#readme">README</a> and <a href="https://pml2405.github.io/konkani-songbook/llms.txt">llms.txt</a></td>
+</tr>
+</tbody>
+</table>
+<p>Use the latest repository version if the website is still updating. HTML pages, sitemap and PDFs are generated and committed for static hosting. Direct edits to generated files disappear on the next build.</p>
+<h2 id="recordings-and-transcription-history">Recordings and transcription history</h2>
+<p>The songs came from nine performances. The catalog preserves original YouTube links for attribution and comparison. The player uses the repository’s own MP4s. No YouTube login, downloader or local audio folder is required to continue editing.</p>
+<table>
+<thead>
+<tr>
+<th>Song</th>
+<th>Source performance</th>
+<th>Lyrics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://pml2405.github.io/konkani-songbook/don-kallzam.html">Don Kallzam</a></td>
+<td><a href="https://youtu.be/Uq0BF6LCYcU">Sancho e Tasha</a></td>
+<td>On-screen words</td>
+</tr>
+<tr>
+<td><a href="https://pml2405.github.io/konkani-songbook/dis-udelo.html">Dis Udelo</a></td>
+<td><a href="https://youtu.be/Q5tPJNu6KSY">Mark Revlon</a></td>
+<td>Video description, chorus repeated</td>
+</tr>
+<tr>
+<td><a href="https://pml2405.github.io/konkani-songbook/dees-udelo-vortho.html">Dees Udelo Vortho</a></td>
+<td><a href="https://youtu.be/YnFvorVbKs0">Laveena Praphulla &amp; Rony Crasta</a></td>
+<td>Revised duet, some phonetic lines</td>
+</tr>
+<tr>
+<td><a href="https://pml2405.github.io/konkani-songbook/aviraj-and-shielo.html">Aviraj and Shielo</a></td>
+<td><a href="https://youtu.be/s0vViS3Yikc">Valencia Fernandes</a></td>
+<td>Partial</td>
+</tr>
+<tr>
+<td><a href="https://pml2405.github.io/konkani-songbook/tyson-and-romy.html">Tyson and Romy</a></td>
+<td><a href="https://youtu.be/4tFUmVx6HNQ">Savio Leitao</a></td>
+<td>Partial</td>
+</tr>
+<tr>
+<td><a href="https://pml2405.github.io/konkani-songbook/wilroy-and-janice.html">Wilroy and Janice</a></td>
+<td><a href="https://youtu.be/Q3LKatnfn_c">Juvina Vas e Picardo</a></td>
+<td>Partial</td>
+</tr>
+<tr>
+<td><a href="https://pml2405.github.io/konkani-songbook/wedding-toast-annie-quadros.html">Wedding Toast</a></td>
+<td><a href="https://youtu.be/E9u62PzTS8Y">Annie Quadros</a></td>
+<td>Partial</td>
+</tr>
+<tr>
+<td><a href="https://pml2405.github.io/konkani-songbook/kevin-and-vanisha.html">Kevin and Vanisha</a></td>
+<td><a href="https://youtu.be/Ma7cUDJaOfE">Nephie Rod</a></td>
+<td>Partial</td>
+</tr>
+<tr>
+<td><a href="https://pml2405.github.io/konkani-songbook/maglister-and-anuncia.html">Maglister and Anuncia</a></td>
+<td><a href="https://youtu.be/t3Nk_THmxdQ">Savannah Mascarenhas</a></td>
+<td>Partial</td>
+</tr>
+</tbody>
+</table>
+<p>The first speech recognition pass missed most of Dees Udelo Vortho. Listening to the isolated vocals and comparing repeated parts recovered 54 cues. Italics mark uncertain wording. The last six songs still have missing words marked <strong>[ … ]</strong>. Timings are approximate. Keep gaps visible until the singer, a reliable lyric source or a fluent listener confirms them. Preserve the spelling and repeated lines of each performance.</p>
+<h2 id="song-six-has-two-versions">Song six has two versions</h2>
+<p><a href="https://pml2405.github.io/konkani-songbook/wilroy-and-janice.html">Wilroy and Janice</a> retains the original video and Roman Konkani transcription. The switch opens <a href="https://pml2405.github.io/konkani-songbook/denzil-and-ravina.html">Denzil and Ravina</a> with 42 supplied Konkani lines in Kannada script and an <a href="https://pml2405.github.io/konkani-songbook/media/06-instrumental.m4a">instrumental M4A</a>. The two versions share one favourite and separate shareable addresses.</p>
+<p>Edit the nested <code>alternate.verses</code> of song ID 5 for the custom version. These are different words for the same tune. The cue times are estimates for singing along. Leave the original verses and the nine-song Roman-script PDFs intact when changing this adaptation.</p>
+<p>The backing track is already included. Voice separation can leave faint traces of singing. To make another copy for comparison, use FFmpeg and a Python environment with NumPy, SciPy and ONNX Runtime. Download the <a href="https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/UVR-MDX-NET-Inst_HQ_3.onnx">Inst HQ 3 model</a> separately, then run <code>python tools/backing.py UVR-MDX-NET-Inst_HQ_3.onnx review.m4a</code>. The script checks the model and reads the repository’s original song-six MP4. This step is optional.</p>
+<h2 id="edit-a-song">Edit a song</h2>
+<ol>
+<li>Locate the song by its stable <code>page</code> in <code>songs.json</code>. Each <code>verses</code> entry is a stanza. Each line is an array with start time in whole seconds and Roman Konkani text. A third value, <code>"uncertain"</code>, prints the line in italics.</li>
+<li>For example, <code>[39, "Dees udelo vortho"]</code> starts at 0:39. Compare <a href="https://pml2405.github.io/konkani-songbook/dees-udelo-vortho.html#t=39">that point in the recording</a> with the text. Change only the word or timing you verified. Check repeated occurrences separately.</li>
+<li>Keep timestamps strictly increasing and below <code>duration</code>. Preserve <code>id</code> for device favourites and <code>page</code> for bookmarks and QR codes. The <code>credit</code> starts with the artist, followed by an optional bullet and attribution. Update the note if transcription quality changes.</li>
+<li>For a new song, append an entry with an unused numeric ID, a unique lowercase HTML filename, a tile, duration, credits, source and timed verses. Add a permitted H.264/AAC MP4 under <code>media/</code> and use its relative path. Use fast start, frequent keyframes and a small file for mobile seeking. Review the illustrated contents layout before expanding beyond nine songs.</li>
+<li>Rebuild and check both PDF layouts. Update this inventory and the assistant index when the collection changes.</li>
+</ol>
+<h2 id="what-the-reader-should-preserve">What the reader should preserve</h2>
+<ul>
+<li>Public, searchable, dark by default, with a light option. Keep the layout usable on narrow iPhones, larger phones and laptops. The home screen supports song and singer search, favourites and sharing.</li>
+<li>Tapping the timestamp or any part of the lyric starts playback at that line. The native video uses inline playback and loads on demand. The MP4 link is a fallback. A direct song URL ending in <code>#t=39</code> seeks to that second. Some mobile browsers require a play tap.</li>
+<li>The active lyric stays visible below the player during playback. Keep reduced-motion support, keyboard-accessible links and the text size controls. Favourites, theme and size are stored per browser. They do not sync between devices.</li>
+<li>The <a href="https://pml2405.github.io/konkani-songbook/songbook.pdf">illustrated PDF</a> has contents, QR codes and timed links. The <a href="https://pml2405.github.io/konkani-songbook/print.pdf">A4 print PDF</a> has just the title and lyrics, one song per page. Use dark blue on white with CMYK 100/84/0/0 for zero black in the artwork. Choose colour printing. Printer drivers may still mix inks. There is also a <a href="https://pml2405.github.io/konkani-songbook/dees-udelo-vortho-print.pdf">single replacement page for the duet</a>.</li>
+</ul>
+<h2 id="build-and-publish">Build and publish</h2>
+<p>Use Python 3.11 or newer in a fresh checkout or browser Codespace. The repository includes both font families and their licenses. No original computer, transcript archive, local font installation or secret is needed for the build.</p>
+<pre><code class="language-sh">python -m pip install -r requirements.txt
+python build.py
+python -m http.server 8000 --bind 127.0.0.1
+</code></pre>
+<p>Open the preview on port 8000. The build regenerates the website, guide, sitemap and PDFs and runs <code>tools/check.py</code>. The read-only Check songbook workflow also runs on GitHub for pushes to main and pull requests. It can be started manually in Actions. The checks compare timed rows to the catalog, validate links, check print text and ink values and verify the illustrated PDF’s timestamps.</p>
+<ol>
+<li>Start from current <code>main</code>. Inspect the diff and keep unrelated work intact. Use a branch and draft pull request for review when appropriate.</li>
+<li>Check a narrow phone and desktop view. Try a text tap, timestamp tap, older deep link, scrolling, search, favourites and PDF links. Look at changed print pages for clipping.</li>
+<li>Commit the sources and regenerated outputs together. GitHub Pages publishes from <code>main</code> at the repository root. Keep <code>.nojekyll</code>, the repository subpath and existing filenames. No separate hosting service is involved.</li>
+<li>Once changes reach <code>main</code>, check the <a href="https://github.com/PML2405/konkani-songbook/actions">deployment</a> and open the changed public page. Confirm the live content before calling it published.</li>
+</ol>
+<p>Keep this guide current when decisions change. Record project facts, known limitations and source links here. Private conversations, personal paths, access tokens and temporary processing files stay out of the public project.</p></main>
+<footer><a href="songbook.pdf">Songbook PDF</a><a href="print.pdf">Print lyrics</a><a href="project.html">Project guide</a><a href="CONTEXT.md">AI context</a><a href="https://github.com/PML2405/konkani-songbook">GitHub</a></footer><div id="msg" role="status"></div></body></html>

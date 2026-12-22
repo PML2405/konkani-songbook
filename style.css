@@ -55,3 +55,34 @@ li{gap:4px}.item{gap:12px;min-height:79px;padding-left:0}.item h3{font-size:19px
 .credit{margin:0 0 24px;font-size:14px;color:var(--accent)}.credit a{display:inline-block;padding:12px 0}
 
 .row{cursor:pointer}.row:active{background:var(--active)}.row.selected .lyric{color:var(--gold)}
+
+/* Reading and maintenance links stay below the songs on small screens. */
+footer{flex-wrap:wrap;gap:0 20px}
+.project{max-width:740px;padding:32px 0;line-height:1.65;overflow-wrap:anywhere}
+.project h1{font-size:clamp(34px,6vw,52px);margin:0 0 20px}
+.project h2{font-size:28px;margin:36px 0 14px;padding-top:20px;border-top:1px solid var(--stroke)}
+.project h3{font-size:22px;margin:20px 0 8px}
+.project p{margin:12px 0}
+.project a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.project code{color:var(--gold);font-size:.91em}
+.project blockquote,.project pre{background:var(--panel);border-radius:12px;padding:14px 18px;margin:18px 0}
+.project blockquote{border-left:3px solid var(--accent)}
+.project blockquote p{margin:0}
+.project pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.project li{display:list-item;margin:.55em 0}
+.project ul,.project ol{padding-left:1.5em}
+.project table{width:100%;border-collapse:collapse;font-size:15px}
+.project th,.project td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--stroke)}
+.project th{color:var(--soft)}
+@media(max-width:540px){footer{justify-content:flex-start;gap:0 18px}.project{padding-top:12px}.project table{font-size:14px}}
+.project ol{list-style:decimal}.project li{border:0}
+.alt-label{display:block;margin-top:4px;color:var(--accent);font-size:13px;line-height:1.55}
+.versions{display:flex;gap:4px;border:1px solid var(--stroke);padding:3px;border-radius:16px;margin-bottom:10px;background:var(--panel)}
+.versions a{display:flex;align-items:center;justify-content:center;flex:1;min-height:44px;text-align:center;font-size:15px;font-weight:600;color:var(--soft);border-radius:12px}
+.versions a[aria-current]{background:var(--active);color:var(--accent)}
+#video.audio{aspect-ratio:auto;max-width:none;max-height:none;background:transparent}
+.audio #recording{display:block;width:100%;height:54px;background:transparent}
+article[lang="kok-Knda"]{font-family:"Kannada Sangam MN","Noto Sans Kannada","Tunga",sans-serif;line-height:1.85}
+article[lang="kok-Knda"] .row{padding-block:9px}
+@media(max-width:540px){.versions a{font-size:14px}.versions a:last-child{flex:1.3}}
+@media(max-height:740px){.dock:has(.versions) #video.video{max-height:27vh}}

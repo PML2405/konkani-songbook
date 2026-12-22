@@ -1,0 +1,715 @@
+[
+  {
+    "id": 0,
+    "page": "don-kallzam.html",
+    "title": "Don Kallzam",
+    "credit": "Sancho e Tasha  •  Lyrics by C Alvares",
+    "source": "https://youtu.be/Uq0BF6LCYcU",
+    "media": "media/01.mp4",
+    "duration": 258,
+    "tile": "tile-1.svg",
+    "note": "Lyrics from the video",
+    "verses": [
+      [
+        [20, "Don kalzam astoch ekech baxen"],
+        [25, "Sontos bhogta dusrech baxen"],
+        [30, "Kalliz konnak rauta zait axen"],
+        [35, "Murgotta umedin tem khuxen"]
+      ],
+      [
+        [41, "Mogache korinezo vantte"],
+        [46, "Parkunk zainam kitle fantte"],
+        [52, "Mog kuddo noko toplear kantte"],
+        [57, "Poi nam tho konn kudde konn tonte"]
+      ],
+      [
+        [61, "Sukh bhogta voi mogan, kedna astai ragan"],
+        [67, "Mog uloita lagan, dhorunk gopan"],
+        [72, "Kallzan kalliz doddta, hordeant bitor uddta"],
+        [77, "Hem fokot mog kornaram modem ghoddta"]
+      ],
+      [
+        [103, "Don kalzam astoch ekech baxen"],
+        [108, "Sontos bhogta dusrech baxen"],
+        [113, "Kalliz konnak rauta zait axen"],
+        [118, "Murgotta umedin tem khuxen"]
+      ],
+      [
+        [124, "Mogache korinezo vantte"],
+        [129, "Parkunk zainam kitle fantte"],
+        [134, "Mog kuddo noko toplear kantte"],
+        [139, "Poi nam tho konn kudde konn tonte"]
+      ],
+      [
+        [145, "Don kalzam astoch ekech baxen"],
+        [150, "Sontos bhogta dusrech baxen"],
+        [155, "Kalliz konnak rauta zait axen"],
+        [160, "Murgotta umedin tem khuxen"]
+      ],
+      [
+        [184, "Sukh bhogta voi mogan, kedna astai ragan"],
+        [190, "Mog uloita lagan, dhorunk gopan"],
+        [195, "Kallzan kalliz doddta, hordeant bitor uddta"],
+        [200, "Hem fokot mog kornaram modem ghoddta"]
+      ],
+      [
+        [206, "Don kalzam astoch ekech baxen"],
+        [211, "Sontos bhogta dusrech baxen"],
+        [217, "Kalliz konnak rauta zait axen"],
+        [222, "Murgotta umedin tem khuxen"]
+      ]
+    ]
+  },
+  {
+    "id": 1,
+    "page": "dis-udelo.html",
+    "title": "Dis Udelo",
+    "credit": "Mark Revlon  •  Lyrics by P Agnelo",
+    "source": "https://youtu.be/Q5tPJNu6KSY",
+    "media": "media/02.mp4",
+    "duration": 304,
+    "tile": "tile-2.svg",
+    "note": "Lyrics from the video description",
+    "verses": [
+      [
+        [33, "Dis udelo amchea jivitant"],
+        [41, "Rong bhorlo sacramentaan"],
+        [49, "Sopoot dilo juramentaan"],
+        [56, "Korar ishtaaplo ravonk visvasaan"]
+      ],
+      [
+        [63, "Uzvadd porzoddlo noketrancho"],
+        [67, "Pormoll faaklo sobit fulancho"],
+        [71, "Baanpaas ghalun ekvottacho,"],
+        [75, "Ditavn tuka kiss mogacho"]
+      ],
+      [
+        [79, "Uzvadd porzoddlo noketrancho"],
+        [82, "Pormoll faaklo sobit fulancho"],
+        [86, "Baanpaas ghalun ekvottacho,"],
+        [90, "Ditavn tuka kiss mogacho"]
+      ],
+      [
+        [110, "Maannik molaadik mojea jivitaan"],
+        [118, "Aanz koshe meule maka"],
+        [126, "Ditolo mozo mog sodaanch tuka"],
+        [133, "Ravtolo moga tujeach sangatan"]
+      ],
+      [
+        [140, "Uzvadd porzoddlo noketrancho"],
+        [144, "Pormoll faaklo sobit fulancho"],
+        [148, "Baanpaas ghalun ekvottacho,"],
+        [152, "Ditavn tuka kiss mogacho"]
+      ],
+      [
+        [156, "Uzvadd porzoddlo noketrancho"],
+        [159, "Pormoll faaklo sobit fulancho"],
+        [163, "Baanpaas ghalun ekvottacho,"],
+        [167, "Ditavn tuka kiss mogacho"]
+      ],
+      [
+        [201, "Kednach ami zavchi nhoi doshi,"],
+        [209, "Sukaahn dukhaan raavchi oshi"],
+        [216, "Vaadoll upraslyar nhoi bhivochi,"],
+        [224, "Ravun sangataan fuddo korchi"]
+      ],
+      [
+        [231, "Uzvadd porzoddlo noketrancho"],
+        [235, "Pormoll faaklo sobit fulancho"],
+        [239, "Baanpaas ghalun ekvottacho,"],
+        [242, "Ditavn tuka kiss mogacho"]
+      ],
+      [
+        [246, "Uzvadd porzoddlo noketrancho"],
+        [250, "Pormoll faaklo sobit fulancho"],
+        [254, "Baanpaas ghalun ekvottacho,"],
+        [258, "Ditavn tuka kiss mogacho"]
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "page": "dees-udelo-vortho.html",
+    "title": "Dees Udelo Vortho",
+    "credit": "Laveena Praphulla & Rony Crasta  •  ALP Music Band",
+    "source": "https://youtu.be/YnFvorVbKs0",
+    "media": "media/03.mp4",
+    "duration": 361,
+    "tile": "tile-3.svg",
+    "note": "Revised by ear from the duet. Italics mark uncertain wording. Times are approximate.",
+    "verses": [
+      [
+        [39, "Dees udelo vortho"],
+        [44, "Aiz amchea lagnacho"],
+        [48, "Sasnachea sasna"],
+        [53, "Hanv zalo go tuzo"]
+      ],
+      [
+        [58, "Dees udelo vortho"],
+        [63, "Aiz amchea lagnacho"],
+        [68, "Sasnachea sasna"],
+        [73, "Tum zalo re mhozo"]
+      ],
+      [
+        [77, "Haatant mhojea haat di"],
+        [82, "Jiyenk sada tumi", "uncertain"],
+        [87, "Haatant mhojea haat di"],
+        [92, "Jiyenk sada tumi", "uncertain"]
+      ],
+      [
+        [136, "Eksurea jinnient mhojea"],
+        [141, "Aile go tum mhunn"],
+        [145, "Sopoylem jivit mhojem", "uncertain"],
+        [150, "Mog tuzo ghevun"]
+      ],
+      [
+        [155, "Eksurea jinnient mhojea"],
+        [160, "Ailo re tum mhunn"],
+        [165, "Sopoylem jivit mhojem", "uncertain"],
+        [170, "Mog tuzo ghevun"]
+      ],
+      [
+        [174, "Rashivont hanv, tum mellolo mhaka", "uncertain"],
+        [179, "Poti mhozo zaun"],
+        [184, "He re, rashivont hanv, tum mellai mhaka", "uncertain"],
+        [189, "Vhokol mhoji zaun", "uncertain"]
+      ],
+      [
+        [195, "La la la la la"],
+        [198, "La la la la la"],
+        [200, "La la la la la"],
+        [202, "La la la la la"],
+        [204, "La la la la"],
+        [209, "Ye ye ye ye ye ye"]
+      ],
+      [
+        [233, "Jinnyechea akher poriant"],
+        [238, "Mog mhozo zateli", "uncertain"],
+        [243, "Dukhanim dukha vellar"],
+        [248, "Sangat hanv diteli"]
+      ],
+      [
+        [252, "He, jinnyechea akher poriant"],
+        [257, "Mog tuzo ghetolo"],
+        [262, "Sukhanim sukha vellar"],
+        [267, "Sangat hanv ditolo"]
+      ],
+      [
+        [272, "Lagnachim him bhixnam anvaratim", "uncertain"],
+        [277, "Sangi tujea ravtolo"],
+        [281, "Lagnachim him bhixnam anvaratim", "uncertain"],
+        [286, "Sangi tujea ravteli"]
+      ],
+      [
+        [291, "Dees udelo vortho"],
+        [296, "Aiz amchea lagnacho"],
+        [301, "Sasnachea sasna"],
+        [306, "Hanv zalo go tuzo"]
+      ],
+      [
+        [311, "Dees udelo vortho"],
+        [315, "Aiz amchea lagnacho"],
+        [320, "Sasnachea sasna"],
+        [325, "Tum zalo re mhozo"]
+      ],
+      [
+        [330, "Haatant mhojea haat di"],
+        [334, "Jiyenk sada tumi", "uncertain"],
+        [339, "Haatant mhojea haat di"],
+        [344, "Jiyenk sada tumi", "uncertain"]
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "page": "aviraj-and-shielo.html",
+    "title": "Aviraj and Shielo",
+    "credit": "Valencia Fernandes  •  Lyrics by Bryan Fernandes",
+    "source": "https://youtu.be/s0vViS3Yikc",
+    "media": "media/04.mp4",
+    "duration": 303,
+    "tile": "tile-4.svg",
+    "note": "Partial transcription. Words may be incorrect. [ … ] marks unclear passages.",
+    "verses": [
+      [
+        [54, "Aiz dis kazaracho tumchea dogaincho [ … ] khuxalkai"],
+        [61, "Avi, Shielo, tumkam hanga amchi porbim ditai"],
+        [67, "Aiz [ … ] nokvarponn kabar, ghov-bail mhunn poilem pavl martai"],
+        [73, "Kazarachem voddem dogainni ekvottan [ … ]"]
+      ],
+      [
+        [79, "[ … ] sobit xarant don hazar sollak tumi bhettle"],
+        [85, "[ … ] firgojechea youth groupan tumi asle"],
+        [91, "[ … ] celebrationak tumi dogaim Abu Dhabi gele"],
+        [97, "[ … ] dogainchim kallzam ekamekachea mogan poddlim"]
+      ],
+      [
+        [125, "So vorsam pasun [ … ] tumi ravlim"],
+        [131, "Devachea bhirantin pavlar pavl marun chollim"],
+        [138, "[ … ] tacher patieun ravlim"],
+        [144, "Hakach lagun Devan tumchim sopnam aiz purim kelim"],
+        [150, "Francis ani Lourdesacho mogacho Avi put [ … ]"],
+        [156, "Tuji khuxalkai polloun tanchem kalliz nachta"],
+        [161, "Shielo baicho bapui [ … ] ani avoi [ … ]"],
+        [167, "Aplea dhuvek polloun nachun [ … ]"]
+      ],
+      [
+        [195, "Chintlelim chintnam, sopnelim sopnam tumchim [ … ] poddom"],
+        [202, "Avi, Shielo, tumcho ghorabo voir voir choddum"],
+        [208, "Bhurgim tumchim tumchich bhaxen Devachea pavlanni chollum"],
+        [214, "[ … ] tumcho [ … ] ekamekan [ … ] vaddum"],
+        [220, "Kazari jivitant [ … ] ani [ … ]"],
+        [226, "Tednam [ … ] ekamekacho sangat"],
+        [231, "Kosloi dubav monant ailo [ … ] suttavo korat"],
+        [237, "Doriant soddlelem tarum [ … ]"]
+      ],
+      [
+        [243, "Avi ani bai Shielo, tumkam aiz [ … ] ukllun dovortam"],
+        [249, "[ … ] tumchea mogak salam kortam"],
+        [255, "Deva Bapacho tumcher ami axirvad magtam"],
+        [260, "Viva, viva mhunnon saud mhoji kabar kortam"],
+        [266, "Viva, viva mhunnon saud mhoji kabar kortam"],
+        [271, "Viva, viva mhunnon saud mhoji kabar kortam"]
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "page": "tyson-and-romy.html",
+    "title": "Tyson and Romy",
+    "credit": "Savio Leitao  •  Lyrics by Myron Lucas",
+    "source": "https://youtu.be/4tFUmVx6HNQ",
+    "media": "media/05.mp4",
+    "duration": 365,
+    "tile": "tile-5.svg",
+    "note": "Partial transcription. Words may be incorrect. [ … ] marks unclear passages.",
+    "verses": [
+      [
+        [16, "Khuxalkaien aiz kantar mhunntam, ubo ravun mukhar tumchea"],
+        [25, "Ghanttecho avaz igorjent sadlo kanar amchea"],
+        [34, "Ek novo ghorabo ghoddlo tumi aizchea disa"],
+        [42, "Khoxecho pormoll fankla mukhamollar soglleachea"]
+      ],
+      [
+        [52, "Mogacho Tyson ani sobit Romy"],
+        [61, "Husband and wife mhunn vollkhotat atam"],
+        [70, "Tumchea mogacher besanv poddunk [ … ] Deva lagim magtam"],
+        [79, "Tumi sodanch ekvottan jivunk"],
+        [88, "Sogott ami aiz anvddetam"],
+        [96, "Fuddar tumcho sodanch boro zavunk Saibinn Mai lagim magtam"]
+      ],
+      [
+        [123, "Ekamekachea mogan poddon suru zali tumchi kanni"],
+        [132, "Tyson zavun apunn raza, Romik keli apli ranni"],
+        [140, "Avoi-bapaicho sangat aslo [ … ] tumkam besanvani"],
+        [149, "Don kallzam [ … ] aslim, aiz [ … ] ek zalim"]
+      ],
+      [
+        [159, "Mogacho Tyson ani sobit Romy"],
+        [168, "Husband and wife mhunn vollkhotat atam"],
+        [177, "Tumchea mogacher besanv poddunk [ … ] Deva lagim magtam"],
+        [186, "Tumi sodanch ekvottan jivunk"],
+        [195, "Sogott ami aiz anvddetam"],
+        [203, "Fuddar tumcho sodanch boro zavunk Saibinn Mai lagim magtam"]
+      ],
+      [
+        [229, "[ … ] tumi bhas dilea, mudi ghalun utorachi"],
+        [239, "Ekamekachea hatak dhorun [ … ] jivitachi"],
+        [247, "Deva Bapan ek gantt bandlea, konnachian tuttunk na zavchi"],
+        [256, "Vadoll moll ailar pasun jivitant, buniad ghott dovrat visvasachi"]
+      ],
+      [
+        [266, "Mogacho Tyson ani sobit Romy"],
+        [275, "Husband and wife mhunn vollkhotat atam"],
+        [283, "Tumchea mogacher besanv poddunk [ … ] Deva lagim magtam"],
+        [293, "Tumi sodanch ekvottan jivunk"],
+        [301, "Sogott ami aiz anvddetam"],
+        [310, "Fuddar tumcho sodanch boro zavunk Saibinn Mai lagim magtam"],
+        [319, "Bori bolaiki tumkam magtana, saud mhoji sompoitam"]
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "page": "wilroy-and-janice.html",
+    "title": "Wilroy and Janice",
+    "credit": "Juvina Vas e Picardo  •  Lyrics by Reza Fernandes",
+    "source": "https://youtu.be/Q3LKatnfn_c",
+    "media": "media/06.mp4",
+    "duration": 374,
+    "tile": "tile-6.svg",
+    "note": "Partial transcription. Words may be incorrect. [ … ] marks unclear passages.",
+    "alternate": {
+      "page": "denzil-and-ravina.html",
+      "title": "Denzil and Ravina",
+      "credit": "Konkani in Kannada script  •  Backing track",
+      "media": "media/06-instrumental.m4a",
+      "note": "Sing along with the music. Timing follows the original tune and may vary slightly.",
+      "verses": [
+        [
+          [55, "ಆಲ್ತಾರಿಚಾ ವೆದಿ ಮುಕಾರ್"],
+          [60, "ಸುರ್ವಾತ್ ಕೆಲ್ಯಾ ನವ್ಯಾ ಜಿವಿತಾಚಿ"],
+          [64, "ದೆವಾ ಹುಜುರ್ ಭಾಸಾವ್ಣಿ ಘೆವುನ್"],
+          [69, "ಬುನ್ಯಾದ್ ಘಟ್ ಕೆಲ್ಯಾ ತುಮ್ಚ್ಯಾ ಮೊಗಾಚಿ"],
+          [74, "ಎಕಾಮೆಕಾ ಖಾತಿರ್ ಜಿವಿತ್ ಸಾರುಂಕ್ ವಾಟ್ ಧರ್ಲಿ ತುಮಿ ನವ್ಯಾ ಜಿಣಿಯೆಚಿ"],
+          [83, "ಬೊಟಾಕ್ ತುಮ್ಚ್ಯಾ  ಮುದಿ ಘಾಲ್ತಚ್"],
+          [88, "ಘಾಂಟ್ ವಾಜ್ಲಿ ಲೊರೆತ್ ಮಾಯೆಚಾ ಇಗರ್ಜೆಚಿ"]
+        ],
+        [
+          [94, "ಆಯ್ಚೊ ಸೊಭಿತ್ ದೀಸ್ ತುಮಿ ವಿಂಚೊನ್ ಕಾಡ್ಲೊ"],
+          [99, "ಹೊ ದೀಸ್ ಸಗ್ಳ್ಯಾಂಕ್ ಖುಶೆಮನಾಚೊ"],
+          [104, "ಪಾದ್ರಿನ್ ತುಮ್ಕಾ ಸ್ತೊಲಾಂತ್  ಬಾಂದುನ್ಎಕ್ವೊಟ್ ಕೆಲೊ"],
+          [113, "ಮೊಗಾಚೊ ದಿವೊ ಆಜ್ ಉಜ್ವಾಡಾನ್ ಪೆಟ್ಲೊ"],
+          [118, "ಆಲ್ತಾರಾ ಮುಕಾರ್ ಆಜ್ ಸಾಕ್ರಾಮೆಂತ್ ಜೊಡ್ಲೊ"],
+          [123, "ಸುಖಾದುಖಾಂತ್ ವಾಂಟೊ ಘೆತೆಲ್ಯಾಂವ್ ಮ್ಹಣ್ ತುಮಿ ಭಾಸ್ ದಿಲಿ"]
+        ],
+        [
+          [153, "ಡೆನ್ಜಿಲ್ ತು ಮೊಗಾಳ್ ಭುರ್ಗೊ"],
+          [158, "ಕುಟ್ಮಾಂತ್ಲ್ಯಾ ದೊಗಾ ಕಳ್ಯಾಂತ್ ಪಯ್ಲೊ"],
+          [163, "ಡೆಡಿಮಾಮ್ಮಿನ್ ಮೊಗಾನ್ ತಶೆಂಚ್ ದೆಕಿನ್ ತುಕಾ ವಾಡಯ್ಲೊ"],
+          [172, "ಘರಾಣೆ ತುಮ್ಚೆ ಖುಶಾಲ್ಕಾಯೆಂತ್ ಉರೊ"],
+          [177, "ಅಶೆಂಚ್ ಸಂತೊಸಾಂತ್ ಸದಾಂಚ್ ತೆ ಉರೊ"],
+          [182, "ಕುಟ್ಮಾಚಿ ಸರ್ವ್ ಬರೆ ಮಾಗ್ತಾತ್"],
+          [186, "ಆಜ್ ತುಮ್ಚಿ ಸೊಬಾಯ್ ಪೊಳೊನ್"],
+          [188, "ಕುಟ್ಮಾಚಿ ಸರ್ವ್ ಬರೆ ಮಾಗ್ತಾತ್"]
+        ],
+        [
+          [192, "ರವಿನಾ ಸೊಭಿತ್ ಫುಲ್ ಮಾಮ್ಮಾ ಡಾಡಾಚ್ಯಾ ಭಾಗಿಂತ್ಲೆ"],
+          [197, "ಮೊಗಾಳ್ ಭಾವಾ ಸಂಗಿಂ ಅರ್ಪುಬಾಯೆಂತ್ ವಾಡ್ಲೆ"],
+          [202, "ಬರೆ ತುಜೆ ಗುಣ ಪಳೆವ್ನ್ ಡೆನ್ಜಿಲಾನ್ ಕಾಳ್ಜಾಂತ್ ರಿಗ್ಲೆ"],
+          [211, "ಘೊವಾಚೆ ಘರ್ ಆಜ್ ಪೊರ್ಮಳಾನ್ ಭರ್ಲೆ"],
+          [216, "ಸಾಸ್ಣಾಕ್ ತು ತಾಚೆ ಜಾಲೆ"],
+          [221, "ರೆಸ್ಪರಾಕ್ ತು ಭಾಯ್ರ್ ಸರ್ತಾನಾ"],
+          [225, "ದುಕಾನಿಂ ರಡ್ಲೆಯ್"]
+        ],
+        [
+          [251, "ಸಂಸಾರಾಂತ್ ತುಮಿ ಬೊರೆ ನಾಂವ್ ಜೊಡಾತ್"],
+          [256, "ಮೊಗಾಚೊ ರಸ್ತೊ ಚಲೊಂಕ್  ಬರೊ"],
+          [261, "ಚಡುಣೆ ಜಾಲ್ಯಾರ್ ಸೊಸುನ್ ವರಾತ್"],
+          [266, "ಎಕಾಮೆಕಾಚೊ ಮೋಗ್ ಕರಾತ್ ಖರೊ"],
+          [271, "ಕೊಣೆ ಕಿತೆಂ ಮ್ಹಳ್ಯಾರ್ ಪಾಸುನ್ ಸೊಡ್ನ್ ದಿಯಾತ್"],
+          [277, "ದವರಿನಾಕಾತ್ ದುರ್ಸೊಣೆ"],
+          [280, "ಎಕಾಮೆಕಾಕ್ ರಿಸ್ಪೆಕ್ಟ್ ಮೊಗಾನ್, ಮಾನಾನ್ ಲೆಕಾತ್"],
+          [285, "ಜಾಂವ್ಕ್ ದಿವ್ನಾಕಾತ್ ಮೊಗಾಚೊ ವಾಂಟೆ"]
+        ],
+        [
+          [290, "ಚಿಂತ್ಲಿ ಚಿಂತ್ನಾ, ಸೊಪ್ಣೆಲಿ ಸರ್ವ್ ಸೊಪ್ಣಾಂ,"],
+          [295, "ತುಮ್ಚಿ ಜಾಂವ್ ಖರಿ"],
+          [301, "ಎಕ್ವಟಾಚಾ ಹ್ಯಾ ರುಕಾಕ್ ತುಮ್ಚ್ಯಾ ಜಾಂವ್ ಸೊಭಿತ್ ಪುಲಾಂ"],
+          [310, "ತುಮ್ಚೆ ಪಾಸತ್ ರಜಾರಾಂತ್ ಸಗ್ಳಿ ಮಾಗ್ತಾತ್"],
+          [314, "ವಿವಾ ವಿವಾ ಮ್ಹಣೊನ್ ದಾಕ್ಟುಲಿ ಸಾವುದ್ ಮ್ಹಜಿ ಆತಾ ಸಂಪಯ್ತಾ"],
+          [320, "ದೆವಾ ಬಾಪ್ ತುಮ್ಚಾ ಎಕ್ವಟಾಚೆರ್ ಘಾಲುಂ ಆಪ್ಲೆ ಧಾರಾಳ್ ಬೆಸಾಂವ್"]
+        ]
+      ]
+    },
+    "verses": [
+      [
+        [55, "Bara vorsam sangata ravun"],
+        [60, "Suruvat kelea novea jivitachi"],
+        [64, "Lhanuch [ … ] mogan poddon"],
+        [69, "Buniad ghott kelea [ … ] mogachi"],
+        [74, "Ekamek [ … ]"],
+        [79, "[ … ] tumi altarachi"],
+        [83, "Bottant tumchea mudieo ghaltoc"],
+        [88, "Ghantt vazli [ … ] Saibinn igorjechi"]
+      ],
+      [
+        [94, "Aizcho sobit dis tumi venchun kaddlo"],
+        [99, "Ho dis soglleank khoxecho [ … ]"],
+        [104, "Padrin tumkam [ … ] bandun ekvott kelo"],
+        [113, "Mogacho divo aiz uzvaddan pettlo"],
+        [118, "Altara mukhar aiz sakrament zoddlo"],
+        [123, "Suka-dukhan vantto ghetlim mhunn [ … ] dilo"]
+      ],
+      [
+        [153, "Wilroy, tum mogall bhurgo"],
+        [158, "Don fulam modem kollo eklo"],
+        [163, "Daddy Mummy [ … ]"],
+        [168, "[ … ] tuka vaddoilo"],
+        [172, "Ghorabo tumcho khuxall [ … ]"],
+        [177, "Wilroy, tumi zaitoch vavurlo"],
+        [182, "Tujea sukhem [ … ] vellar"],
+        [186, "Mogache Mummycho [ … ] ugddas kelo"]
+      ],
+      [
+        [192, "Janice, sobit ful Mama Dadache bagent [ … ]"],
+        [197, "Charui bhoinnam sangata [ … ] vaddle"],
+        [202, "Bore tuje gunn polloun Wilroyachea kallzant rigle"],
+        [211, "Ghovachem ghor [ … ]"],
+        [216, "Sasnnak [ … ] tum tachem zalem"],
+        [221, "Resperak tum bhair sortana"],
+        [225, "Dukanni [ … ] roddlem"]
+      ],
+      [
+        [251, "Sonvsarant tumi borem nanv dovrat"],
+        [256, "Mogacho rosto chollonk boro"],
+        [261, "[ … ] zalear sosun [ … ]"],
+        [266, "Ekamekacho mog korat [ … ]"],
+        [271, "Konnem kitem mhunlear pasun sodun diat"],
+        [277, "Korinakat [ … ]"],
+        [280, "Ekamekak respeit, man [ … ]"],
+        [285, "[ … ] diun naka mogacho [ … ]"]
+      ],
+      [
+        [290, "[ … ] ek zalim mhunn [ … ]"],
+        [295, "Mogache [ … ] marlear dista [ … ]"],
+        [301, "Ekvottachea hea rukhak tumchim sobit follam zaum"],
+        [310, "Tumche pasot rozaracho [ … ] magtam"],
+        [314, "Dhakttuli saud atam sompoitam"],
+        [320, "Deva Bapan tumchea ekvottacher ghalum aplem besanv"],
+        [329, "Deva Bapan tumchea ekvottacher ghalum aplem besanv"]
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "page": "wedding-toast-annie-quadros.html",
+    "title": "Wedding Toast",
+    "credit": "Annie Quadros",
+    "source": "https://youtu.be/E9u62PzTS8Y",
+    "media": "media/07.mp4",
+    "duration": 441,
+    "tile": "tile-7.svg",
+    "note": "Partial transcription. Words may be incorrect. [ … ] marks unclear passages.",
+    "verses": [
+      [
+        [36, "Suknneam porim [ … ] jivit"],
+        [41, "Sangta [ … ] amchem"],
+        [45, "Moladik amchem jivit"],
+        [50, "Mogan ami [ … ]"],
+        [54, "Poilem mogachem utor"],
+        [59, "Ekamekak [ … ]"],
+        [64, "Devan ghoddlo [ … ] ekvott [ … ]"],
+        [68, "Tachea hukuman [ … ]"]
+      ],
+      [
+        [73, "Bagent sobitai [ … ]"],
+        [77, "Fula [ … ]"],
+        [82, "Tea fulam porim cheddum"],
+        [87, "Cheddvam venchun kaddta"],
+        [91, "Ghorantlem bhair sortana"],
+        [96, "Cheddum zaitem roddta"],
+        [101, "Cheddvan ek dis mai-paichem ghor soddun vechem poddta"]
+      ],
+      [
+        [110, "Bagent fulam astana"],
+        [115, "Sobitai ti vaddta"],
+        [119, "Tea fulam porim cheddum"],
+        [124, "Cheddvam venchun kaddta"],
+        [128, "Ghorantlem bhair sortana"],
+        [133, "Cheddum zaitem roddta"],
+        [138, "Cheddvan ek dis mai-paichem ghor soddun vechem poddta"]
+      ],
+      [
+        [165, "Papa tuzo somplolo tedna"],
+        [169, "Tuka sat vorsam [ … ]"],
+        [174, "[ … ] tuzo bhav [ … ] mhoineancho aslo"],
+        [179, "Maman zaitem [ … ]"],
+        [183, "Pakhtteam ponda samballun"],
+        [188, "Maman zaitem [ … ]"],
+        [193, "Tumkam xikoun voir kaddunk"],
+        [198, "Tinnem koshttanni marleat pavlam"]
+      ],
+      [
+        [203, "Ekvottachem hem voddem"],
+        [207, "[ … ] nastana"],
+        [212, "Gharant [ … ] yeta"],
+        [217, "Mogan tumi astana"],
+        [221, "Jivitant vaitt borem"],
+        [226, "Yeta utthta bostana"],
+        [231, "Lagvikaien vhoddilank respeit diat"],
+        [235, "[ … ] bhorun tumchim tonddam"]
+      ],
+      [
+        [240, "Ekvottachem hem voddem"],
+        [245, "[ … ] dubav nastana"],
+        [250, "Gharant [ … ] yeta"],
+        [254, "Mogan tumi astana"],
+        [259, "Jivitachem hem voddem"],
+        [263, "[ … ] utthta bostana"],
+        [268, "Vhoddilank respeit man diat"],
+        [273, "[ … ] bhorun tumchim tonddam"]
+      ],
+      [
+        [295, "Soiri xezari ekvottan"],
+        [300, "Ekvottlo akho ganv"],
+        [305, "Kazarachim ununit porbim mhojim tumkam ditam"],
+        [315, "[ … ]"],
+        [320, "[ … ] gheun mhojem nanv"],
+        [324, "Devan tumchea ekvottar [ … ] sodanch besanv"]
+      ],
+      [
+        [334, "Mogan tumi ximpat"],
+        [339, "Tumi roilolim zhaddam"],
+        [344, "Gharant [ … ] yeta"],
+        [348, "Bhurgim ghorant distana"],
+        [353, "[ … ] tumi [ … ]"],
+        [358, "[ … ] tumchim monam"],
+        [362, "Magtam Devan ekvottar tumchea [ … ]"],
+        [367, "[ … ]"]
+      ],
+      [
+        [372, "[ … ] tumi ximpat"],
+        [376, "Mogan roilolim zhaddam"],
+        [381, "Gharant sobitai yeta"],
+        [385, "[ … ] bhurgim-ballam"],
+        [390, "Mogan tumi chollonk zai"],
+        [395, "Vaitt soddun tumchim chintnam"],
+        [399, "Magtam ekvottar Devan tumchea [ … ]"],
+        [405, "[ … ]"],
+        [409, "Wish [ … ] happy married life, mhunn mhojim porbim tumkam ditam"],
+        [419, "Wish [ … ] happy married life, mhunn porbim tumkam ditam"]
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "page": "kevin-and-vanisha.html",
+    "title": "Kevin and Vanisha",
+    "credit": "Nephie Rod  •  Lyrics by Gable D’Souza",
+    "source": "https://youtu.be/Ma7cUDJaOfE",
+    "media": "media/08.mp4",
+    "duration": 353,
+    "tile": "tile-8.svg",
+    "note": "Partial transcription. Words may be incorrect. [ … ] marks unclear passages.",
+    "verses": [
+      [
+        [21, "Devan Adanv [ … ] Eveak rochlo"],
+        [26, "Tednach satvo sakrament ghoddlo"],
+        [31, "Uprant sonvsarant mog to vaddlo"],
+        [36, "Aiz toch sakrament tumi zoddlo"]
+      ],
+      [
+        [42, "Kevin, Vanisha, zalim tumi poti-potinn"],
+        [52, "Mudi ghalun ekamekachea hatin"],
+        [57, "Jivitachi zalim sangatin"],
+        [62, "Devan ek kelam tem [ … ] zaum ghottin"],
+        [72, "Visvasan chollun mogan bhonv [ … ]"],
+        [78, "Pallat sanglam tem Igorz Matin"]
+      ],
+      [
+        [103, "Nokvar jivit tumchem somplem"],
+        [108, "Kazari jivitant pavl marlem"],
+        [113, "Don parveanchem zoddem ek zalem"],
+        [118, "Kalliz khoxechea kirnanni bhorlem"]
+      ],
+      [
+        [124, "Kevin, Vanisha, zalim tumi poti-potinn"],
+        [134, "Mudi ghalun ekamekachea hatin"],
+        [139, "Jivitachi zalim sangatin"],
+        [145, "Devan ek kelam tem [ … ] zaum ghottin"],
+        [154, "Visvasan chollun mogan bhonv [ … ]"],
+        [160, "Pallat sanglam tem Igorz Matin"]
+      ],
+      [
+        [185, "Poi don kuttumbam aiz ek zalim"],
+        [190, "Soiri xezari wish korunk ailim"],
+        [195, "Nachun uddon dis gazoitolim"],
+        [200, "Aplo axirvad tumkam ditolim"]
+      ],
+      [
+        [206, "Kevin, Vanisha, zalim tumi poti-potinn"],
+        [216, "Mudi ghalun ekamekachea hatin"],
+        [222, "Jivitachi zalim sangatin"],
+        [227, "Devan ek kelam tem [ … ] zaum ghottin"],
+        [237, "Visvasan chollun mogan bhonv [ … ]"],
+        [242, "Pallat sanglam tem Igorz Matin"]
+      ],
+      [
+        [267, "Sopon tumchem aiz zalem purem"],
+        [272, "Xitollkaichem [ … ] suttlam varem"],
+        [278, "Kazari jivit [ … ] borem"],
+        [283, "Ghott samballat tumi tumchem [ … ]"]
+      ],
+      [
+        [289, "Kevin, Vanisha, zalim tumi poti-potinn"],
+        [299, "Mudi ghalun ekamekachea hatin"],
+        [304, "Jivitachi zalim sangatin"],
+        [309, "Devan ek kelam tem [ … ] zaum ghottin"],
+        [319, "Visvasan chollun mogan bhonv [ … ]"],
+        [324, "Pallat sanglam tem Igorz Matin"],
+        [329, "Visvasan chollun mogan bhonv [ … ]"],
+        [335, "Pallat sanglam tem Igorz Matin"]
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "page": "maglister-and-anuncia.html",
+    "title": "Maglister and Anuncia",
+    "credit": "Savannah Mascarenhas  •  Lyrics by Reza Fernandes",
+    "source": "https://youtu.be/t3Nk_THmxdQ",
+    "media": "media/09.mp4",
+    "duration": 365,
+    "tile": "tile-9.svg",
+    "note": "Partial transcription. Words may be incorrect. [ … ] marks unclear passages.",
+    "verses": [
+      [
+        [32, "Chouda tarik aizchi [ … ] Dezembrachi"],
+        [38, "[ … ] tumkam khoxechea"],
+        [42, "Zaitim vorsam mogan [ … ] tumi bhonvun"],
+        [48, "Gantt bandli tumi sasnnachi"],
+        [52, "Tin chitti [ … ] don kallzam ekttim korun"],
+        [57, "Divli pettoili uzvaddachi"],
+        [62, "Rag kuxik kaddun, mogak veng tumi marun"],
+        [67, "Sodankal [ … ] tumi ravchi"]
+      ],
+      [
+        [71, "Igorjent tumi dogainni [ … ]"],
+        [76, "Satvo sakrament tumi zoddlo"],
+        [81, "Vhoddilanchem besanv tumi gheun"],
+        [86, "Novo ghorabo tumi ghoddun haddlo"],
+        [91, "Tumcho ekvott dolleanni pollounk"],
+        [96, "Soirea-dhaireancho [ … ] vaddlo"],
+        [101, "Mog [ … ] tumi sodanch kallzant dovrun"],
+        [106, "Rosto chollat tumi fuddlo"]
+      ],
+      [
+        [129, "Gõychea Saibachea festak, dogaim family sangata"],
+        [136, "Vhoddlea Gõyant ravonk gele"],
+        [140, "Maglisteran [ … ] vatter [ … ]"],
+        [145, "Teach vatter Anuncia ani zaitim zannam aslim"],
+        [150, "Nodrek nodor zali, Anuncian “Hi” mhunn zap keli"],
+        [155, "Maglisterachi chintna [ … ]"],
+        [160, "Gelolo porot ailo [ … ] ulo marlo"],
+        [165, "Kuxik vochon dogaim uloilim"],
+        [169, "Xekim Maglisteran number maglo"],
+        [174, "[ … ] dina mhutlem number aplo"],
+        [179, "[ … ]"],
+        [184, "Number ditkoch suskar suttlo"],
+        [189, "Number gheun panch minttanni phone kelo"],
+        [194, "Porot mellonk yo mhunn apounk laglo"],
+        [199, "Porot gele [ … ] uloitali"],
+        [204, "Itlean bhoinnik sodunk [ … ] pavlo"]
+      ],
+      [
+        [228, "Festak san ghara yeun Mummyk dilem sangun"],
+        [233, "Cheddum mellam Gõychea Saibachea festak"],
+        [238, "Mummyn khoxi dakhoili, vors bhor [ … ] bhonvlim"],
+        [243, "Vollkhun ghetlem tumi ekamekak"],
+        [248, "Xekim sogllea ghorcheank sanglem [ … ] civil kelem"],
+        [253, "[ … ] aplea sangata Londonak"],
+        [258, "Dogaim khuxall [ … ] mogan tumi jietat"],
+        [263, "[ … ] sasnnachea sasnnak"]
+      ],
+      [
+        [267, "Mummy Daddyn tuka mogan vaddoilo"],
+        [272, "Mummy Kuwait geli chollounk ghorabo"],
+        [277, "Bhoinnin samball kela, upkar kallzant [ … ]"],
+        [282, "Ghorabo cholloi adar gheun ghorkannicho"],
+        [287, "Anuncia, poilem ful ghorabeant tumchea"],
+        [292, "Mummyn vaddoilem, Daddy somptoch [ … ]"],
+        [297, "[ … ] kednach tumi visrunaka"],
+        [302, "[ … ] bhurgim [ … ] jinnecho"],
+        [306, "Tumchea ekvottak sobit ful [ … ]"],
+        [311, "Mhunn Devak hanv kortam bhorvanso"],
+        [316, "Sosnnikaien mogachem voddem [ … ]"],
+        [321, "Jivit folladik korat [ … ]"],
+        [326, "[ … ] ghoddlear ravonakat ragan"],
+        [331, "Bhogsannem magun [ … ] korat"],
+        [336, "Congratulations, tumkam porbim ditam"],
+        [341, "Besanv magun tumcher [ … ]"]
+      ]
+    ]
+  }
+]

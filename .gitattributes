@@ -1,0 +1,6 @@
+*.pdf binary
+*.m4a binary
+*.mp4 binary
+*.ttf binary
+*.html linguist-generated=true
+sitemap.xml linguist-generated=true
