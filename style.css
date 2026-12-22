@@ -78,11 +78,13 @@ footer{flex-wrap:wrap;gap:0 20px}
 .project ol{list-style:decimal}.project li{border:0}
 .alt-label{display:block;margin-top:4px;color:var(--accent);font-size:13px;line-height:1.55}
 .versions{display:flex;gap:4px;border:1px solid var(--stroke);padding:3px;border-radius:16px;margin-bottom:10px;background:var(--panel)}
-.versions a{display:flex;align-items:center;justify-content:center;flex:1;min-height:44px;text-align:center;font-size:15px;font-weight:600;color:var(--soft);border-radius:12px}
+.versions a{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;min-width:0;padding:6px 0;min-height:48px;text-align:center;font-size:15px;font-weight:600;color:var(--soft);border-radius:12px}
 .versions a[aria-current]{background:var(--active);color:var(--accent)}
 #video.audio{aspect-ratio:auto;max-width:none;max-height:none;background:transparent}
 .audio #recording{display:block;width:100%;height:54px;background:transparent}
 article[lang="kok-Knda"]{font-family:"Kannada Sangam MN","Noto Sans Kannada","Tunga",sans-serif;line-height:1.85}
 article[lang="kok-Knda"] .row{padding-block:9px}
-@media(max-width:540px){.versions a{font-size:14px}.versions a:last-child{flex:1.3}}
+.versions a span+span{font-size:12px;font-weight:400;line-height:1.4}
+@media(max-width:540px){.versions a{font-size:14px}.versions a span+span{font-size:11px}}
+@media(max-width:360px){.versions a{font-size:13px}.versions a span+span{font-size:10px}}
 @media(max-height:740px){.dock:has(.versions) #video.video{max-height:27vh}}

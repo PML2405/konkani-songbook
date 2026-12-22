@@ -48,8 +48,7 @@ if($('.reader')){
  const stamps=Array.from(document.querySelectorAll('.row[data-sec]'));
  const source=player.dataset.src;
  const medium=player.tagName==='AUDIO'?'audio':'video';
- const alternate=$('.versions a:not([aria-current])');
- if(alternate){
+ for(const alternate of document.querySelectorAll('.versions a:not([aria-current])')){
   alternate.addEventListener('click',e=>{
    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
    const url=new URL(alternate.href);
@@ -57,8 +56,8 @@ if($('.reader')){
    alternate.href=url.href;
    player.pause();
   });
-  $('.versions a[aria-current]').onclick=e=>e.preventDefault();
  }
+ $('.versions a[aria-current]')?.addEventListener('click',e=>e.preventDefault());
  let pending=null,selected=null,request=0;
  function mark(link){
   if(link===selected)return;
@@ -120,6 +119,8 @@ if($('.reader')){
   external.href=source+'#t='+seconds;
   external.setAttribute('aria-label','Open '+medium+' at '+(link?.querySelector('.stamp').textContent||'0:00'));
   pending=seconds;
+  // Prepare a timestamp even when the browser asks for a separate play tap.
+  player.preload='metadata';
   if(!player.hasAttribute('src')||player.error)player.src=source;
   seekWhenReady();
   // Call play during the tap for iOS, even when metadata is still loading.

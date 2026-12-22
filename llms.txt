@@ -13,6 +13,7 @@
 - [Contributor notes](https://raw.githubusercontent.com/PML2405/konkani-songbook/main/AGENTS.md)
 - [Live song pages](https://pml2405.github.io/konkani-songbook/sitemap.xml)
 - [Song six alternate](https://pml2405.github.io/konkani-songbook/denzil-and-ravina.html) — user-supplied Kannada-script lyrics with the instrumental track.
+- [Song six with vocals](https://pml2405.github.io/konkani-songbook/denzil-and-ravina-vocals.html) — the same adapted lyrics with the original singing and music.
 
 ## Downloads
 

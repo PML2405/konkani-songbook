@@ -44,6 +44,8 @@ The [portable songbook update](https://github.com/PML2405/konkani-songbook/commi
 - Published the 18-page illustrated edition, the nine-page dark-blue print edition and a separate replacement page for the duet. The print edition keeps one song per sheet for a printer with unavailable black ink.
 - Added a second version of song six with 42 supplied Kannada-script lines and a separate instrumental recording. It shares the original favourite and has its own link. The nine-song PDFs retain the Roman lyrics.
 
+A later update added the **With vocals** rehearsal tab. The decoded audio matched the original video’s audio exactly. The build compares both Kannada-script pages against the same 42 lyric cues and checks the links between all three tabs.
+
 ### Verification and remaining work
 
 The initial cloud build passed. The published song-six switch, lyric seeking, auto-scroll and return to the original recording were checked in WebKit at a phone-sized viewport. Layout checks covered widths of 320, 390 and 1200 pixels. These were browser simulations. The PDF pages were rendered for visual review and the print colour values were checked.
@@ -84,11 +86,19 @@ The songs came from nine performances. The catalog preserves original YouTube li
 
 The first speech recognition pass missed most of Dees Udelo Vortho. Listening to the isolated vocals and comparing repeated parts recovered 54 cues. Italics mark uncertain wording. The last six songs still have missing words marked **[ … ]**. Timings are approximate. Keep gaps visible until the singer, a reliable lyric source or a fluent listener confirms them. Preserve the spelling and repeated lines of each performance.
 
-## Song six has two versions
+## Song six has three tabs
 
-[Wilroy and Janice](https://pml2405.github.io/konkani-songbook/wilroy-and-janice.html) retains the original video and Roman Konkani transcription. The switch opens [Denzil and Ravina](https://pml2405.github.io/konkani-songbook/denzil-and-ravina.html) with 42 supplied Konkani lines in Kannada script and an [instrumental M4A](https://pml2405.github.io/konkani-songbook/media/06-instrumental.m4a). Search for either couple on the home page and use the switch above the player. Switching during playback carries the current position across to the nearest earlier whole second. Both versions share one favourite and have separate shareable addresses.
+Search for either couple on the home page. Choose a tab above the player to change versions.
 
-Edit the nested `alternate.verses` of song ID 5 for the custom version. These are different words for the same tune. The cue times are estimates for singing along. Leave the original verses and the nine-song Roman-script PDFs intact when changing this adaptation.
+| Tab | Words on screen | Recording |
+| --- | --- | --- |
+| [Original](https://pml2405.github.io/konkani-songbook/wilroy-and-janice.html) | Wilroy and Janice in Roman Konkani | Original video and singing |
+| [Music only](https://pml2405.github.io/konkani-songbook/denzil-and-ravina.html) | Denzil and Ravina in Kannada script | [Instrumental backing track](https://pml2405.github.io/konkani-songbook/media/06-instrumental.m4a) |
+| [With vocals](https://pml2405.github.io/konkani-songbook/denzil-and-ravina-vocals.html) | The same Denzil and Ravina lyrics | [Original music and singing](https://pml2405.github.io/konkani-songbook/media/06-vocals.m4a) |
+
+The last tab is for rehearsing the new words against the original performance. The singer still sings the Wilroy and Janice words. The audio comes directly from the original MP4 without re-encoding. Switching during playback carries the position across to the nearest earlier whole second. Each tab has a shareable link and all three share one favourite.
+
+Edit song ID 5 in `songs.json`. Both Denzil and Ravina pages use the same 42 lines and approximate cue times from `alternate.verses`. Only the page name, audio file, credit and note change in `alternate.withVocals`. Keep the original verses and nine-song Roman-script PDFs intact when updating the adaptation.
 
 The backing track is already included. Voice separation can leave faint traces of singing. To make another copy for comparison, use FFmpeg and a Python environment with NumPy, SciPy and ONNX Runtime. Download the [Inst HQ 3 model](https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/UVR-MDX-NET-Inst_HQ_3.onnx) separately, then run `python tools/backing.py UVR-MDX-NET-Inst_HQ_3.onnx review.m4a`. The script checks the model and reads the repository’s original song-six MP4. This step is optional.
 

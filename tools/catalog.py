@@ -10,9 +10,18 @@ REPO = "https://github.com/PML2405/konkani-songbook"
 FONTS = ROOT / "tools" / "fonts"
 
 
+def audio_versions(song):
+    """The two sing-along tracks share the same lyrics, cues and favourite."""
+    if "alternate" in song:
+        custom = {**song, **song["alternate"], "artist": "Backing track"}
+        yield custom
+        if "withVocals" in custom:
+            yield {**custom, **custom["withVocals"], "artist": "Original vocals"}
+
+
 def catalog():
     songs = json.loads((ROOT / "songs.json").read_text(encoding="utf-8"))
-    versions = songs + [{**s, **s["alternate"]} for s in songs if "alternate" in s]
+    versions = songs + [audio for s in songs for audio in audio_versions(s)]
     for field in ("id", "page", "media"):
         collection = songs if field == "id" else versions
         if len({s[field] for s in collection}) != len(collection):
@@ -28,7 +37,7 @@ def catalog():
             raise ValueError(f"Invalid recording link in {page}")
         for field, pattern in (
             ("tile", r"tile-\d+\.svg"),
-            ("media", r"media/\d+(?:\.mp4|-instrumental\.m4a)"),
+            ("media", r"media/\d+(?:\.mp4|-(?:instrumental|vocals)\.m4a)"),
         ):
             path = song[field]
             if not re.fullmatch(pattern, path) or not (ROOT / path).is_file():

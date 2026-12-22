@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
-from catalog import BASE, catalog
+from catalog import BASE, audio_versions, catalog
 from pypdf import PdfReader
 
 
@@ -78,18 +78,17 @@ for s, page in zip(songs, printed.pages, strict=True):
     reader = Reader(name)
     assert reader.rows == expected, name
     if "alternate" in s:
-        alt = s["alternate"]
-        other = Reader(alt["page"])
-        assert (
-            alt["page"] in reader.links
-            and name in other.links
-            and BASE + alt["page"] in pages
-        )
-        assert other.rows == [
-            [t, alt["media"] + "#t=" + str(t), text]
-            for verse in alt["verses"]
-            for t, text, *flags in verse
-        ]
+        tracks = list(audio_versions(s))
+        tabs = {name, *(track["page"] for track in tracks)}
+        assert tabs.issubset(reader.links)
+        for track in tracks:
+            other = Reader(track["page"])
+            assert tabs.issubset(other.links) and BASE + track["page"] in pages
+            assert other.rows == [
+                [t, track["media"] + "#t=" + str(t), text]
+                for verse in s["alternate"]["verses"]
+                for t, text, *flags in verse
+            ]
     times.extend(BASE + name + "#t=" + str(r[0]) for r in rows)
     assert compact(page.extract_text()) == compact(
         s["title"] + "".join(r[1] for r in rows)

@@ -6,12 +6,12 @@ from html import escape as h
 import markdown
 from catalog import BASE as base
 from catalog import ROOT as root
-from catalog import catalog
+from catalog import audio_versions, catalog
 
 songs = catalog()
 
 
-def version(name):
+def asset_version(name):
     return sha256((root / name).read_bytes()).hexdigest()[:10]
 
 
@@ -45,7 +45,7 @@ def page(title, desc, name, body):
 <link rel="help" href="project.html" title="Songbook project guide">
 <link rel="alternate" type="text/markdown" href="CONTEXT.md" title="Project context">
 <link rel="alternate" type="application/json" href="songs.json" title="Timed lyrics and recordings">
-<link rel="icon" href="tile-1.svg"><link rel="apple-touch-icon" href="touch.png"><link rel="manifest" href="app.webmanifest"><link rel="stylesheet" href="style.css?v={version("style.css")}"><script src="app.js?v={version("app.js")}" defer></script></head><body>
+<link rel="icon" href="tile-1.svg"><link rel="apple-touch-icon" href="touch.png"><link rel="manifest" href="app.webmanifest"><link rel="stylesheet" href="style.css?v={asset_version("style.css")}"><script src="app.js?v={asset_version("app.js")}" defer></script></head><body>
 <header><div class="bar"><a class="brand" href="./"><img src="tile-1.svg" alt="" width="34" height="34">Konkani Songbook</a><div class="tools"><a class="tool" href="songbook.pdf" aria-label="Open songbook PDF">{icon("pdf")}<span>PDF</span></a><button class="tool" id="share" aria-label="Share this page">{icon("share")}</button><button class="tool" id="theme" aria-label="Switch to light mode">{icon("sun")}{icon("moon")}</button></div></div></header>'''
     end = """
 <footer><a href="songbook.pdf">Songbook PDF</a><a href="print.pdf">Print lyrics</a><a href="project.html">Project guide</a><a href="CONTEXT.md">AI context</a><a href="https://github.com/PML2405/konkani-songbook">GitHub</a></footer><div id="msg" role="status"></div></body></html>"""
@@ -62,14 +62,22 @@ def render_song(i, s, backing=False):
     switch = ""
     if "alternate" in songs[i]:
         original = songs[i]
-        custom = original["alternate"]
+        tabs = [(original, "Original")]
+        for version in audio_versions(original):
+            tabs.append(
+                (
+                    version,
+                    "Music only"
+                    if version["page"] == original["alternate"]["page"]
+                    else "With vocals",
+                )
+            )
         switch = '<nav class="versions" aria-label="Choose lyrics and recording">'
-        for filename, label in [
-            (original["page"], "Original"),
-            (custom["page"], "Denzil &amp; Ravina"),
-        ]:
+        for version, label in tabs:
+            filename = version["page"]
+            couple = h(version["title"].replace(" and ", " & "))
             current = ' aria-current="page"' if filename == slug else ""
-            switch += f'<a href="{filename}"{current}>{label}</a>'
+            switch += f'<a href="{filename}"{current}><span>{label}</span><span>{couple}</span></a>'
         switch += "</nav>"
     kind = "audio" if backing else "video"
     filetype = "M4A" if backing else "MP4"
@@ -124,8 +132,8 @@ for i, s in enumerate(songs):
         )
     home += f'''<li><a class="item" href="{slug}"><img src="{s["tile"]}" width="50" height="50" alt=""><div><h3>{title}</h3><p>{artist}</p>{alternate}</div><time>{time(s["duration"])}</time></a>{fav(i)}</li>'''
     render_song(i, s)
-    if "alternate" in s:
-        render_song(i, {**s, **s["alternate"], "artist": "Backing track"}, backing=True)
+    for version in audio_versions(s):
+        render_song(i, version, backing=True)
 home += """</ol><p id="empty" hidden></p><p class="info">Dees Udelo Vortho was revised by ear. Italics mark uncertain lines. Some other songs have gaps marked [ … ].</p></main>"""
 page(
     "Konkani Songbook | Love songs & wedding toasts",
@@ -149,7 +157,7 @@ page(
     + "".join(
         "<url><loc>" + base + name + "</loc></url>"
         for name in ["", "project.html"]
-        + [v["page"] for s in songs for v in [s, s.get("alternate")] if v]
+        + [v["page"] for s in songs for v in [s, *audio_versions(s)]]
     )
     + "</urlset>"
 )

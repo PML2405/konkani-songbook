@@ -4,7 +4,7 @@
 
 Nine Roman Konkani love songs and wedding toasts, with inline video, tap-to-seek lyrics, automatic scrolling and two PDF editions. The whole project lives here, including the recordings, artwork, fonts and build tools.
 
-Song six also has a [Kannada-script sing-along for Denzil and Ravina](https://pml2405.github.io/konkani-songbook/denzil-and-ravina.html) with a separate backing track.
+Song six also has a [Kannada-script sing-along for Denzil and Ravina](https://pml2405.github.io/konkani-songbook/denzil-and-ravina.html) with a backing track or [the original vocals](https://pml2405.github.io/konkani-songbook/denzil-and-ravina-vocals.html).
 
 ## Continue from any device
 
