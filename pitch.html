@@ -47,6 +47,20 @@ footer a{padding:5px;border:none;text-decoration:underline;font-size:12px}
 #notes mark{background:#ffdfeb;color:#6b2240}
 #notes p,#markhelp{font-size:13px}
 #notes article button+button{margin-left:8px}
+
+:root{--bar-height:calc(84px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:var(--bar-height)}
+body{padding-bottom:var(--bar-height)}
+#transport{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,590px);display:flex;align-items:center;justify-content:space-between;gap:6px;background:#103c3e;color:white;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;box-shadow:0 -4px 22px #103c3e24}
+#transport button{padding:0 12px;height:46px;border-color:#72908a;touch-action:manipulation}
+#transport button:hover{background:#315959}
+#transport #toggle{background:#c4f297;color:#103c3e;min-width:105px;font-size:17px}
+#transport .adjust{width:46px;font-size:24px;padding:0}
+#transport label{padding:0;display:grid;justify-items:center;gap:1px;border:none;font-size:11px;font-weight:500;color:#cde3d9;line-height:1.2}
+#tempo{appearance:textfield;-moz-appearance:textfield;background:transparent;border:0;color:white;text-align:center;padding:0;font:700 23px system-ui;width:63px}
+#tempo::-webkit-inner-spin-button,#tempo::-webkit-outer-spin-button{-webkit-appearance:none}
+#resetTempo{font-size:13px;line-height:1.25}
+#lines{max-height:min(39vh,calc(100dvh - 165px - var(--bar-height)))}
+@media(max-width:405px){#transport{gap:3px;padding-inline:7px}#transport #toggle{min-width:76px;font-size:14px}#transport button{padding:0 6px}#transport .adjust{width:40px}#resetTempo{font-size:12px}#tempo{width:53px}}
 </style>
 <main>
 <header><a href="./">← All songs</a><button id=openFile>＋ Open audio</button><input type=file accept="audio/*,video/mp4" hidden id=file></header>
@@ -74,8 +88,15 @@ footer a{padding:5px;border:none;text-decoration:underline;font-size:12px}
 <div id=lines lang=kok-Knda></div></div>
 <div class=line><select id=override aria-label="Original key"></select><a id=save hidden>Save audio ↓</a></div>
 <p id=status role=status></p>
-<footer>Each tap changes the key by one semitone and keeps the tempo. If the estimate sounds off, choose the original key in the menu. Files you open stay on this device. Breath marks are approximate.<br><a href="project.html">Guide</a><a href="songbook.pdf">Songbook PDF</a><a href="print.pdf">Print lyrics</a><a href="songs.json">Catalog</a><a href="CONTEXT.md">Context</a></footer>
+<footer>Tempo changes playback only. Saved audio keeps the original speed. Each pitch step is one semitone. If the estimate sounds off, choose the original key in the menu. Files you open stay on this device. Breath marks are approximate.<br><a href="project.html">Guide</a><a href="songbook.pdf">Songbook PDF</a><a href="print.pdf">Print lyrics</a><a href="songs.json">Catalog</a><a href="CONTEXT.md">Context</a></footer>
 </main>
+<div id=transport role=group aria-label="Playback and tempo">
+<button id=toggle disabled>▶ Play</button>
+<button id=slower class=adjust aria-label="Decrease tempo">−</button>
+<label><span id=unit>Tempo · BPM</span><input type=number id=tempo min=50 max=150 step=1 value=100 inputmode=numeric aria-label="Tempo in BPM"></label>
+<button id=faster class=adjust aria-label="Increase tempo">+</button>
+<button id=resetTempo aria-label="Reset to original tempo">Original<br><span id=baseTempo>100 BPM</span></button>
+</div>
 <script id=worker type=text/plain>
 onmessage=({data:{channels,rate,shift,size}})=>{
  const x=channels[0],N=x.length,C=channels.length
@@ -171,6 +192,44 @@ $('standard').onclick=()=>{
  player.pause()
 }
 player.onerror=()=>{if(player.src)msg.textContent='Playback failed. Choose the track again or try the standard player.'}
+// The practice track measures 100 BPM. Other recordings use relative speed.
+let speed=100
+function showTempo(){
+ $('tempo').value=speed
+ $('unit').textContent=track?'Tempo · BPM':'Speed · %'
+ $('baseTempo').textContent=track?'100 BPM':'100%'
+ $('tempo').setAttribute('aria-label',track?'Tempo in BPM':'Playback speed in percent')
+ $('slower').disabled=speed<=50
+ $('faster').disabled=speed>=150
+}
+function setTempo(value){
+ speed=Math.min(150,Math.max(50,Math.round(value)||100))
+ player.preservesPitch=true
+ player.defaultPlaybackRate=speed/100
+ player.playbackRate=speed/100
+ showTempo()
+ sync()
+}
+$('slower').onclick=()=>setTempo(speed-1)
+$('faster').onclick=()=>setTempo(speed+1)
+$('resetTempo').onclick=()=>setTempo(100)
+$('tempo').onchange=e=>setTempo(e.target.valueAsNumber)
+$('tempo').onfocus=e=>e.target.select()
+$('tempo').onkeydown=e=>{if(e.key==='Enter')e.target.blur()}
+function showPlayback(){
+ $('toggle').disabled=!player.getAttribute('src')||!!player.error
+ $('toggle').textContent=player.paused||player.ended?'▶ Play':'Ⅱ Pause'
+}
+$('toggle').onclick=()=>{
+ if(player.paused||player.ended)player.play().catch(()=>{msg.textContent='Press play on the audio player to resume.'})
+ else player.pause()
+}
+for(const event of ['play','pause','ended','emptied','loadstart','error'])player.addEventListener(event,showPlayback)
+player.addEventListener('ratechange',()=>{
+ if(Math.abs(player.playbackRate-speed/100)>.0001&&player.readyState){
+  setTempo(player.playbackRate*100)
+ }
+})
 function install(blob){
  const time=entry||player.currentTime||0,playing=!player.paused
  entry=0
@@ -178,8 +237,9 @@ function install(blob){
  $('lines').inert=false
  url=typeof blob==='string'?null:URL.createObjectURL(blob)
  player.src=url||blob;save.href=player.src;save.hidden=false
- player.onloadedmetadata=()=>{if(time<player.duration)player.currentTime=time;sync(true);if(playing)player.play().catch(()=>{})}
- msg.textContent=n?'Tempo unchanged · '+(n<0?'Lowered':'Raised')+' by '+Math.abs(n)+(Math.abs(n)===1?' semitone':' semitones'):'Ready to play'
+ showPlayback()
+ player.onloadedmetadata=()=>{setTempo(speed);if(time<player.duration)player.currentTime=time;sync(true);if(playing)player.play().catch(()=>{})}
+ msg.textContent=n?'Pitch · '+(n<0?'Lowered':'Raised')+' by '+Math.abs(n)+(Math.abs(n)===1?' semitone':' semitones'):'Ready to play'
  display()
 }
 function cancel(){clearTimeout(timer);worker?.terminate();save.hidden=true;return ++job}
@@ -198,8 +258,9 @@ function compute(data,shift,id){
 async function load(kind,file){
  let id=cancel()
  const keep=kind&&track&&ready
+ if(!kind||!track)speed=100
  if(!keep){n=0;player.pause();player.removeAttribute('src');player.load()}
- track=kind;ready=false;
+ track=kind;ready=false;showTempo();
  $('lyrics').hidden=!kind
  $('hint').textContent=kind==='vocals'?'The Wilroy and Janice recording uses different words. Follow the tune with these adapted lyrics.':'Tap a lyric to start there. Word timing is approximate.'
  $('lines').inert=true;menu.value='auto';audio=null
@@ -407,7 +468,7 @@ function cueAt(t){
  if(t>=finish)return ['stop','■ Stop singing',player.ended?'Finished':'Outro · Music only',-1]
  const gap=rests.find(([start,end])=>t>=start&&t<end)
  if(gap){
-  const [start,end,line,name]=gap,left=Math.ceil(end-t)
+  const [start,end,line,name]=gap,left=Math.ceil((end-t)*100/speed)
   const action=!start?'Intro':name==='Breathe'?'Breathe':'Ⅱ Pause'
   const next=name==='Repeat last line'?'Repeat':start?'Resume':'Start'
   return ['wait',left<=3&&end-start>3?'Get ready':action,next+' in '+left+'s',rows.findIndex(r=>r.t===line)]
@@ -416,7 +477,7 @@ function cueAt(t){
  const i=wordStarts.slice(0,rows.length).findLastIndex(times=>times[0]<=t)
  const next=rests.find(r=>r[0]>t)
  const label=t>=296.6?'↻ Sing again':t-last[1]<1.6?(last[0]?'▶ Resume':'▶ Start singing'):'♪ Sing'
- const left=(next?next[0]:finish)-t
+ const left=((next?next[0]:finish)-t)*100/speed
  const upcoming=!next?'Stop':next[3]==='Breathe'?'Breathe':'Pause'
  return ['sing',label,left<=3?upcoming+' in '+Math.ceil(left)+'s':t>=296.6?'Last time':i===rows.length-1?'First time · Repeat once':'Line '+(i+1)+' of '+rows.length,i]
 }
@@ -449,8 +510,8 @@ function reveal(){
  if(!track||!following)return
  clearTimeout(resumeTimer);browsing=false
  sync(true)
- if(panel.getBoundingClientRect().bottom>innerHeight||$('cue').getBoundingClientRect().top<0)
-  $('lyrics').scrollIntoView({block:'nearest',behavior:motion()})
+ if(panel.getBoundingClientRect().bottom>$('transport').getBoundingClientRect().top||$('cue').getBoundingClientRect().top<0)
+  panel.scrollIntoView({block:'end',behavior:motion()})
 }
 $('follow').onclick=()=>{
  following=!following

@@ -54,6 +54,8 @@ Added a separate [pitch changer](https://pml2405.github.io/konkani-songbook/pitc
 
 Corrected the fourth line to use ತುಮ್ಚ್ಯಾಚ್. Added personal markup to the pitch player. Use **Mark now** to capture the highlighted word or **Mark words** to tap several words without seeking. **Notes** lets you add corrections, replay lines, remove marks and export a text copy. Notes stay in browser storage on the current device and origin. They are separate from the public catalog. Browser checks cover marking, saving across a reload, export and removal.
 
+Added a fixed playback bar to the pitch changer. The backing track has a steady pulse near 100 BPM across three measured sections. The tempo control spans 50–150 BPM and resets to 100. Files opened locally use relative speed instead. Browser checks covered pause, resume, pitch and vocal switches at 80 BPM, faster playback at 120 BPM, reset and phone layout. The playback rate affects live playback and countdowns only. Saved audio retains its original tempo.
+
 ### Verification and remaining work
 
 The initial cloud build passed. The published song-six switch, lyric seeking, auto-scroll and return to the original recording were checked in WebKit at a phone-sized viewport. Layout checks covered widths of 320, 390 and 1200 pixels. These were browser simulations. The PDF pages were rendered for visual review and the print colour values were checked.
