@@ -14,7 +14,7 @@
 - [Live song pages](https://pml2405.github.io/konkani-songbook/sitemap.xml)
 - [Song six alternate](https://pml2405.github.io/konkani-songbook/denzil-and-ravina.html) — user-supplied Kannada-script lyrics with the instrumental track.
 - [Song six with vocals](https://pml2405.github.io/konkani-songbook/denzil-and-ravina-vocals.html) — the same adapted lyrics with the original singing and music.
-- [Pitch changer](https://pml2405.github.io/konkani-songbook/pitch.html) — Denzil and Ravina practice player with word timing, breaths, tempo and notes.
+- [Pitch changer](https://pml2405.github.io/konkani-songbook/pitch.html) — Denzil and Raveena practice player with word timing, breaths, tempo and notes.
 - [Practice maintenance](https://pml2405.github.io/konkani-songbook/project.html#practice-player-maintenance) — how to change the adapted lyrics, timing and browser note anchors.
 - [Editable practice template](https://raw.githubusercontent.com/PML2405/konkani-songbook/main/tools/pitch.html) — CSS, JavaScript and timing arrays. The generated page is at the repository root.
 - [Browser checks](https://pml2405.github.io/konkani-songbook/project.html#practice-player-checks)

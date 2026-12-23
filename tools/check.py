@@ -90,11 +90,18 @@ for s, page in zip(songs, printed.pages, strict=True):
         assert verses == s["alternate"]["verses"]
         marks = json.loads(re.search(r"const phrasing=(.*)", html)[1])
         for (stamp, line), cuts in zip(sum(verses, []), marks, strict=True):
-            assert cuts and all(0 < cut[0] < len(re.findall(r"[^\s,]+", line)) for cut in cuts)
+            tokens = list(re.finditer(r"[^\s,./]+,?", line.replace("(೨)", "")))
+            expected_cuts = []
+            for index, (left, right) in enumerate(zip(tokens, tokens[1:]), 1):
+                punctuation = re.findall(r"[./]", line[left.end():right.start()])
+                if punctuation:
+                    assert len(punctuation) == 1, (stamp, line)
+                    expected_cuts.append((index, punctuation[0] == "/"))
+            assert [(cut[0], len(cut) > 1) for cut in cuts] == expected_cuts, (stamp, line)
         starts = json.loads(re.search(r"const wordStarts=(.*)", html)[1])
         lines = sum(verses, [])
         for (_, line), word_times in zip(lines + lines[-1:], starts, strict=True):
-            assert len(re.findall(r"[^\s,]+", line.replace("(೨)", ""))) == len(word_times)
+            assert len(re.findall(r"[^\s,./]+", line.replace("(೨)", ""))) == len(word_times)
         ends = json.loads(re.search(r"const releases=(.*)", html)[1])
         for i, (entries, end) in enumerate(zip(starts, ends, strict=True)):
             assert entries[-1] < end <= (starts[i + 1][0] if i + 1 < len(starts) else 340)

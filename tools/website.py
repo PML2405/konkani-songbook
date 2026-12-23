@@ -81,7 +81,7 @@ def render_song(i, s, backing=False):
             current = ' aria-current="page"' if filename == slug else ""
             switch += f'<a href="{filename}"{current}><span>{label}</span><span>{couple}</span></a>'
         pitch = "pitch.html?vocals" if slug == original["alternate"]["withVocals"]["page"] else "pitch.html"
-        switch += f'<a class="practice" href="{pitch}">Pitch changer · Denzil &amp; Ravina</a></nav>'
+        switch += f'<a class="practice" href="{pitch}">Pitch changer · Denzil &amp; Raveena</a></nav>'
     kind = "audio" if backing else "video"
     filetype = "M4A" if backing else "MP4"
     lang = "kok-Knda" if backing else "kok-Latn"
@@ -132,7 +132,7 @@ for i, s in enumerate(songs):
     choices = ""
     alternate = ""
     if "alternate" in s:
-        choices = '<nav class="choices" aria-label="Denzil and Ravina"><a href="denzil-and-ravina.html">Standard player</a><a href="pitch.html">Pitch changer</a></nav>'
+        choices = '<nav class="choices" aria-label="Denzil and Raveena"><a href="denzil-and-ravina.html">Standard player</a><a href="pitch.html">Pitch changer</a></nav>'
         alternate = (
             f'<span class="alt-label">{h(s["alternate"]["title"])} · ಕನ್ನಡ</span>'
         )

@@ -18,7 +18,7 @@ The next assistant should read [CONTEXT.md](CONTEXT.md) and [AGENTS.md](AGENTS.m
 
 The [website](https://pml2405.github.io/konkani-songbook/) also links to this guide in its footer. The public links give read access. Publishing requires authorized write access. Private browser notes and local files stay on the device.
 
-## Denzil and Ravina
+## Denzil and Raveena
 
 | Open | Use it for |
 | --- | --- |
@@ -26,7 +26,7 @@ The [website](https://pml2405.github.io/konkani-songbook/) also links to this gu
 | [Pitch changer](https://pml2405.github.io/konkani-songbook/pitch.html) | Word highlighting, breaths, key and tempo controls, focus view, restart and personal notes |
 | [Practice maintenance guide](CONTEXT.md#practice-player-maintenance) | How to change a word, preserve note IDs and align the two recording clocks |
 
-The tune comes from Wilroy and Janice. Keep the Denzil and Ravina adaptation in song ID 5 under `alternate.verses` in [songs.json](songs.json). The pitch player's own design, JavaScript and word timings live in [tools/pitch.html](tools/pitch.html). The build writes the root `pitch.html` and standard pages. Check the [browser checklist](CONTEXT.md#practice-player-checks) after changes.
+The tune comes from Wilroy and Janice. Keep the Denzil and Raveena adaptation in song ID 5 under `alternate.verses` in [songs.json](songs.json). The pitch player's own design, JavaScript and word timings live in [tools/pitch.html](tools/pitch.html). The build writes the root `pitch.html` and standard pages. Check the [browser checklist](CONTEXT.md#practice-player-checks) after changes.
 
 ## Quick start
 
