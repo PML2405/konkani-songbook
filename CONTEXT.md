@@ -72,6 +72,8 @@ At that revision, the 4:42 practice line had seven words. Its sixth cue was remo
 
 The owner later supplied a complete revision of the 42 adapted lines and corrected the English name to **Raveena**. Both standard tabs and the pitch player use the new text. The supplied `/` marks breathing and `.` joins a phrase, including inside a word. The songbook shows the supplied punctuation, and the pitch player highlights the resulting word or syllable segments. Existing audio files and page URLs stay in place. Where wording was joined or split, segment timings were adapted from the earlier map and need singing review. Earlier personal notes appear separately with their original wording.
 
+Updated seven Denzil and Raveena lyric lines across the two standard tabs and practice player. Revised practice word entrances are approximate. The practice player was checked in Chromium against all 42 catalog lines. Notes on changed segments remain available under Earlier lyrics, and new marks survive a reload.
+
 ### Revisions to inspect
 
 | Work | GitHub changes |
